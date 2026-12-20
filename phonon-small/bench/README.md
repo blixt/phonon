@@ -1,5 +1,7 @@
 # Browser measurements
 
+These are the original measurements. For the new side-by-side runs in the same browser versions, [compare all models with Gradium](https://blixt.xyz/phonon/compare/).
+
 Apple M3 Max, macOS 27.2, 20 December 2026. Headless Chrome 159.0.8154.110 and an offscreen system WKWebView paired with Safari 27.2. Safari's UI and iOS were not tested.
 
 | English | Profile | MB Brotli | Chrome × | WebKit × | Chrome ms | WebKit ms |

@@ -59,7 +59,10 @@ if "mos" in sys.argv:
         .eval()
         .to(dev)
     )
-    for i, batch in enumerate(batches([k for k in files if "mos" not in scores[k]])):
+    pending = [k for k in files if "mos" not in scores[k]]
+    if os.getenv("MOS_SHORT"):
+        pending = [k for k in pending if files[k].stat().st_size <= 600000]
+    for i, batch in enumerate(batches(pending)):
         x = torch.tensor(np.stack([load(k) for k in batch]), device=dev)
         preds = mos(x, 16000).reshape(-1).cpu().tolist()
         for k, v in zip(batch, preds, strict=True):
@@ -76,8 +79,11 @@ if "sv" in sys.argv:
     file = folder / "embeddings.npz"
     emb = dict(np.load(file)) if file.exists() else {}
     for i, batch in enumerate(batches([k for k in files if k not in emb])):
+        # Bound quadratic attention memory on long passages. Compare the
+        # same first 10 seconds on both sides when a limit is requested.
+        limit = int(os.getenv("SV_SECONDS", "0")) * 16000
         e = sv(
-            **fe([load(k) for k in batch], sampling_rate=16000, return_tensors="pt").to(
+            **fe([load(k)[:limit or None] for k in batch], sampling_rate=16000, return_tensors="pt").to(
                 dev
             )
         ).embeddings

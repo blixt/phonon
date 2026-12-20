@@ -2,13 +2,15 @@
 
 Generate streaming speech on your device at 24 kHz. Choose your English model by license, or [try Phonon 40M in five languages](https://blixt.xyz/phonon/40m/).
 
-| | Fastest for commercial use | Fastest for noncommercial use |
+**[Compare Gradium and blixt/phonon →](https://blixt.xyz/phonon/compare/)** · [How we measured](compare/) · [Raw measurements](compare/samples.csv)
+
+| | Commercial use | Noncommercial use |
 | --- | --- | --- |
 | **Try it** | **[Phonon 31M →](https://blixt.xyz/phonon/31m/)** | **[Phonon 4.5M →](https://blixt.xyz/phonon/small/)** |
 | Model license | [Apache 2.0](https://huggingface.co/gradium/phonon-31m-en) | [CC BY-NC 4.0](https://huggingface.co/gradium/phonon-4.5m-en-9voices) |
 | English voices | 37, downloaded individually | 9, all included |
-| Warm synthesis | 115× real time | 187× real time |
-| Warm first audio | 3.2 ms | 2.16 ms |
+| Warm synthesis in Chrome | 58× real time | 107× real time |
+| Warm first audio in Chrome | 8.55 ms | 5.04 ms |
 | [First play](#download-sizes) | 39.70 MB Brotli | 6.07 MB Brotli |
 | Browser engine | WebGPU with a WebAssembly CPU fallback | WebGPU |
 | **Get started** | [31M package](phonon-31m/) · [Benchmarks](phonon-31m/BENCHMARKS.md) | [Small package](phonon-small/) · [Benchmarks](phonon-small/bench/) |
@@ -25,9 +27,15 @@ All three packages estimate the start and end of each word during synthesis. Use
 
 ## Measurements
 
-“Fastest” refers to the highest warm throughput measured here in each license group. 31M is the only commercial checkpoint in this comparison. 4.5M Compact and Exact tied at the displayed precision. The demo uses Compact for the smaller download.
+[Explore the graphs](https://blixt.xyz/phonon/compare/) for download size, startup, inference speed, speech quality and word timing. Choose Chrome or system WebKit and compare each implementation on the same checkpoint, language, texts, voice and seeds. The three small models have both Compact and Exact results. 4.5M uses Tilly, while the other English models use Delia.
 
-The two benchmarks used the same eleven texts on an Apple M3 Max in separate headless Chrome runs, version 153 for 31M and 159 for the small models. First audio measures the first generated samples, before playback buffering. Browser, device and text can change the ranking.
+[![Warm generation speed and first audio for six English checkpoints in Chrome. The last column in each plot shows the three runs’ low and high values.](compare/chrome.png)](https://blixt.xyz/phonon/compare/#speed)
+
+Across all 14 model and language pairs, the default builds transferred **20–42% fewer bytes** than Gradium. Median time from a fresh page to first audio was lower in all 28 comparisons across Chrome and WebKit on local loopback. Warm generation results varied by browser and model.
+
+The table above uses the matched Chrome 159.0.8154.113 run on an M3 Max, with Compact for 4.5M. It shows medians across 33 warm requests per model. The first chunk contains 80 ms of audio. Background load varied considerably. Check the run ranges before drawing conclusions about small differences.
+
+The [original small-model run](phonon-small/bench/) measured 187× real time and 2.16 ms to first audio for 4.5M Compact in Chrome 159.0.8154.110. The [original 31M results](phonon-31m/BENCHMARKS.md) used Chrome 153 on this Mac. Those separate runs are excluded from the graphs.
 
 ## Download sizes
 

@@ -1,6 +1,6 @@
 # Phonon 40M · Multilingual speech
 
-[Open the multilingual demo](https://blixt.xyz/phonon/40m/) · [Gradium model card](https://huggingface.co/gradium/phonon-40m-multilingual) · [Converted weights](https://huggingface.co/blixt/phonon-40m-webgpu)
+[Open the multilingual demo](https://blixt.xyz/phonon/40m/) · [Compare with Gradium](https://blixt.xyz/phonon/compare/) · [Gradium model card](https://huggingface.co/gradium/phonon-40m-multilingual) · [Converted weights](https://huggingface.co/blixt/phonon-40m-webgpu)
 
 Use one multilingual checkpoint for **English, French, German, Spanish and Portuguese**. The first play with Delia takes **49.34 MB Brotli**. Switching languages keeps the weights in memory and downloads the next voice on demand. Pick a voice in the language of your text. The demo switches example sentences and preserves your own edits.
 

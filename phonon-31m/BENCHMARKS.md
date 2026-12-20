@@ -1,5 +1,7 @@
 # Phonon 31M benchmarks and implementation
 
+These are the original measurements. For the new side-by-side runs in the same browser versions, [compare all models with Gradium](https://blixt.xyz/phonon/compare/).
+
 [Try 31M](https://blixt.xyz/phonon/31m/) · [Package guide](README.md) · [Original measurements](https://github.com/blixt/phonon/tree/36e7e5eff820733be38e9df19ccf58ae891bd45c#results)
 
 These results cover the 31M engine in the original benchmark. The current distribution restricts the model list to English 31M. The demo interface has also changed.

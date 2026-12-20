@@ -2,7 +2,7 @@
 
 Give a web page a voice in **6.07 MB Brotli**. This library turns English text into streaming 24 kHz speech and estimates when each word is spoken. The model runs in the browser. Text and audio stay on the device.
 
-[Try the demo](https://blixt.xyz/phonon/small/) · [Benchmarks](https://github.com/blixt/phonon/tree/main/phonon-small/bench) · [Gradium's models](https://gradium.ai/blog/phonon-gets-smaller-dec-2026)
+[Try the demo](https://blixt.xyz/phonon/small/) · [Compare with Gradium](https://blixt.xyz/phonon/compare/) · [Benchmarks](https://github.com/blixt/phonon/tree/main/phonon-small/bench) · [Gradium's models](https://gradium.ai/blog/phonon-gets-smaller-dec-2026)
 
 ## Choose a model
 

@@ -36,6 +36,7 @@ voice.onchange = () => {
 };
 function chooseLanguage() {
   const lang = language.value;
+  document.querySelector(".method").href = "../compare/?lang=" + lang + "#download";
   voice.replaceChildren(...voices[lang].map((name) => new Option(name, name)));
   voice.value = DEFAULT_VOICE[lang];
   showSize();

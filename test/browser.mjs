@@ -1,3 +1,4 @@
+import { checkComparison } from "./comparison.mjs";
 import { checkLayout } from "./layout.mjs";
 import { sizeLabel } from "../docs/size.js";
 import { multilingual } from "./multilingual.mjs";
@@ -40,6 +41,7 @@ try {
   }
   const base = process.env.BASE_URL || line.toString().trim() + "phonon/";
   await checkLayout(browser, base);
+  await checkComparison(browser, base);
   await page.goto(base);
   await page.waitForSelector(".choices");
   for (const id of ["phonon-31m-en", "4.5", "phonon-40m-multilingual"]) {

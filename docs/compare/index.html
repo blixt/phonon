@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Phonon benchmarks · Gradium and blixt/phonon</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="./charts.css" />
+    <link rel="modulepreload" href="./results.js" />
+    <script type="module" src="./charts.js"></script>
+  </head>
+  <body>
+    <header>
+      <b
+        ><svg
+          width="35"
+          height="32"
+          aria-hidden="true"
+          viewBox="0 0 35 32"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="5"
+          stroke-linecap="round"
+        >
+          <path d="M3 13v6m7-13v20m7-23v26m7-20v14m7-10v6" /></svg
+        >Phonon</b
+      >
+      <a href="../">← All models</a>
+    </header>
+    <main>
+      <h1>Browser benchmarks<span>.</span></h1>
+      <p class="intro">
+        Gradium’s official WebGPU runtime and blixt/phonon, tested on the same
+        M3&nbsp;Max with the same texts and seeds. Each pair uses the same
+        voice. Background load varied across runs.
+      </p>
+      <form>
+        <label
+          >Language<select id="lang">
+            <option value="en">English</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="es">Spanish</option>
+            <option value="pt">Portuguese</option>
+          </select></label
+        >
+        <label
+          >Browser engine<select id="engine">
+            <option value="chrome">Chrome 159</option>
+            <option value="webkit">System WebKit</option>
+          </select></label
+        >
+        <label id="profile"
+          >Small models<select id="pack">
+            <option value="ours">Compact</option>
+            <option value="exact">Exact</option>
+          </select></label
+        >
+        <a href="#method">How we tested ↓</a>
+      </form>
+      <div class="key">
+        <b>Gradium <span>0.10.0</span></b
+        ><b>blixt/phonon</b
+        ><label
+          ><input id="spread" type="checkbox" checked />Show run ranges</label
+        >
+      </div>
+      <div id="selection" role="status">Tilly on 4.5M · Delia on all others · 534 reference words per series · Ranges show the three runs’ low and high values.</div>
+      <nav aria-label="Metrics">
+        <a href="#speed">Speed</a><a href="#start">Full run &amp; startup</a
+        ><a href="#download">Download</a><a href="#quality">Speech quality</a
+        ><a href="#alignment">Word timing</a>
+      </nav>
+      <div id="charts"></div>
+      <noscript
+        >Enable JavaScript for the graphs or
+        <a href="https://github.com/blixt/phonon/tree/main/compare"
+          >read the raw measurements</a
+        >.</noscript
+      >
+      <section id="method">
+        <h2>How we tested</h2>
+        <p>
+          Apple M3 Max, macOS 27.2, 20 December 2026. Headless Chrome
+          159.0.8154.113 and the system WebKit used by Safari 27.2, via an
+          offscreen WKWebView. These are desktop results. Device load affected
+          the timings. Use the run ranges to judge how stable a difference is.
+        </p>
+        <p>
+          Each model and engine ran on three fresh pages. Each page spoke a
+          short warm-up, then ten short texts and one paragraph. We rotated the
+          order of the implementations. Both used WebGPU, 24 kHz mono, the same
+          three seeds, temperature 0.3 and unnormalized text. Seeds pair the
+          requests, but sampling and prompt handling can differ. The optimized
+          builds also return word timings.
+        </p>
+        <p>
+          Timing bars show medians over 33 warm requests. Paragraph, full-run
+          and fresh-page figures each summarize three measurements. First audio
+          also has a separate 95th percentile graph. Ranges give the lowest and
+          highest per-page statistic. The pooled result can fall outside that
+          range for a percentile. Small gaps, especially with overlapping
+          ranges, are inconclusive. The quality charts use the Chrome recordings
+          in both views. Download sizes follow each browser’s actual
+          dependencies, including Gradium’s different WebAssembly helpers.
+        </p>
+        <p>
+          Gradium uses its published Q8 weights. Small Compact uses additional
+          quantization. Exact preserves the official samples in the tested
+          English pairs. The profile control changes only 4.5M, 6.8M and 13M.
+          The other models use their own int8 builds. English 31M permits
+          commercial use. The other weights are for noncommercial use.
+        </p>
+        <p>
+          Compare within a language. The nine-voice model uses its built-in
+          Tilly. The other English models use Delia. A different speaker can
+          change pace and quality. Audio tests are automated estimates on a
+          small repeated corpus, and the English texts also informed earlier
+          tuning.
+        </p>
+        <p>
+          <a href="https://github.com/blixt/phonon/tree/main/compare"
+            >Protocol and raw data ↗</a
+          >
+          ·
+          <a
+            href="https://github.com/gradium-ai/xn-ptts/tree/18b05be638aeee7b1bcedc3a0db263a91276cdd8/ptts-wasm/js"
+            >Official implementation ↗</a
+          >
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a href="../small/">Small</a><a href="../31m/">31M</a
+      ><a href="../40m/">40M</a><a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>

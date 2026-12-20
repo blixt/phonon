@@ -67,7 +67,18 @@ texts = {
 }
 
 
+languages = {}
+if os.getenv("COMPARE"):
+    corpora = json.load(open("compare/texts.json"))
+    corpora["en"] = list(texts.values())
+    texts = {lang + str(i): text for lang, lines in corpora.items()
+             for i,text in enumerate(lines, 1)}
+    languages = {key: key[:2] for key in texts}
+
+
 def words(s):
+    if languages:
+        return re.findall(r"[^\W_]+(?:'[^\W_]+)*", s.casefold().replace("’", "'"))
     return re.sub(r"[^a-z' ]", " ", s.lower()).split()
 
 
@@ -101,6 +112,8 @@ if os.getenv("SDPA"):
     MultiHeadAttention.qkv_attention = fast
 p = folder / "asr.json"
 scores = json.loads(p.read_text()) if p.exists() else {}
+from hashlib import sha256
+memo = {}
 for i, file in enumerate(
     sorted(
         folder.glob("clips/*/*.f32"),
@@ -108,14 +121,19 @@ for i, file in enumerate(
     )
 ):
     k = file.parent.name + "/" + file.stem
+    key = (file.name, sha256(file.read_bytes()).digest())
     if "heard" in scores.get(k, {}):
+        memo[key] = scores[k]
+        continue
+    if key in memo:
+        scores[k] = memo[key]
         continue
     a = np.fromfile(file, dtype="<f4")
     x = np.interp(np.arange(0, len(a), 1.5), np.arange(len(a)), a).astype(np.float32)
     heard = mlx_whisper.transcribe(
         x,
         path_or_hf_repo=str(target),
-        language="en",
+        language=languages.get(file.stem.split("~")[0], "en"),
         temperature=0.0,
         verbose=None,
         condition_on_previous_text=False,
@@ -124,7 +142,10 @@ for i, file in enumerate(
     scores.setdefault(k, {}).update(
         heard=heard, errors=edits(ref, words(heard)), words=len(ref)
     )
-    p.with_suffix(".tmp").write_text(json.dumps(scores))
-    p.with_suffix(".tmp").replace(p)
+    memo[key] = scores[k]
     if i % 10 == 0:
+        p.with_suffix(".tmp").write_text(json.dumps(scores))
+        p.with_suffix(".tmp").replace(p)
         print(i, k, heard[:80], flush=True)
+p.with_suffix(".tmp").write_text(json.dumps(scores))
+p.with_suffix(".tmp").replace(p)

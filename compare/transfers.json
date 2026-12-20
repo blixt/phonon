@@ -1,0 +1,3404 @@
+{
+  "13-exact": {
+    "chrome": {
+      "/engine.js": {
+        "br": 23964,
+        "sha256": "75a97257844245a4e49beb79f0c619122bbf6a02a2af7cb5349c9766bfd374de"
+      },
+      "/packed": {
+        "br": 17666556,
+        "sha256": "654b8a2b818d30262abe4114a2427ea2d88800c7db134a3089728f0226d9285f"
+      }
+    },
+    "webkit": {
+      "/engine.js": {
+        "br": 23964,
+        "sha256": "75a97257844245a4e49beb79f0c619122bbf6a02a2af7cb5349c9766bfd374de"
+      },
+      "/packed": {
+        "br": 17666556,
+        "sha256": "654b8a2b818d30262abe4114a2427ea2d88800c7db134a3089728f0226d9285f"
+      }
+    }
+  },
+  "13-ours": {
+    "chrome": {
+      "/engine.js": {
+        "br": 23964,
+        "sha256": "75a97257844245a4e49beb79f0c619122bbf6a02a2af7cb5349c9766bfd374de"
+      },
+      "/packed": {
+        "br": 12477346,
+        "sha256": "3598b444bb4de961edbe3b9dac7993dcc63d52cf5aba4f47ee9774b3bdfba3aa"
+      }
+    },
+    "webkit": {
+      "/engine.js": {
+        "br": 23964,
+        "sha256": "75a97257844245a4e49beb79f0c619122bbf6a02a2af7cb5349c9766bfd374de"
+      },
+      "/packed": {
+        "br": 12477346,
+        "sha256": "3598b444bb4de961edbe3b9dac7993dcc63d52cf5aba4f47ee9774b3bdfba3aa"
+      }
+    }
+  },
+  "13-stock": {
+    "chrome": {
+      "/config.json": {
+        "br": 1171,
+        "sha256": "1f40ced22dfee63a825b9a73b9c0c6bdd0c65088a1457383e662f860e6ee3698"
+      },
+      "/model.q8.gguf": {
+        "br": 18489676,
+        "sha256": "76451f2ac8c4657c77ecb6001ac8679e36fb1c3b443081edda525a59c9be0923"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_bg.wasm": {
+        "br": 1123466,
+        "sha256": "f1a673b4985783e37bd48ec90d5bc85bb147800e8630ec0bb7e3698c31ad3f3f"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 36585,
+        "sha256": "6f96d721c7f5c279af1cc91e986015b67d65b92048dd508d2a441c3b564f2f0f"
+      },
+      "/voice": {
+        "br": 233124,
+        "sha256": "a0c3dcb91b2247eca56536be9ae8e8becc1c807b1136c5fe101552d6a155b24a"
+      }
+    },
+    "webkit": {
+      "/config.json": {
+        "br": 1171,
+        "sha256": "1f40ced22dfee63a825b9a73b9c0c6bdd0c65088a1457383e662f860e6ee3698"
+      },
+      "/model.q8.gguf": {
+        "br": 18489676,
+        "sha256": "76451f2ac8c4657c77ecb6001ac8679e36fb1c3b443081edda525a59c9be0923"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_simd_bg.wasm": {
+        "br": 1125628,
+        "sha256": "3f9e190e7769f25a9a1f63f5134f743fd4482914ddbefcd161ceeb11e57563a4"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 36585,
+        "sha256": "6f96d721c7f5c279af1cc91e986015b67d65b92048dd508d2a441c3b564f2f0f"
+      },
+      "/voice": {
+        "br": 233124,
+        "sha256": "a0c3dcb91b2247eca56536be9ae8e8becc1c807b1136c5fe101552d6a155b24a"
+      }
+    }
+  },
+  "31-ours": {
+    "chrome": {
+      "/catalog": {
+        "br": 6880,
+        "sha256": "874f34998ce581b94f2b8912aa015639f52b5fd62eba3ba11e1b64dcaed7d802"
+      },
+      "/engine.js": {
+        "br": 21907,
+        "sha256": "23d0804c50d69b6a56a99bc8f27a63cf8512444638626bae226800b77dd51d5a"
+      },
+      "/packed": {
+        "br": 39398586,
+        "sha256": "94f9899fe623251260f30892db8356c7293da09196dc9df9c3c4bb1ddc4f5a85"
+      },
+      "/tokens": {
+        "br": 38474,
+        "sha256": "28161547feed30fa70e9ce6da0b791835db9c9720683d87f17e0327f01687cc5"
+      },
+      "/voice": {
+        "br": 233124,
+        "sha256": "a0c3dcb91b2247eca56536be9ae8e8becc1c807b1136c5fe101552d6a155b24a"
+      }
+    },
+    "webkit": {
+      "/catalog": {
+        "br": 6880,
+        "sha256": "874f34998ce581b94f2b8912aa015639f52b5fd62eba3ba11e1b64dcaed7d802"
+      },
+      "/engine.js": {
+        "br": 21907,
+        "sha256": "23d0804c50d69b6a56a99bc8f27a63cf8512444638626bae226800b77dd51d5a"
+      },
+      "/packed": {
+        "br": 39398586,
+        "sha256": "94f9899fe623251260f30892db8356c7293da09196dc9df9c3c4bb1ddc4f5a85"
+      },
+      "/tokens": {
+        "br": 38474,
+        "sha256": "28161547feed30fa70e9ce6da0b791835db9c9720683d87f17e0327f01687cc5"
+      },
+      "/voice": {
+        "br": 233124,
+        "sha256": "a0c3dcb91b2247eca56536be9ae8e8becc1c807b1136c5fe101552d6a155b24a"
+      }
+    }
+  },
+  "31-stock": {
+    "chrome": {
+      "/config.json": {
+        "br": 1234,
+        "sha256": "b5d0f88353638370d94035b7d73d7d6577c0554d78f8d7ecfd40490aae39ae85"
+      },
+      "/model.q8.gguf": {
+        "br": 50718577,
+        "sha256": "a7d9aad2cd6dc66473f24a08bc6d2939030ef4d751ef82349361fbef3272dbae"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_bg.wasm": {
+        "br": 1123466,
+        "sha256": "f1a673b4985783e37bd48ec90d5bc85bb147800e8630ec0bb7e3698c31ad3f3f"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 36612,
+        "sha256": "691a00068fa7b989f2f3e5ae5daa2d1a5bb319f2d5360deafcfb19a8bb6e7936"
+      },
+      "/voice": {
+        "br": 233124,
+        "sha256": "a0c3dcb91b2247eca56536be9ae8e8becc1c807b1136c5fe101552d6a155b24a"
+      }
+    },
+    "webkit": {
+      "/config.json": {
+        "br": 1234,
+        "sha256": "b5d0f88353638370d94035b7d73d7d6577c0554d78f8d7ecfd40490aae39ae85"
+      },
+      "/model.q8.gguf": {
+        "br": 50718577,
+        "sha256": "a7d9aad2cd6dc66473f24a08bc6d2939030ef4d751ef82349361fbef3272dbae"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_simd_bg.wasm": {
+        "br": 1125628,
+        "sha256": "3f9e190e7769f25a9a1f63f5134f743fd4482914ddbefcd161ceeb11e57563a4"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 36612,
+        "sha256": "691a00068fa7b989f2f3e5ae5daa2d1a5bb319f2d5360deafcfb19a8bb6e7936"
+      },
+      "/voice": {
+        "br": 233124,
+        "sha256": "a0c3dcb91b2247eca56536be9ae8e8becc1c807b1136c5fe101552d6a155b24a"
+      }
+    }
+  },
+  "4.5-exact": {
+    "chrome": {
+      "/engine.js": {
+        "br": 23964,
+        "sha256": "75a97257844245a4e49beb79f0c619122bbf6a02a2af7cb5349c9766bfd374de"
+      },
+      "/packed": {
+        "br": 8328717,
+        "sha256": "2b4cc4f10f4e3115d2d5dcb4cb4ab1f6e23a6cf4eae86af068c4cd3bbccd52f2"
+      }
+    },
+    "webkit": {
+      "/engine.js": {
+        "br": 23964,
+        "sha256": "75a97257844245a4e49beb79f0c619122bbf6a02a2af7cb5349c9766bfd374de"
+      },
+      "/packed": {
+        "br": 8328717,
+        "sha256": "2b4cc4f10f4e3115d2d5dcb4cb4ab1f6e23a6cf4eae86af068c4cd3bbccd52f2"
+      }
+    }
+  },
+  "4.5-ours": {
+    "chrome": {
+      "/engine.js": {
+        "br": 23964,
+        "sha256": "75a97257844245a4e49beb79f0c619122bbf6a02a2af7cb5349c9766bfd374de"
+      },
+      "/packed": {
+        "br": 6045101,
+        "sha256": "50c2ff83fbb8a309daa360eb33f9050ba0c080fa4e307dc1e7a1e42838b8b5fe"
+      }
+    },
+    "webkit": {
+      "/engine.js": {
+        "br": 23964,
+        "sha256": "75a97257844245a4e49beb79f0c619122bbf6a02a2af7cb5349c9766bfd374de"
+      },
+      "/packed": {
+        "br": 6045101,
+        "sha256": "50c2ff83fbb8a309daa360eb33f9050ba0c080fa4e307dc1e7a1e42838b8b5fe"
+      }
+    }
+  },
+  "4.5-stock": {
+    "chrome": {
+      "/config.json": {
+        "br": 894,
+        "sha256": "5a272b623849c3cb522360ba466711f378b3f0f2182e34730c56a2a0fdde69c1"
+      },
+      "/model.q8.gguf": {
+        "br": 8835786,
+        "sha256": "655374cc3af17bd2f1e1e49960ae68900ed7dc146114ca2674ca84b1f6ee505c"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_bg.wasm": {
+        "br": 1123466,
+        "sha256": "f1a673b4985783e37bd48ec90d5bc85bb147800e8630ec0bb7e3698c31ad3f3f"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 36612,
+        "sha256": "691a00068fa7b989f2f3e5ae5daa2d1a5bb319f2d5360deafcfb19a8bb6e7936"
+      }
+    },
+    "webkit": {
+      "/config.json": {
+        "br": 894,
+        "sha256": "5a272b623849c3cb522360ba466711f378b3f0f2182e34730c56a2a0fdde69c1"
+      },
+      "/model.q8.gguf": {
+        "br": 8835786,
+        "sha256": "655374cc3af17bd2f1e1e49960ae68900ed7dc146114ca2674ca84b1f6ee505c"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_simd_bg.wasm": {
+        "br": 1125628,
+        "sha256": "3f9e190e7769f25a9a1f63f5134f743fd4482914ddbefcd161ceeb11e57563a4"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 36612,
+        "sha256": "691a00068fa7b989f2f3e5ae5daa2d1a5bb319f2d5360deafcfb19a8bb6e7936"
+      }
+    }
+  },
+  "40de-ours": {
+    "chrome": {
+      "/catalog": {
+        "br": 6880,
+        "sha256": "874f34998ce581b94f2b8912aa015639f52b5fd62eba3ba11e1b64dcaed7d802"
+      },
+      "/engine.js": {
+        "br": 22165,
+        "sha256": "57b069a84e16de14989271f2a4da39142731608c3f210e89b23fe50b7e542e61"
+      },
+      "/packed": {
+        "br": 49118203,
+        "sha256": "741e333aeb19761042a9ee7733270933f429cbe487b451dddac7851d8ea6d435"
+      },
+      "/tokens": {
+        "br": 38781,
+        "sha256": "16d6227f1ad807218252a6e1c7a6bc4d8b1c23249f1dec3b6d6ec3841b0f4a5f"
+      },
+      "/voice": {
+        "br": 235163,
+        "sha256": "1cd9e5471568fe905906742568b5d3d2e89cdac1fa8b8272780d984d7d54ec9a"
+      }
+    },
+    "webkit": {
+      "/catalog": {
+        "br": 6880,
+        "sha256": "874f34998ce581b94f2b8912aa015639f52b5fd62eba3ba11e1b64dcaed7d802"
+      },
+      "/engine.js": {
+        "br": 22165,
+        "sha256": "57b069a84e16de14989271f2a4da39142731608c3f210e89b23fe50b7e542e61"
+      },
+      "/packed": {
+        "br": 49118203,
+        "sha256": "741e333aeb19761042a9ee7733270933f429cbe487b451dddac7851d8ea6d435"
+      },
+      "/tokens": {
+        "br": 38781,
+        "sha256": "16d6227f1ad807218252a6e1c7a6bc4d8b1c23249f1dec3b6d6ec3841b0f4a5f"
+      },
+      "/voice": {
+        "br": 235163,
+        "sha256": "1cd9e5471568fe905906742568b5d3d2e89cdac1fa8b8272780d984d7d54ec9a"
+      }
+    }
+  },
+  "40de-stock": {
+    "chrome": {
+      "/config.json": {
+        "br": 1128,
+        "sha256": "5457abb7d5987381d1ddf839dfacdac7f3b66f03703e425b69fc0e5cf18730f9"
+      },
+      "/model.q8.gguf": {
+        "br": 60613385,
+        "sha256": "9539ea17382814d94894b419a13a4329b0a3af38f217e98c406161f9ae542bb0"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_bg.wasm": {
+        "br": 1123466,
+        "sha256": "f1a673b4985783e37bd48ec90d5bc85bb147800e8630ec0bb7e3698c31ad3f3f"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 37188,
+        "sha256": "cfb2f0f21ec5a7e43549a73545af2c9a383fa931a24bad9f476aa10f4af9475f"
+      },
+      "/voice": {
+        "br": 235163,
+        "sha256": "1cd9e5471568fe905906742568b5d3d2e89cdac1fa8b8272780d984d7d54ec9a"
+      }
+    },
+    "webkit": {
+      "/config.json": {
+        "br": 1128,
+        "sha256": "5457abb7d5987381d1ddf839dfacdac7f3b66f03703e425b69fc0e5cf18730f9"
+      },
+      "/model.q8.gguf": {
+        "br": 60613385,
+        "sha256": "9539ea17382814d94894b419a13a4329b0a3af38f217e98c406161f9ae542bb0"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_simd_bg.wasm": {
+        "br": 1125628,
+        "sha256": "3f9e190e7769f25a9a1f63f5134f743fd4482914ddbefcd161ceeb11e57563a4"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 37188,
+        "sha256": "cfb2f0f21ec5a7e43549a73545af2c9a383fa931a24bad9f476aa10f4af9475f"
+      },
+      "/voice": {
+        "br": 235163,
+        "sha256": "1cd9e5471568fe905906742568b5d3d2e89cdac1fa8b8272780d984d7d54ec9a"
+      }
+    }
+  },
+  "40en-ours": {
+    "chrome": {
+      "/catalog": {
+        "br": 6880,
+        "sha256": "874f34998ce581b94f2b8912aa015639f52b5fd62eba3ba11e1b64dcaed7d802"
+      },
+      "/engine.js": {
+        "br": 22165,
+        "sha256": "57b069a84e16de14989271f2a4da39142731608c3f210e89b23fe50b7e542e61"
+      },
+      "/packed": {
+        "br": 49029068,
+        "sha256": "9826ea6e49c57bbc3db3bd057acd56e625bcc4721e81e0f0028d03c51273284e"
+      },
+      "/tokens": {
+        "br": 38474,
+        "sha256": "28161547feed30fa70e9ce6da0b791835db9c9720683d87f17e0327f01687cc5"
+      },
+      "/voice": {
+        "br": 233124,
+        "sha256": "a0c3dcb91b2247eca56536be9ae8e8becc1c807b1136c5fe101552d6a155b24a"
+      }
+    },
+    "webkit": {
+      "/catalog": {
+        "br": 6880,
+        "sha256": "874f34998ce581b94f2b8912aa015639f52b5fd62eba3ba11e1b64dcaed7d802"
+      },
+      "/engine.js": {
+        "br": 22165,
+        "sha256": "57b069a84e16de14989271f2a4da39142731608c3f210e89b23fe50b7e542e61"
+      },
+      "/packed": {
+        "br": 49029068,
+        "sha256": "9826ea6e49c57bbc3db3bd057acd56e625bcc4721e81e0f0028d03c51273284e"
+      },
+      "/tokens": {
+        "br": 38474,
+        "sha256": "28161547feed30fa70e9ce6da0b791835db9c9720683d87f17e0327f01687cc5"
+      },
+      "/voice": {
+        "br": 233124,
+        "sha256": "a0c3dcb91b2247eca56536be9ae8e8becc1c807b1136c5fe101552d6a155b24a"
+      }
+    }
+  },
+  "40en-stock": {
+    "chrome": {
+      "/config.json": {
+        "br": 1245,
+        "sha256": "3e89e90b9e7ae5a74c6b4e694960c37fd2ec85906d84adfcc1440c64307aa4f1"
+      },
+      "/model.q8.gguf": {
+        "br": 60519618,
+        "sha256": "f6acc8f43cb296be31341b4428a6f01b6402659cd0039b624c4aea224936cf95"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_bg.wasm": {
+        "br": 1123466,
+        "sha256": "f1a673b4985783e37bd48ec90d5bc85bb147800e8630ec0bb7e3698c31ad3f3f"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 36612,
+        "sha256": "691a00068fa7b989f2f3e5ae5daa2d1a5bb319f2d5360deafcfb19a8bb6e7936"
+      },
+      "/voice": {
+        "br": 233124,
+        "sha256": "a0c3dcb91b2247eca56536be9ae8e8becc1c807b1136c5fe101552d6a155b24a"
+      }
+    },
+    "webkit": {
+      "/config.json": {
+        "br": 1245,
+        "sha256": "3e89e90b9e7ae5a74c6b4e694960c37fd2ec85906d84adfcc1440c64307aa4f1"
+      },
+      "/model.q8.gguf": {
+        "br": 60519618,
+        "sha256": "f6acc8f43cb296be31341b4428a6f01b6402659cd0039b624c4aea224936cf95"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_simd_bg.wasm": {
+        "br": 1125628,
+        "sha256": "3f9e190e7769f25a9a1f63f5134f743fd4482914ddbefcd161ceeb11e57563a4"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 36612,
+        "sha256": "691a00068fa7b989f2f3e5ae5daa2d1a5bb319f2d5360deafcfb19a8bb6e7936"
+      },
+      "/voice": {
+        "br": 233124,
+        "sha256": "a0c3dcb91b2247eca56536be9ae8e8becc1c807b1136c5fe101552d6a155b24a"
+      }
+    }
+  },
+  "40es-ours": {
+    "chrome": {
+      "/catalog": {
+        "br": 6880,
+        "sha256": "874f34998ce581b94f2b8912aa015639f52b5fd62eba3ba11e1b64dcaed7d802"
+      },
+      "/engine.js": {
+        "br": 22165,
+        "sha256": "57b069a84e16de14989271f2a4da39142731608c3f210e89b23fe50b7e542e61"
+      },
+      "/packed": {
+        "br": 49033654,
+        "sha256": "9fcd254567ddd387cc076e00d9c9dfec41d32f6755589f3eea7aecbcb0b4afc4"
+      },
+      "/tokens": {
+        "br": 38749,
+        "sha256": "df1bf6e635160e40363941c4d8b79514d88db62be880b05769934c51fba4379e"
+      },
+      "/voice": {
+        "br": 235280,
+        "sha256": "be8c5f329070f40c39007bea13cee9503fe71599704cfe55c67d6eb51f5e6eb2"
+      }
+    },
+    "webkit": {
+      "/catalog": {
+        "br": 6880,
+        "sha256": "874f34998ce581b94f2b8912aa015639f52b5fd62eba3ba11e1b64dcaed7d802"
+      },
+      "/engine.js": {
+        "br": 22165,
+        "sha256": "57b069a84e16de14989271f2a4da39142731608c3f210e89b23fe50b7e542e61"
+      },
+      "/packed": {
+        "br": 49033654,
+        "sha256": "9fcd254567ddd387cc076e00d9c9dfec41d32f6755589f3eea7aecbcb0b4afc4"
+      },
+      "/tokens": {
+        "br": 38749,
+        "sha256": "df1bf6e635160e40363941c4d8b79514d88db62be880b05769934c51fba4379e"
+      },
+      "/voice": {
+        "br": 235280,
+        "sha256": "be8c5f329070f40c39007bea13cee9503fe71599704cfe55c67d6eb51f5e6eb2"
+      }
+    }
+  },
+  "40es-stock": {
+    "chrome": {
+      "/config.json": {
+        "br": 1242,
+        "sha256": "353a6153d9bfacdfe9bd2426e4ae1d1c055c86a17cdb172ca3eacd1dfb454a22"
+      },
+      "/model.q8.gguf": {
+        "br": 60500073,
+        "sha256": "b90d5897e5e663c56a8975a8b2d6f7db557b9bad59ad82a82361ac56614c2a5c"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_bg.wasm": {
+        "br": 1123466,
+        "sha256": "f1a673b4985783e37bd48ec90d5bc85bb147800e8630ec0bb7e3698c31ad3f3f"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 37148,
+        "sha256": "e6a00cd1a15986fa1e79ba338fa8174a2dd8c6c4630a66bf9c36237b2ebc4a15"
+      },
+      "/voice": {
+        "br": 235280,
+        "sha256": "be8c5f329070f40c39007bea13cee9503fe71599704cfe55c67d6eb51f5e6eb2"
+      }
+    },
+    "webkit": {
+      "/config.json": {
+        "br": 1242,
+        "sha256": "353a6153d9bfacdfe9bd2426e4ae1d1c055c86a17cdb172ca3eacd1dfb454a22"
+      },
+      "/model.q8.gguf": {
+        "br": 60500073,
+        "sha256": "b90d5897e5e663c56a8975a8b2d6f7db557b9bad59ad82a82361ac56614c2a5c"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_simd_bg.wasm": {
+        "br": 1125628,
+        "sha256": "3f9e190e7769f25a9a1f63f5134f743fd4482914ddbefcd161ceeb11e57563a4"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 37148,
+        "sha256": "e6a00cd1a15986fa1e79ba338fa8174a2dd8c6c4630a66bf9c36237b2ebc4a15"
+      },
+      "/voice": {
+        "br": 235280,
+        "sha256": "be8c5f329070f40c39007bea13cee9503fe71599704cfe55c67d6eb51f5e6eb2"
+      }
+    }
+  },
+  "40fr-ours": {
+    "chrome": {
+      "/catalog": {
+        "br": 6880,
+        "sha256": "874f34998ce581b94f2b8912aa015639f52b5fd62eba3ba11e1b64dcaed7d802"
+      },
+      "/engine.js": {
+        "br": 22165,
+        "sha256": "57b069a84e16de14989271f2a4da39142731608c3f210e89b23fe50b7e542e61"
+      },
+      "/packed": {
+        "br": 49041825,
+        "sha256": "203eb5198ba19578a3cb2c7eb3bfa9f816da0edd3a370f815fe0a3a4fb2f6121"
+      },
+      "/tokens": {
+        "br": 38361,
+        "sha256": "76dfb16545a6c019c3d619d88ab6e33357f456cc03de8957a20223ca9e55b567"
+      },
+      "/voice": {
+        "br": 235214,
+        "sha256": "0106f9a0d53685471695a76827f7912e6c890f21fea10b5e5160379da38ffe5b"
+      }
+    },
+    "webkit": {
+      "/catalog": {
+        "br": 6880,
+        "sha256": "874f34998ce581b94f2b8912aa015639f52b5fd62eba3ba11e1b64dcaed7d802"
+      },
+      "/engine.js": {
+        "br": 22165,
+        "sha256": "57b069a84e16de14989271f2a4da39142731608c3f210e89b23fe50b7e542e61"
+      },
+      "/packed": {
+        "br": 49041825,
+        "sha256": "203eb5198ba19578a3cb2c7eb3bfa9f816da0edd3a370f815fe0a3a4fb2f6121"
+      },
+      "/tokens": {
+        "br": 38361,
+        "sha256": "76dfb16545a6c019c3d619d88ab6e33357f456cc03de8957a20223ca9e55b567"
+      },
+      "/voice": {
+        "br": 235214,
+        "sha256": "0106f9a0d53685471695a76827f7912e6c890f21fea10b5e5160379da38ffe5b"
+      }
+    }
+  },
+  "40fr-stock": {
+    "chrome": {
+      "/config.json": {
+        "br": 1127,
+        "sha256": "5915619c48c42faac1c5cb3d1526d1d90a18d21422addfd10db1c811a1466bb5"
+      },
+      "/model.q8.gguf": {
+        "br": 60618184,
+        "sha256": "5582f05aae9bd8fffcdf19782e5ca4c14a9c15c2233d9be6bd98e656762f5c97"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_bg.wasm": {
+        "br": 1123466,
+        "sha256": "f1a673b4985783e37bd48ec90d5bc85bb147800e8630ec0bb7e3698c31ad3f3f"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 36665,
+        "sha256": "a5e8c6060bf927ed367314f21355148fdf4acff6fadb94e49c86bc7182449433"
+      },
+      "/voice": {
+        "br": 235214,
+        "sha256": "0106f9a0d53685471695a76827f7912e6c890f21fea10b5e5160379da38ffe5b"
+      }
+    },
+    "webkit": {
+      "/config.json": {
+        "br": 1127,
+        "sha256": "5915619c48c42faac1c5cb3d1526d1d90a18d21422addfd10db1c811a1466bb5"
+      },
+      "/model.q8.gguf": {
+        "br": 60618184,
+        "sha256": "5582f05aae9bd8fffcdf19782e5ca4c14a9c15c2233d9be6bd98e656762f5c97"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_simd_bg.wasm": {
+        "br": 1125628,
+        "sha256": "3f9e190e7769f25a9a1f63f5134f743fd4482914ddbefcd161ceeb11e57563a4"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 36665,
+        "sha256": "a5e8c6060bf927ed367314f21355148fdf4acff6fadb94e49c86bc7182449433"
+      },
+      "/voice": {
+        "br": 235214,
+        "sha256": "0106f9a0d53685471695a76827f7912e6c890f21fea10b5e5160379da38ffe5b"
+      }
+    }
+  },
+  "40pt-ours": {
+    "chrome": {
+      "/catalog": {
+        "br": 6880,
+        "sha256": "874f34998ce581b94f2b8912aa015639f52b5fd62eba3ba11e1b64dcaed7d802"
+      },
+      "/engine.js": {
+        "br": 22165,
+        "sha256": "57b069a84e16de14989271f2a4da39142731608c3f210e89b23fe50b7e542e61"
+      },
+      "/packed": {
+        "br": 49099145,
+        "sha256": "0b8d0286136cf2460b7658dceda617fd44b40405f1115b82cc346fb8d7619e9a"
+      },
+      "/tokens": {
+        "br": 38970,
+        "sha256": "d0402dd1af8f76e690662ef6e30696bd8ce9f2b5b2aed098f646a33db7a71db1"
+      },
+      "/voice": {
+        "br": 235176,
+        "sha256": "593c8c56619008116b30d7ad1bae5433d6834060b5b757e51799574601badd99"
+      }
+    },
+    "webkit": {
+      "/catalog": {
+        "br": 6880,
+        "sha256": "874f34998ce581b94f2b8912aa015639f52b5fd62eba3ba11e1b64dcaed7d802"
+      },
+      "/engine.js": {
+        "br": 22165,
+        "sha256": "57b069a84e16de14989271f2a4da39142731608c3f210e89b23fe50b7e542e61"
+      },
+      "/packed": {
+        "br": 49099145,
+        "sha256": "0b8d0286136cf2460b7658dceda617fd44b40405f1115b82cc346fb8d7619e9a"
+      },
+      "/tokens": {
+        "br": 38970,
+        "sha256": "d0402dd1af8f76e690662ef6e30696bd8ce9f2b5b2aed098f646a33db7a71db1"
+      },
+      "/voice": {
+        "br": 235176,
+        "sha256": "593c8c56619008116b30d7ad1bae5433d6834060b5b757e51799574601badd99"
+      }
+    }
+  },
+  "40pt-stock": {
+    "chrome": {
+      "/config.json": {
+        "br": 1243,
+        "sha256": "010ea22cfd3857492587e8e73d4f94d01b410b6d3ce4b3245751086d527bb287"
+      },
+      "/model.q8.gguf": {
+        "br": 60569637,
+        "sha256": "e1ab3d6a1a6835ab73ac1fc1b326c9a8238292c101d2050296413ab30dba7681"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_bg.wasm": {
+        "br": 1123466,
+        "sha256": "f1a673b4985783e37bd48ec90d5bc85bb147800e8630ec0bb7e3698c31ad3f3f"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 37355,
+        "sha256": "3621ef39ec37357fbcf6b90cc138332917a05680c51a464a59e17570618cb306"
+      },
+      "/voice": {
+        "br": 235176,
+        "sha256": "593c8c56619008116b30d7ad1bae5433d6834060b5b757e51799574601badd99"
+      }
+    },
+    "webkit": {
+      "/config.json": {
+        "br": 1243,
+        "sha256": "010ea22cfd3857492587e8e73d4f94d01b410b6d3ce4b3245751086d527bb287"
+      },
+      "/model.q8.gguf": {
+        "br": 60569637,
+        "sha256": "e1ab3d6a1a6835ab73ac1fc1b326c9a8238292c101d2050296413ab30dba7681"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_simd_bg.wasm": {
+        "br": 1125628,
+        "sha256": "3f9e190e7769f25a9a1f63f5134f743fd4482914ddbefcd161ceeb11e57563a4"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 37355,
+        "sha256": "3621ef39ec37357fbcf6b90cc138332917a05680c51a464a59e17570618cb306"
+      },
+      "/voice": {
+        "br": 235176,
+        "sha256": "593c8c56619008116b30d7ad1bae5433d6834060b5b757e51799574601badd99"
+      }
+    }
+  },
+  "6.8-exact": {
+    "chrome": {
+      "/engine.js": {
+        "br": 23964,
+        "sha256": "75a97257844245a4e49beb79f0c619122bbf6a02a2af7cb5349c9766bfd374de"
+      },
+      "/packed": {
+        "br": 11089480,
+        "sha256": "b9eeff2b46f5a66922c405ed7d0c2943aceae17a050cec4ad2d7d759e4c25644"
+      }
+    },
+    "webkit": {
+      "/engine.js": {
+        "br": 23964,
+        "sha256": "75a97257844245a4e49beb79f0c619122bbf6a02a2af7cb5349c9766bfd374de"
+      },
+      "/packed": {
+        "br": 11089480,
+        "sha256": "b9eeff2b46f5a66922c405ed7d0c2943aceae17a050cec4ad2d7d759e4c25644"
+      }
+    }
+  },
+  "6.8-ours": {
+    "chrome": {
+      "/engine.js": {
+        "br": 23964,
+        "sha256": "75a97257844245a4e49beb79f0c619122bbf6a02a2af7cb5349c9766bfd374de"
+      },
+      "/packed": {
+        "br": 7652793,
+        "sha256": "d104697dd5a1220094a5da51759557c6d5e40bff75637e70b140b827cbe17588"
+      }
+    },
+    "webkit": {
+      "/engine.js": {
+        "br": 23964,
+        "sha256": "75a97257844245a4e49beb79f0c619122bbf6a02a2af7cb5349c9766bfd374de"
+      },
+      "/packed": {
+        "br": 7652793,
+        "sha256": "d104697dd5a1220094a5da51759557c6d5e40bff75637e70b140b827cbe17588"
+      }
+    }
+  },
+  "6.8-stock": {
+    "chrome": {
+      "/config.json": {
+        "br": 1166,
+        "sha256": "29bc9fd62463aca416dfbccb9401795b4e48aa132860d62454992930ac2b36b1"
+      },
+      "/model.q8.gguf": {
+        "br": 11699554,
+        "sha256": "7cb8106a65d662086a93111cc144b01daee5d264626bb481aa788f699f370183"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_bg.wasm": {
+        "br": 1123466,
+        "sha256": "f1a673b4985783e37bd48ec90d5bc85bb147800e8630ec0bb7e3698c31ad3f3f"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 36585,
+        "sha256": "6f96d721c7f5c279af1cc91e986015b67d65b92048dd508d2a441c3b564f2f0f"
+      },
+      "/voice": {
+        "br": 233124,
+        "sha256": "a0c3dcb91b2247eca56536be9ae8e8becc1c807b1136c5fe101552d6a155b24a"
+      }
+    },
+    "webkit": {
+      "/config.json": {
+        "br": 1166,
+        "sha256": "29bc9fd62463aca416dfbccb9401795b4e48aa132860d62454992930ac2b36b1"
+      },
+      "/model.q8.gguf": {
+        "br": 11699554,
+        "sha256": "7cb8106a65d662086a93111cc144b01daee5d264626bb481aa788f699f370183"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_simd_bg.wasm": {
+        "br": 1125628,
+        "sha256": "3f9e190e7769f25a9a1f63f5134f743fd4482914ddbefcd161ceeb11e57563a4"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 36585,
+        "sha256": "6f96d721c7f5c279af1cc91e986015b67d65b92048dd508d2a441c3b564f2f0f"
+      },
+      "/voice": {
+        "br": 233124,
+        "sha256": "a0c3dcb91b2247eca56536be9ae8e8becc1c807b1136c5fe101552d6a155b24a"
+      }
+    }
+  },
+  "multi-ours": {
+    "chrome": {
+      "/catalog": {
+        "br": 6880,
+        "sha256": "874f34998ce581b94f2b8912aa015639f52b5fd62eba3ba11e1b64dcaed7d802"
+      },
+      "/engine.js": {
+        "br": 22165,
+        "sha256": "57b069a84e16de14989271f2a4da39142731608c3f210e89b23fe50b7e542e61"
+      },
+      "/packed": {
+        "br": 49043802,
+        "sha256": "b9935b027a8914ba5397940e7c019b80f5608f1454674565894a47e3c8faad5f"
+      },
+      "/tokens": {
+        "br": 38361,
+        "sha256": "76dfb16545a6c019c3d619d88ab6e33357f456cc03de8957a20223ca9e55b567"
+      },
+      "/voice": {
+        "br": 233124,
+        "sha256": "a0c3dcb91b2247eca56536be9ae8e8becc1c807b1136c5fe101552d6a155b24a"
+      }
+    },
+    "webkit": {
+      "/catalog": {
+        "br": 6880,
+        "sha256": "874f34998ce581b94f2b8912aa015639f52b5fd62eba3ba11e1b64dcaed7d802"
+      },
+      "/engine.js": {
+        "br": 22165,
+        "sha256": "57b069a84e16de14989271f2a4da39142731608c3f210e89b23fe50b7e542e61"
+      },
+      "/packed": {
+        "br": 49043802,
+        "sha256": "b9935b027a8914ba5397940e7c019b80f5608f1454674565894a47e3c8faad5f"
+      },
+      "/tokens": {
+        "br": 38361,
+        "sha256": "76dfb16545a6c019c3d619d88ab6e33357f456cc03de8957a20223ca9e55b567"
+      },
+      "/voice": {
+        "br": 233124,
+        "sha256": "a0c3dcb91b2247eca56536be9ae8e8becc1c807b1136c5fe101552d6a155b24a"
+      }
+    }
+  },
+  "multi-stock": {
+    "chrome": {
+      "/config.json": {
+        "br": 768,
+        "sha256": "95e16d2c96d5e5a6097451488d61b76fef8306b0ca3e4f9a9d091f0555e4cb77"
+      },
+      "/model.q8.gguf": {
+        "br": 60506530,
+        "sha256": "bae4550c471e95485de663325600935c4ebae6d82fdbc2e6112e84f339495bce"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_bg.wasm": {
+        "br": 1123466,
+        "sha256": "f1a673b4985783e37bd48ec90d5bc85bb147800e8630ec0bb7e3698c31ad3f3f"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 36665,
+        "sha256": "a5e8c6060bf927ed367314f21355148fdf4acff6fadb94e49c86bc7182449433"
+      },
+      "/voice": {
+        "br": 233124,
+        "sha256": "a0c3dcb91b2247eca56536be9ae8e8becc1c807b1136c5fe101552d6a155b24a"
+      }
+    },
+    "webkit": {
+      "/config.json": {
+        "br": 768,
+        "sha256": "95e16d2c96d5e5a6097451488d61b76fef8306b0ca3e4f9a9d091f0555e4cb77"
+      },
+      "/model.q8.gguf": {
+        "br": 60506530,
+        "sha256": "bae4550c471e95485de663325600935c4ebae6d82fdbc2e6112e84f339495bce"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_simd_bg.wasm": {
+        "br": 1125628,
+        "sha256": "3f9e190e7769f25a9a1f63f5134f743fd4482914ddbefcd161ceeb11e57563a4"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 36665,
+        "sha256": "a5e8c6060bf927ed367314f21355148fdf4acff6fadb94e49c86bc7182449433"
+      },
+      "/voice": {
+        "br": 233124,
+        "sha256": "a0c3dcb91b2247eca56536be9ae8e8becc1c807b1136c5fe101552d6a155b24a"
+      }
+    }
+  },
+  "multide-ours": {
+    "chrome": {
+      "/catalog": {
+        "br": 6880,
+        "sha256": "874f34998ce581b94f2b8912aa015639f52b5fd62eba3ba11e1b64dcaed7d802"
+      },
+      "/engine.js": {
+        "br": 22165,
+        "sha256": "57b069a84e16de14989271f2a4da39142731608c3f210e89b23fe50b7e542e61"
+      },
+      "/packed": {
+        "br": 49043802,
+        "sha256": "b9935b027a8914ba5397940e7c019b80f5608f1454674565894a47e3c8faad5f"
+      },
+      "/tokens": {
+        "br": 38361,
+        "sha256": "76dfb16545a6c019c3d619d88ab6e33357f456cc03de8957a20223ca9e55b567"
+      },
+      "/voice": {
+        "br": 235163,
+        "sha256": "1cd9e5471568fe905906742568b5d3d2e89cdac1fa8b8272780d984d7d54ec9a"
+      }
+    },
+    "webkit": {
+      "/catalog": {
+        "br": 6880,
+        "sha256": "874f34998ce581b94f2b8912aa015639f52b5fd62eba3ba11e1b64dcaed7d802"
+      },
+      "/engine.js": {
+        "br": 22165,
+        "sha256": "57b069a84e16de14989271f2a4da39142731608c3f210e89b23fe50b7e542e61"
+      },
+      "/packed": {
+        "br": 49043802,
+        "sha256": "b9935b027a8914ba5397940e7c019b80f5608f1454674565894a47e3c8faad5f"
+      },
+      "/tokens": {
+        "br": 38361,
+        "sha256": "76dfb16545a6c019c3d619d88ab6e33357f456cc03de8957a20223ca9e55b567"
+      },
+      "/voice": {
+        "br": 235163,
+        "sha256": "1cd9e5471568fe905906742568b5d3d2e89cdac1fa8b8272780d984d7d54ec9a"
+      }
+    }
+  },
+  "multide-stock": {
+    "chrome": {
+      "/config.json": {
+        "br": 768,
+        "sha256": "95e16d2c96d5e5a6097451488d61b76fef8306b0ca3e4f9a9d091f0555e4cb77"
+      },
+      "/model.q8.gguf": {
+        "br": 60506530,
+        "sha256": "bae4550c471e95485de663325600935c4ebae6d82fdbc2e6112e84f339495bce"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_bg.wasm": {
+        "br": 1123466,
+        "sha256": "f1a673b4985783e37bd48ec90d5bc85bb147800e8630ec0bb7e3698c31ad3f3f"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 36665,
+        "sha256": "a5e8c6060bf927ed367314f21355148fdf4acff6fadb94e49c86bc7182449433"
+      },
+      "/voice": {
+        "br": 235163,
+        "sha256": "1cd9e5471568fe905906742568b5d3d2e89cdac1fa8b8272780d984d7d54ec9a"
+      }
+    },
+    "webkit": {
+      "/config.json": {
+        "br": 768,
+        "sha256": "95e16d2c96d5e5a6097451488d61b76fef8306b0ca3e4f9a9d091f0555e4cb77"
+      },
+      "/model.q8.gguf": {
+        "br": 60506530,
+        "sha256": "bae4550c471e95485de663325600935c4ebae6d82fdbc2e6112e84f339495bce"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_simd_bg.wasm": {
+        "br": 1125628,
+        "sha256": "3f9e190e7769f25a9a1f63f5134f743fd4482914ddbefcd161ceeb11e57563a4"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 36665,
+        "sha256": "a5e8c6060bf927ed367314f21355148fdf4acff6fadb94e49c86bc7182449433"
+      },
+      "/voice": {
+        "br": 235163,
+        "sha256": "1cd9e5471568fe905906742568b5d3d2e89cdac1fa8b8272780d984d7d54ec9a"
+      }
+    }
+  },
+  "multies-ours": {
+    "chrome": {
+      "/catalog": {
+        "br": 6880,
+        "sha256": "874f34998ce581b94f2b8912aa015639f52b5fd62eba3ba11e1b64dcaed7d802"
+      },
+      "/engine.js": {
+        "br": 22165,
+        "sha256": "57b069a84e16de14989271f2a4da39142731608c3f210e89b23fe50b7e542e61"
+      },
+      "/packed": {
+        "br": 49043802,
+        "sha256": "b9935b027a8914ba5397940e7c019b80f5608f1454674565894a47e3c8faad5f"
+      },
+      "/tokens": {
+        "br": 38361,
+        "sha256": "76dfb16545a6c019c3d619d88ab6e33357f456cc03de8957a20223ca9e55b567"
+      },
+      "/voice": {
+        "br": 235280,
+        "sha256": "be8c5f329070f40c39007bea13cee9503fe71599704cfe55c67d6eb51f5e6eb2"
+      }
+    },
+    "webkit": {
+      "/catalog": {
+        "br": 6880,
+        "sha256": "874f34998ce581b94f2b8912aa015639f52b5fd62eba3ba11e1b64dcaed7d802"
+      },
+      "/engine.js": {
+        "br": 22165,
+        "sha256": "57b069a84e16de14989271f2a4da39142731608c3f210e89b23fe50b7e542e61"
+      },
+      "/packed": {
+        "br": 49043802,
+        "sha256": "b9935b027a8914ba5397940e7c019b80f5608f1454674565894a47e3c8faad5f"
+      },
+      "/tokens": {
+        "br": 38361,
+        "sha256": "76dfb16545a6c019c3d619d88ab6e33357f456cc03de8957a20223ca9e55b567"
+      },
+      "/voice": {
+        "br": 235280,
+        "sha256": "be8c5f329070f40c39007bea13cee9503fe71599704cfe55c67d6eb51f5e6eb2"
+      }
+    }
+  },
+  "multies-stock": {
+    "chrome": {
+      "/config.json": {
+        "br": 768,
+        "sha256": "95e16d2c96d5e5a6097451488d61b76fef8306b0ca3e4f9a9d091f0555e4cb77"
+      },
+      "/model.q8.gguf": {
+        "br": 60506530,
+        "sha256": "bae4550c471e95485de663325600935c4ebae6d82fdbc2e6112e84f339495bce"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_bg.wasm": {
+        "br": 1123466,
+        "sha256": "f1a673b4985783e37bd48ec90d5bc85bb147800e8630ec0bb7e3698c31ad3f3f"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 36665,
+        "sha256": "a5e8c6060bf927ed367314f21355148fdf4acff6fadb94e49c86bc7182449433"
+      },
+      "/voice": {
+        "br": 235280,
+        "sha256": "be8c5f329070f40c39007bea13cee9503fe71599704cfe55c67d6eb51f5e6eb2"
+      }
+    },
+    "webkit": {
+      "/config.json": {
+        "br": 768,
+        "sha256": "95e16d2c96d5e5a6097451488d61b76fef8306b0ca3e4f9a9d091f0555e4cb77"
+      },
+      "/model.q8.gguf": {
+        "br": 60506530,
+        "sha256": "bae4550c471e95485de663325600935c4ebae6d82fdbc2e6112e84f339495bce"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_simd_bg.wasm": {
+        "br": 1125628,
+        "sha256": "3f9e190e7769f25a9a1f63f5134f743fd4482914ddbefcd161ceeb11e57563a4"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 36665,
+        "sha256": "a5e8c6060bf927ed367314f21355148fdf4acff6fadb94e49c86bc7182449433"
+      },
+      "/voice": {
+        "br": 235280,
+        "sha256": "be8c5f329070f40c39007bea13cee9503fe71599704cfe55c67d6eb51f5e6eb2"
+      }
+    }
+  },
+  "multifr-ours": {
+    "chrome": {
+      "/catalog": {
+        "br": 6880,
+        "sha256": "874f34998ce581b94f2b8912aa015639f52b5fd62eba3ba11e1b64dcaed7d802"
+      },
+      "/engine.js": {
+        "br": 22165,
+        "sha256": "57b069a84e16de14989271f2a4da39142731608c3f210e89b23fe50b7e542e61"
+      },
+      "/packed": {
+        "br": 49043802,
+        "sha256": "b9935b027a8914ba5397940e7c019b80f5608f1454674565894a47e3c8faad5f"
+      },
+      "/tokens": {
+        "br": 38361,
+        "sha256": "76dfb16545a6c019c3d619d88ab6e33357f456cc03de8957a20223ca9e55b567"
+      },
+      "/voice": {
+        "br": 235214,
+        "sha256": "0106f9a0d53685471695a76827f7912e6c890f21fea10b5e5160379da38ffe5b"
+      }
+    },
+    "webkit": {
+      "/catalog": {
+        "br": 6880,
+        "sha256": "874f34998ce581b94f2b8912aa015639f52b5fd62eba3ba11e1b64dcaed7d802"
+      },
+      "/engine.js": {
+        "br": 22165,
+        "sha256": "57b069a84e16de14989271f2a4da39142731608c3f210e89b23fe50b7e542e61"
+      },
+      "/packed": {
+        "br": 49043802,
+        "sha256": "b9935b027a8914ba5397940e7c019b80f5608f1454674565894a47e3c8faad5f"
+      },
+      "/tokens": {
+        "br": 38361,
+        "sha256": "76dfb16545a6c019c3d619d88ab6e33357f456cc03de8957a20223ca9e55b567"
+      },
+      "/voice": {
+        "br": 235214,
+        "sha256": "0106f9a0d53685471695a76827f7912e6c890f21fea10b5e5160379da38ffe5b"
+      }
+    }
+  },
+  "multifr-stock": {
+    "chrome": {
+      "/config.json": {
+        "br": 768,
+        "sha256": "95e16d2c96d5e5a6097451488d61b76fef8306b0ca3e4f9a9d091f0555e4cb77"
+      },
+      "/model.q8.gguf": {
+        "br": 60506530,
+        "sha256": "bae4550c471e95485de663325600935c4ebae6d82fdbc2e6112e84f339495bce"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_bg.wasm": {
+        "br": 1123466,
+        "sha256": "f1a673b4985783e37bd48ec90d5bc85bb147800e8630ec0bb7e3698c31ad3f3f"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 36665,
+        "sha256": "a5e8c6060bf927ed367314f21355148fdf4acff6fadb94e49c86bc7182449433"
+      },
+      "/voice": {
+        "br": 235214,
+        "sha256": "0106f9a0d53685471695a76827f7912e6c890f21fea10b5e5160379da38ffe5b"
+      }
+    },
+    "webkit": {
+      "/config.json": {
+        "br": 768,
+        "sha256": "95e16d2c96d5e5a6097451488d61b76fef8306b0ca3e4f9a9d091f0555e4cb77"
+      },
+      "/model.q8.gguf": {
+        "br": 60506530,
+        "sha256": "bae4550c471e95485de663325600935c4ebae6d82fdbc2e6112e84f339495bce"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_simd_bg.wasm": {
+        "br": 1125628,
+        "sha256": "3f9e190e7769f25a9a1f63f5134f743fd4482914ddbefcd161ceeb11e57563a4"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 36665,
+        "sha256": "a5e8c6060bf927ed367314f21355148fdf4acff6fadb94e49c86bc7182449433"
+      },
+      "/voice": {
+        "br": 235214,
+        "sha256": "0106f9a0d53685471695a76827f7912e6c890f21fea10b5e5160379da38ffe5b"
+      }
+    }
+  },
+  "multipt-ours": {
+    "chrome": {
+      "/catalog": {
+        "br": 6880,
+        "sha256": "874f34998ce581b94f2b8912aa015639f52b5fd62eba3ba11e1b64dcaed7d802"
+      },
+      "/engine.js": {
+        "br": 22165,
+        "sha256": "57b069a84e16de14989271f2a4da39142731608c3f210e89b23fe50b7e542e61"
+      },
+      "/packed": {
+        "br": 49043802,
+        "sha256": "b9935b027a8914ba5397940e7c019b80f5608f1454674565894a47e3c8faad5f"
+      },
+      "/tokens": {
+        "br": 38361,
+        "sha256": "76dfb16545a6c019c3d619d88ab6e33357f456cc03de8957a20223ca9e55b567"
+      },
+      "/voice": {
+        "br": 235176,
+        "sha256": "593c8c56619008116b30d7ad1bae5433d6834060b5b757e51799574601badd99"
+      }
+    },
+    "webkit": {
+      "/catalog": {
+        "br": 6880,
+        "sha256": "874f34998ce581b94f2b8912aa015639f52b5fd62eba3ba11e1b64dcaed7d802"
+      },
+      "/engine.js": {
+        "br": 22165,
+        "sha256": "57b069a84e16de14989271f2a4da39142731608c3f210e89b23fe50b7e542e61"
+      },
+      "/packed": {
+        "br": 49043802,
+        "sha256": "b9935b027a8914ba5397940e7c019b80f5608f1454674565894a47e3c8faad5f"
+      },
+      "/tokens": {
+        "br": 38361,
+        "sha256": "76dfb16545a6c019c3d619d88ab6e33357f456cc03de8957a20223ca9e55b567"
+      },
+      "/voice": {
+        "br": 235176,
+        "sha256": "593c8c56619008116b30d7ad1bae5433d6834060b5b757e51799574601badd99"
+      }
+    }
+  },
+  "multipt-stock": {
+    "chrome": {
+      "/config.json": {
+        "br": 768,
+        "sha256": "95e16d2c96d5e5a6097451488d61b76fef8306b0ca3e4f9a9d091f0555e4cb77"
+      },
+      "/model.q8.gguf": {
+        "br": 60506530,
+        "sha256": "bae4550c471e95485de663325600935c4ebae6d82fdbc2e6112e84f339495bce"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_bg.wasm": {
+        "br": 1123466,
+        "sha256": "f1a673b4985783e37bd48ec90d5bc85bb147800e8630ec0bb7e3698c31ad3f3f"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 36665,
+        "sha256": "a5e8c6060bf927ed367314f21355148fdf4acff6fadb94e49c86bc7182449433"
+      },
+      "/voice": {
+        "br": 235176,
+        "sha256": "593c8c56619008116b30d7ad1bae5433d6834060b5b757e51799574601badd99"
+      }
+    },
+    "webkit": {
+      "/config.json": {
+        "br": 768,
+        "sha256": "95e16d2c96d5e5a6097451488d61b76fef8306b0ca3e4f9a9d091f0555e4cb77"
+      },
+      "/model.q8.gguf": {
+        "br": 60506530,
+        "sha256": "bae4550c471e95485de663325600935c4ebae6d82fdbc2e6112e84f339495bce"
+      },
+      "/pkg/client.js": {
+        "br": 1684,
+        "sha256": "11effb4d55c3640acb9ee05d9462f36c468a0f834fdce104aa68056448af1460"
+      },
+      "/pkg/device.js": {
+        "br": 1019,
+        "sha256": "db390629ec99f1ac53c4fa03a69f687adb11e0c4c53373184387f331e3b4ec38"
+      },
+      "/pkg/fetch.js": {
+        "br": 1588,
+        "sha256": "fe28ae73b476a1b014098843335141efad3a943c98939a72d2d907ee4596582c"
+      },
+      "/pkg/gpu/codec.js": {
+        "br": 3747,
+        "sha256": "a24019481c4ce1514dfe22538afcb512614e746f60e02452f41bc58047ecab94"
+      },
+      "/pkg/gpu/dispatch.js": {
+        "br": 1675,
+        "sha256": "40eb25be815281defcd79e57e25379d382f8cf7df971578dd9dae6f86605a2c4"
+      },
+      "/pkg/gpu/engine.js": {
+        "br": 6238,
+        "sha256": "f0790bf92cd8fbbee767adcb6026d75e02401ca4cae25522bb110eedbf41f6b8"
+      },
+      "/pkg/gpu/gguf.js": {
+        "br": 1525,
+        "sha256": "bd3f277d0357c0b7ba1e16edae38a5d6fba43980293ef1ae0e2986160046f126"
+      },
+      "/pkg/gpu/kernels.js": {
+        "br": 15945,
+        "sha256": "6867d1702ae6fcbf406552dac8668414a62ed80b7a24cc22513b7383664d7a93"
+      },
+      "/pkg/gpu/lm.js": {
+        "br": 3098,
+        "sha256": "2aa526ca276f20b7e661b1f0f0ab2454c39c7c7b744e3af598120b144c005d7c"
+      },
+      "/pkg/gpu/support.js": {
+        "br": 2361,
+        "sha256": "6d08fb1c5db33d3e7a2a5f79e67ff504d9818a0460993204e58d67d2032f1647"
+      },
+      "/pkg/gpu/weights.js": {
+        "br": 4116,
+        "sha256": "d1c37634fd7b2d75e808d4eb3c508c02f8280a30620f2b4f2cf12aa7d67f93b5"
+      },
+      "/pkg/hub.js": {
+        "br": 2091,
+        "sha256": "eb500b1096901747d3fd57d2ebd687b4ea22a1432eeb73c4db655964ec8fcdfe"
+      },
+      "/pkg/index.js": {
+        "br": 4378,
+        "sha256": "c10070adeff5883037aab6b21baf2cfb274af89c2d74bf0fa182523af8995bee"
+      },
+      "/pkg/simd.js": {
+        "br": 363,
+        "sha256": "002ae86d173038fe83449b623510c2e697f3837e3a9f39c2c7445525efd9fb3b"
+      },
+      "/pkg/stt.js": {
+        "br": 2103,
+        "sha256": "89ecdeb52411b3b630aa70b0952adde77c347692a6ca81868378d266d6b57571"
+      },
+      "/pkg/threads.js": {
+        "br": 627,
+        "sha256": "19782737d03b71e028b7924d80cd5d14820f23e28ca352e65975c1a0dfccea0f"
+      },
+      "/pkg/wasm/phonon_tts.js": {
+        "br": 7493,
+        "sha256": "d92b80b0652eaa77fa852ba75a1e191a8e75d50d1c6cad4d900f700b616e7304"
+      },
+      "/pkg/wasm/phonon_tts_simd_bg.wasm": {
+        "br": 1125628,
+        "sha256": "3f9e190e7769f25a9a1f63f5134f743fd4482914ddbefcd161ceeb11e57563a4"
+      },
+      "/pkg/wav.js": {
+        "br": 642,
+        "sha256": "ffe180a940387cf3e5259e68b0a052934b9860034d2f9c82527c986e132d9ce1"
+      },
+      "/pkg/worker.js": {
+        "br": 6087,
+        "sha256": "6662155e1cfb595273ea9c0e4c01008c94f1f3f04cfb86192ba8355ddac654ae"
+      },
+      "/tokenizer.json": {
+        "br": 36665,
+        "sha256": "a5e8c6060bf927ed367314f21355148fdf4acff6fadb94e49c86bc7182449433"
+      },
+      "/voice": {
+        "br": 235176,
+        "sha256": "593c8c56619008116b30d7ad1bae5433d6834060b5b757e51799574601badd99"
+      }
+    }
+  }
+}

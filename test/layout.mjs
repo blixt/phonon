@@ -8,7 +8,9 @@ async function layout(page) {
       requestAnimationFrame(() => requestAnimationFrame(resolve)),
     );
     const items = document.querySelectorAll(
-      "h1, #controls, button, select, [data-size], .method, canvas, .languages span, footer",
+      document.querySelector("#charts")
+        ? "h1, select, .key, #selection, nav"
+        : "h1, #controls, button, select, [data-size], .method, canvas, .languages span, footer",
     );
     return Array.from(items, (el) => {
       const { x, y, width, height } = el.getBoundingClientRect();
@@ -26,7 +28,7 @@ async function layout(page) {
 
 export async function checkLayout(browser, base) {
   for (const width of [390, 820, 1280]) {
-    for (const route of ["", "31m/", "small/", "40m/"]) {
+    for (const route of ["", "31m/", "small/", "40m/", "compare/"]) {
       const page = await browser.newPage({ viewport: { width, height: 900 } });
       const { promise, resolve } = Promise.withResolvers();
       try {
@@ -49,24 +51,26 @@ export async function checkLayout(browser, base) {
         );
         const first = await layout(page);
         const context = `${route || "/"} at ${width}px`;
-        assert.ok(
-          await page.evaluate(() => {
-            const portraits = [...document.querySelectorAll("canvas")];
-            return (
-              portraits.length > 0 &&
-              portraits.every((canvas) =>
-                canvas
-                  .getContext("2d")
-                  .getImageData(0, 0, canvas.width, canvas.height)
-                  .data.some(Boolean),
-              )
-            );
-          }),
-          context + " missing portrait",
-        );
+        if (route !== "compare/")
+          assert.ok(
+            await page.evaluate(() => {
+              const portraits = [...document.querySelectorAll("canvas")];
+              return (
+                portraits.length > 0 &&
+                portraits.every((canvas) =>
+                  canvas
+                    .getContext("2d")
+                    .getImageData(0, 0, canvas.width, canvas.height)
+                    .data.some(Boolean),
+                )
+              );
+            }),
+            context + " missing portrait",
+          );
         resolve();
         await page.waitForLoadState("load");
-        if (route) await page.waitForSelector("#speak:enabled");
+        if (route === "compare/") await page.waitForSelector("#speed .bar");
+        else if (route) await page.waitForSelector("#speak:enabled");
         assert.deepEqual(await layout(page), first, context);
         assert.deepEqual(await page.evaluate(() => window.shifts), [], context);
       } finally {
@@ -75,5 +79,5 @@ export async function checkLayout(browser, base) {
       }
     }
   }
-  console.log("Stable first paint on all four pages at 390, 820 and 1280px");
+  console.log("Stable first paint on all five pages at 390, 820 and 1280px");
 }

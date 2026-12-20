@@ -1,6 +1,6 @@
 # Phonon 31M · Commercial use allowed
 
-[Try 31M](https://blixt.xyz/phonon/31m/) · [Benchmarks and implementation](https://github.com/blixt/phonon/blob/main/phonon-31m/BENCHMARKS.md) · [Model card](https://huggingface.co/gradium/phonon-31m-en)
+[Try 31M](https://blixt.xyz/phonon/31m/) · [Compare with Gradium](https://blixt.xyz/phonon/compare/) · [Benchmarks and implementation](https://github.com/blixt/phonon/blob/main/phonon-31m/BENCHMARKS.md) · [Model card](https://huggingface.co/gradium/phonon-31m-en)
 
 Stream 24 kHz English speech with word and token timings. Choose any of 37 English voices and adjust the pace. The code, model, tokenizer and [voice catalog](https://huggingface.co/gradium/phonon-voices) are available under [Apache 2.0](LICENSE). Keep the [notices](NOTICE) when redistributing.
 
