@@ -1,647 +1,80 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>blixt/phonon</title>
-<meta name="description" content="Fast text-to-speech in the browser, with a start and end time for every word." />
-<meta name="theme-color" content="#fbf5f2" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#171312" media="(prefers-color-scheme: dark)" />
-<link rel="stylesheet" href="style.css" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='14' width='6' height='15' rx='2' fill='%23e0625a'/%3E%3Crect x='13' y='4' width='6' height='25' rx='2' fill='%23e0625a'/%3E%3Crect x='23' y='10' width='6' height='19' rx='2' fill='%23e0625a'/%3E%3C/svg%3E" />
-</head>
-<body>
-<header class="top wrap">
-  <a class="mark" href="#">blixt/phonon</a>
-  <nav>
-    <a href="#results">Results</a>
-    <a href="#use-it">Use it</a>
-    <a href="#how-it-works">How it works</a>
-    <a class="gh" href="https://github.com/blixt/phonon">GitHub</a>
-  </nav>
-</header>
-<main>
-<section class="hero wrap">
-  <h1>Fast text-to-speech in the browser, with a start and end time for every word.</h1>
-  <div class="grid">
-    <section class="card demo" id="demo" aria-label="Try it">
-      <select id="model" class="model" aria-label="Model" autocomplete="off"><optgroup label="Apache 2.0"><option value="phonon-31m-en">Phonon 31M, English</option></optgroup><optgroup label="CC BY-NC 4.0, non-commercial"><option value="phonon-40m-en">Phonon 40M, English</option><option value="phonon-40m-fr">Phonon 40M, French</option><option value="phonon-40m-de">Phonon 40M, German</option><option value="phonon-40m-es">Phonon 40M, Spanish</option><option value="phonon-40m-pt">Phonon 40M, Portuguese</option><option value="phonon-40m-multilingual">Phonon 40M, 5 languages</option></optgroup></select>
-      <div class="field">
-        <textarea id="text" aria-label="Text to speak">The birch canoe slid on the smooth planks. Glue the sheet to the dark blue background.</textarea>
-        <p class="words" id="words" aria-live="off"></p>
-      </div>
-      <div class="controls">
-        <select id="voice" aria-label="Voice"><option>Delia</option></select>
-        <label>Speed <input id="speed" type="range" min="0.8" max="1.3" step="0.05" value="1" /><output id="speed-out">1.0×</output></label>
-        <button class="speak" id="speak">Speak</button>
-      </div>
-      <div class="stats">
-        <div class="stat" id="s-load"><b>44.3 MB</b><span>download</span></div>
-        <div class="stat" id="s-first"><b>–</b><span>first audio</span></div>
-        <div class="stat" id="s-speed"><b>–</b><span>real time</span></div>
-        <div class="stat" id="s-audio"><b>–</b><span>speech made</span></div>
-      </div>
-      <p class="device" id="device"><span id="device-text">&nbsp;</span><button class="copy" id="copy-details" type="button">Copy details</button></p>
-    </section>
-    <section class="card bench" id="bars" aria-label="Benchmarks"><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-label="Speed">Speed</button><button role="tab" aria-selected="false" data-label="First audio">First audio</button><button role="tab" aria-selected="false" data-label="Cold start">Cold start</button><button role="tab" aria-selected="false" data-label="First visit">First visit</button></div><div class="captions"><p class="caption">Seconds of speech per second of compute, warm.</p><p class="caption off">Milliseconds from the call to the first chunk of audio, warm.</p><p class="caption off">Milliseconds for a fresh page to load the runtime and speak one sentence, with the files cached.</p><p class="caption off">Seconds for a fresh page with nothing stored to speak, with its download at 50 Mbit/s: 44.3 MB, 66.8 MB (phonon-tts) or 331.1 MB (Kokoro).</p></div><div class="chart" data-plot></div><ul class="legend"><li><i class="s-ours"></i>blixt/phonon</li><li><i class="s-gradiumWebgpu"></i>phonon-tts WebGPU</li><li><i class="s-gradiumCpu"></i>phonon-tts CPU</li><li><i class="s-kokoro"></i>Kokoro 82M</li></ul><p class="note">Medians of 10 rounds per device. Whiskers: 25th to 75th percentile. <a href="#results">All results</a></p></section>
-  </div>
-</section>
-<div class="docs wrap">
-<section class="doc" id="what-it-does"><div><h2>What it does</h2></div><div class="body"><p>blixt/phonon is a WebGPU runtime for <a href="https://huggingface.co/gradium/phonon-31m-en">Phonon 31M</a>, an Apache-2.0 text-to-speech model by <a href="https://gradium.ai">Gradium</a>. Gradium did not make blixt/phonon. It also runs Gradium&#39;s larger 40M models in English, French, German, Spanish and Portuguese, which are not for commercial use (<a href="#other-models">Other models</a>).</p>
-<ul>
-<li>It makes 24 kHz English speech in any of Gradium&#39;s English voices, and streams the audio as it goes.</li>
-<li>It gives the start and end time of every word and of each token in it, while it speaks.</li>
-<li>The speaking speed goes from about 0.77× to 1.3×.</li>
-<li>It downloads Gradium&#39;s weights with the large matrices converted to 8-bit integers (43.7 MB, <a href="https://huggingface.co/blixt/phonon-31m-en-webgpu">on Hugging Face</a>) and keeps them in the browser&#39;s cache.</li>
-<li>It runs in Chrome on macOS and Windows and in Safari on iOS, and a user ran it in Firefox on a Pixel 10 Pro. Other browsers are not tested.</li>
-<li>Without WebGPU it runs on the CPU, in WebAssembly (<a href="#the-cpu-tier">The CPU tier</a>). On the benchmark&#39;s sentences it makes the same take as WebGPU, with the same word times. On an M3 Max it makes speech 37 times faster than real time on 8 threads and 7 times on one, against 11 and 6 times for phonon-tts on the CPU on 3 threads and one.</li>
-</ul>
-<p>Against Gradium&#39;s own browser package, <a href="https://www.npmjs.com/package/phonon-tts">phonon-tts</a>, on WebGPU, with Phonon 31M:</p>
-<ul>
-<li>Speed: 115× real time against 31× on an M3 Max, 73× against 21× on an RTX 2080 Ti, and 26× against 13× on an iPhone 17 Pro.</li>
-<li>First audio of a sentence: 3 ms against 15 ms on the M3 Max, and 11 ms against 44 ms on the iPhone.</li>
-<li>A fresh page with the model cached: first audio after 46 ms against 373 ms on the M3 Max.</li>
-<li>First visit: 44.3 MB to download against 66.8 MB. With the download at 50 Mbit/s, first audio after 7.2 s against 10.9 s on the M3 Max, and 7.3 s against 11.3 s on the iPhone.</li>
-<li>Word times: phonon-tts gives none.</li>
-<li>Speech quality: Whisper heard no word errors in 110 clips, against 0.22% for phonon-tts. Speaker similarity is the same, and UTMOS predicts 4.40 for both.</li>
-</ul>
-</div></section>
-<section class="doc" id="results"><div><h2>Results</h2></div><div class="body">
-
-
-<!-- results:start -->
-<div class="table"><table>
-<thead>
-<tr>
-<th>Device</th>
-<th>Runtime</th>
-<th align="right">Speed (× real time)</th>
-<th align="right">First audio, warm (ms)</th>
-<th align="right">Cold start (ms)</th>
-<th align="right">First visit at 50 Mbit/s (s)</th>
-<th align="right">Download (MB)</th>
-<th align="right">All 11 phrases, warm (s)</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>MacBook Pro, M3 Max</td>
-<td><strong>blixt/phonon</strong></td>
-<td align="right">115</td>
-<td align="right">3.2</td>
-<td align="right">46</td>
-<td align="right">7.2</td>
-<td align="right">44.3</td>
-<td align="right">0.4</td>
-</tr>
-<tr>
-<td>MacBook Pro, M3 Max</td>
-<td>phonon-tts, WebGPU</td>
-<td align="right">31</td>
-<td align="right">14.9</td>
-<td align="right">373</td>
-<td align="right">10.9</td>
-<td align="right">66.8</td>
-<td align="right">1.8</td>
-</tr>
-<tr>
-<td>MacBook Pro, M3 Max</td>
-<td>phonon-tts, CPU</td>
-<td align="right">15</td>
-<td align="right">9.8</td>
-<td align="right">324</td>
-<td align="right">10.9</td>
-<td align="right">66.8</td>
-<td align="right">3.9</td>
-</tr>
-<tr>
-<td>MacBook Pro, M3 Max</td>
-<td>Kokoro 82M, WebGPU</td>
-<td align="right">14</td>
-<td align="right">207.4</td>
-<td align="right">847</td>
-<td align="right">54.1</td>
-<td align="right">331.1</td>
-<td align="right">4.1</td>
-</tr>
-<tr>
-<td>PC, RTX 2080 Ti</td>
-<td><strong>blixt/phonon</strong></td>
-<td align="right">73</td>
-<td align="right">6.1</td>
-<td align="right">177</td>
-<td align="right">7.3</td>
-<td align="right">44.3</td>
-<td align="right">0.7</td>
-</tr>
-<tr>
-<td>PC, RTX 2080 Ti</td>
-<td>phonon-tts, WebGPU</td>
-<td align="right">21</td>
-<td align="right">26.5</td>
-<td align="right">702</td>
-<td align="right">11.3</td>
-<td align="right">66.8</td>
-<td align="right">2.7</td>
-</tr>
-<tr>
-<td>PC, RTX 2080 Ti</td>
-<td>phonon-tts, CPU</td>
-<td align="right">6</td>
-<td align="right">25.5</td>
-<td align="right">569</td>
-<td align="right">11.1</td>
-<td align="right">66.8</td>
-<td align="right">10.1</td>
-</tr>
-<tr>
-<td>PC, RTX 2080 Ti</td>
-<td>Kokoro 82M, WebGPU</td>
-<td align="right">11</td>
-<td align="right">271.7</td>
-<td align="right">2022</td>
-<td align="right">55.5</td>
-<td align="right">330.0</td>
-<td align="right">5.2</td>
-</tr>
-<tr>
-<td>iPhone 17 Pro, Safari 27.2</td>
-<td><strong>blixt/phonon</strong></td>
-<td align="right">26</td>
-<td align="right">10.7</td>
-<td align="right">147</td>
-<td align="right">7.3</td>
-<td align="right">44.3</td>
-<td align="right">2.1</td>
-</tr>
-<tr>
-<td>iPhone 17 Pro, Safari 27.2</td>
-<td>phonon-tts, WebGPU</td>
-<td align="right">13</td>
-<td align="right">43.8</td>
-<td align="right">550</td>
-<td align="right">11.3</td>
-<td align="right">66.8</td>
-<td align="right">5.1</td>
-</tr>
-<tr>
-<td>iPhone 17 Pro, Safari 27.2</td>
-<td>phonon-tts, CPU</td>
-<td align="right">6</td>
-<td align="right">31.2</td>
-<td align="right">568</td>
-<td align="right">12.0</td>
-<td align="right">66.8</td>
-<td align="right">10.5</td>
-</tr>
-<tr>
-<td>iPhone 17 Pro, Safari 27.2</td>
-<td>Kokoro 82M, WebGPU</td>
-<td align="right">did not finish</td>
-<td align="right">did not finish</td>
-<td align="right">did not finish</td>
-<td align="right">did not finish</td>
-<td align="right">–</td>
-<td align="right">did not finish</td>
-</tr>
-</tbody></table></div>
-<!-- results:end --><p>Each value is a median, and the bars show the 25th and 75th percentiles. Speed is seconds of speech per second of compute, over every phrase of every warm run: 30× means that 10 seconds of speech take about a third of a second to make. Cold start is a fresh page that loads the runtime and speaks one sentence, with the files already in the browser&#39;s cache. First visit is the same on a page that first deletes everything its site stores, so it downloads every file, and it is given at 50 Mbit/s: the time any download was running is replaced by the bytes the visit downloaded at that speed. A first visit is otherwise mostly download time, which depends on the connection, not on the runtime. Its bytes are what came over the network (Download in the table) and each runtime&#39;s own code at its gzip size, as a static host serves it. Kokoro&#39;s first audio is its whole first sentence, because the benchmark gives it one sentence per call.</p>
-<p>blixt/phonon gets faster as texts get longer, because each text has a fixed cost before its first frame. The other runtimes stay near one speed:</p>
-<figure class="chart-box chart-length" data-chart="length" aria-label="Speed against text length"><div class="captions"><p class="caption">Each dot is one warm phrase. Log scales.</p></div><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-label="M3 Max">M3 Max</button><button role="tab" aria-selected="false" data-label="RTX 2080 Ti">RTX 2080 Ti</button><button role="tab" aria-selected="false" data-label="iPhone 17 Pro">iPhone 17 Pro</button></div><div class="chart" data-plot></div><ul class="legend"><li><button aria-pressed="true" data-runtime="ours"><i class="s-ours"></i>blixt/phonon</button></li><li><button aria-pressed="true" data-runtime="gradiumWebgpu"><i class="s-gradiumWebgpu"></i>phonon-tts WebGPU</button></li><li><button aria-pressed="true" data-runtime="gradiumCpu"><i class="s-gradiumCpu"></i>phonon-tts CPU</button></li><li><button aria-pressed="true" data-runtime="kokoro"><i class="s-kokoro"></i>Kokoro 82M</button></li></ul></figure>
-<p>The word times come from the model&#39;s attention, corrected with the audio&#39;s loudness. This figure compares each word start with <a href="https://huggingface.co/facebook/wav2vec2-base-960h">wav2vec2</a> forced alignment of the same audio:</p>
-<figure class="chart-box chart-timing" data-chart="timing" aria-label="Word timing error"><div class="captions"><p class="caption">712 words, 4 voices. Median absolute error 65 ms, 76% within 100 ms.</p></div><div class="chart" data-plot></div></figure>
-<p>All four runtimes speak clearly. <a href="https://github.com/blixt/phonon/blob/main/bench/quality.py">bench/quality.py</a> scored each runtime&#39;s 110 warm clips on the M3 Max with <a href="https://huggingface.co/openai/whisper-large-v3-turbo">Whisper large-v3-turbo</a> and <a href="https://github.com/tarepan/SpeechMOS">UTMOS</a>:</p>
-<figure class="chart-box chart-quality" data-chart="quality" aria-label="Quality"><div class="captions"><p class="caption">Lines show 95% intervals.</p></div><div class="chart" data-plot></div></figure>
-</div></section>
-<section class="doc" id="listen"><div><h2>Listen</h2></div><div class="body"><p>The <a href="listen.html">listening page</a> plays every benchmark phrase from each runtime, side by side. The three Phonon runtimes use the same model and the same voice (Delia). They sample with different random numbers, so each clip is a different take of the same text. Kokoro 82M is a different model, there for reference. The clips are also in <a href="https://github.com/blixt/phonon/tree/main/docs/audio">docs/audio</a>.</p>
-<div class="listen" id="listen-players"><select aria-label="Phrase"><option value="h01">The birch canoe slid on the smooth planks.</option><option value="h02">Glue the sheet to the dark blue background.</option><option value="h03">It's easy to tell the depth of a well.</option><option value="h04">These days a chicken leg is a rare dish.</option><option value="h05">Rice is often served in round bowls.</option><option value="h06">The juice of lemons makes fine punch.</option><option value="h07">The box was thrown beside the parked truck.</option><option value="h08">The hogs were fed chopped corn and garbage.</option><option value="h09">Four hours of steady work faced us.</option><option value="h10">A large size in stockings is hard to sell.</option><option value="rainbow">When the sunlight strikes raindrops in the air, they act as a prism and form a rainbow. …</option></select><div class="players"><button aria-pressed="false" data-runtime="ours"><i class="s-ours"></i><span>blixt/phonon<small>WebGPU</small></span></button><button aria-pressed="false" data-runtime="gradiumWebgpu"><i class="s-gradiumWebgpu"></i><span>phonon-tts<small>WebGPU</small></span></button><button aria-pressed="false" data-runtime="gradiumCpu"><i class="s-gradiumCpu"></i><span>phonon-tts<small>CPU</small></span></button><button aria-pressed="false" data-runtime="kokoro"><i class="s-kokoro"></i><span>Kokoro 82M<small>different model</small></span></button></div></div></div></section>
-<section class="doc" id="use-it"><div><h2>Use it</h2></div><div class="body"><pre><code class="language-sh">npm install github:blixt/phonon   # the package is named phonon-webgpu
-</code></pre>
-<pre><code class="language-js">import { Phonon } from &quot;phonon-webgpu&quot;;
-
-const tts = await Phonon.load({ progress: (percent) =&gt; console.log(percent) });
-const speech = await tts.speak(&quot;The birch canoe slid on the smooth planks.&quot;, {
-  voice: &quot;Delia&quot;, // any voice of Gradium&#39;s catalog in the model&#39;s languages: tts.voices
-  speed: 1,
-  onAudio: (samples) =&gt; {}, // each chunk, as soon as it exists
-  onWord: (word) =&gt; {}, // each word with its times, in order, as soon as they are known
-});
-// speech.audio: Float32Array at speech.sampleRate (24000)
-// speech.words: [{ text: &quot;The&quot;, start: 0.13, end: 0.40, tokens: [{ text: &quot;The&quot;, start: 0.13, end: 0.40 }] }, …], in seconds
-// speech.tokens: every token&#39;s time
-</code></pre>
-<p><code>onWord</code> gives the same words as <code>speech.words</code>, as soon as nothing still to come can change them. <code>tts.words(text)</code> lists the words and their tokens before speaking, so a page can lay them out first. The demo does that, and lights each word token by token while it is heard, so a long compound like &quot;Donaudampfschifffahrtsgesellschaft&quot; lights in pieces.</p>
-<p><code>Phonon.load</code> runs on WebGPU when the browser gives it an adapter, and otherwise on the CPU, in a worker. <code>backend: &quot;webgpu&quot;</code> or <code>&quot;cpu&quot;</code> picks one, and <code>tts.backend</code> says which runs (on the CPU, with its threads and its WebAssembly build). The CPU uses threads only on a cross-origin isolated page, one served with <code>Cross-Origin-Opener-Policy: same-origin</code> and <code>Cross-Origin-Embedder-Policy: require-corp</code>. Elsewhere it runs on one thread. <code>threads</code> sets how many, and by default it is one per core, at most 8. The first load downloads 44.3 MB from Hugging Face (the weights, the tokenizer and a voice), and later loads read them from the browser&#39;s cache. <code>tts.close()</code> releases a model: its GPU device, or its worker and threads.</p>
-<p><code>dist/phonon.js</code> is 25,116 bytes with gzip. The CPU tier&#39;s files are in <code>dist/cpu</code>, and a page fetches them only when it runs on the CPU: the page&#39;s side of the engine (1,343 bytes with gzip), its worker (14,077 bytes) and one WebAssembly module (16,802 bytes, or 17,016 for the build without relaxed SIMD). Minified, as the demo serves them, the first two are 980 and 9,832 bytes.</p>
-<p>The code is in <a href="https://github.com/blixt/phonon/tree/main/src">src</a>: <a href="https://github.com/blixt/phonon/blob/main/src/lm.ts">lm.ts</a> has the language model and <a href="https://github.com/blixt/phonon/blob/main/src/codec.ts">codec.ts</a> the audio decoder, as ops of a backend (<a href="https://github.com/blixt/phonon/blob/main/src/graph.ts">graph.ts</a>). <a href="https://github.com/blixt/phonon/blob/main/src/gpu.ts">gpu.ts</a> runs those ops on WebGPU with the WGSL shaders of <a href="https://github.com/blixt/phonon/blob/main/src/kernels.ts">kernels.ts</a>, and <a href="https://github.com/blixt/phonon/blob/main/src/cpu.ts">cpu.ts</a> runs them in WebAssembly, with the Rust kernels of <a href="https://github.com/blixt/phonon/tree/main/cpu">cpu</a>. <a href="https://github.com/blixt/phonon/blob/main/src/engine.ts">engine.ts</a> is the loop that drives either, and <a href="https://github.com/blixt/phonon/blob/main/src/timing.ts">timing.ts</a> makes the word times.</p>
-</div></section>
-<section class="doc" id="other-models"><div><h2>Other models</h2></div><div class="body"><p>Gradium also publishes six Phonon 40M models. They have 9 language-model layers where Phonon 31M has 6, and they are under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, which does not allow commercial use. blixt/phonon runs all of them, from conversions in <a href="https://huggingface.co/blixt/phonon-40m-webgpu">blixt/phonon-40m-webgpu</a> (53.7 MB each), and the <a href="#demo">demo</a> has them in its model menu.</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>Model</th>
-<th>Languages</th>
-<th>License</th>
-<th align="right">First download</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>phonon-31m-en</code> (the default)</td>
-<td>English</td>
-<td>Apache 2.0</td>
-<td align="right">44.3 MB</td>
-</tr>
-<tr>
-<td><code>phonon-40m-en</code></td>
-<td>English</td>
-<td>CC BY-NC 4.0</td>
-<td align="right">54.3 MB</td>
-</tr>
-<tr>
-<td><code>phonon-40m-fr</code>, <code>phonon-40m-de</code>, <code>phonon-40m-es</code>, <code>phonon-40m-pt</code></td>
-<td>French, German, Spanish, Portuguese</td>
-<td>CC BY-NC 4.0</td>
-<td align="right">54.3 MB</td>
-</tr>
-<tr>
-<td><code>phonon-40m-multilingual</code></td>
-<td>all five</td>
-<td>CC BY-NC 4.0</td>
-<td align="right">54.3 MB</td>
-</tr>
-</tbody></table></div>
-<p>Gradium&#39;s listeners preferred each one-language model to the multilingual one in its language, and Phonon 31M about as much as the multilingual model in English (<a href="https://huggingface.co/gradium/phonon-40m-multilingual#benchmarks">model card</a>). A model&#39;s voices are the catalog&#39;s voices in its languages:</p>
-<pre><code class="language-js">const tts = await Phonon.load({ model: &quot;phonon-40m-fr&quot; });
-const speech = await tts.speak(&quot;Le petit chat dort au soleil près de la fenêtre.&quot;, { voice: &quot;Coralie&quot; });
-</code></pre>
-<p>A shorter run of the benchmark on the M3 Max checked Phonon 40M multilingual against phonon-tts with the same model, with the 31M runtimes in the same rounds: 3 rounds of first visits, then 5 rounds of cold runs and 5 rounds of warm runs, on the same English texts in the voice Delia (<a href="https://github.com/blixt/phonon/tree/main/bench/results/40m">bench/results/40m</a>). The three extra layers make each frame cost more, and the other 40M models do the same work:</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>Runtime</th>
-<th>Model</th>
-<th align="right">Speed (× real time)</th>
-<th align="right">First audio, warm (ms)</th>
-<th align="right">Cold start (ms)</th>
-<th align="right">First visit at 50 Mbit/s (s)</th>
-<th align="right">Download (MB)</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>blixt/phonon</strong></td>
-<td>31M</td>
-<td align="right">116</td>
-<td align="right">2.6</td>
-<td align="right">43</td>
-<td align="right">7.2</td>
-<td align="right">44.3</td>
-</tr>
-<tr>
-<td><strong>blixt/phonon</strong></td>
-<td>40M multilingual</td>
-<td align="right">96</td>
-<td align="right">3.2</td>
-<td align="right">50</td>
-<td align="right">8.7</td>
-<td align="right">54.3</td>
-</tr>
-<tr>
-<td>phonon-tts, WebGPU</td>
-<td>31M</td>
-<td align="right">29</td>
-<td align="right">19.5</td>
-<td align="right">345</td>
-<td align="right">10.9</td>
-<td align="right">66.8</td>
-</tr>
-<tr>
-<td>phonon-tts, WebGPU</td>
-<td>40M multilingual</td>
-<td align="right">25</td>
-<td align="right">28.9</td>
-<td align="right">211</td>
-<td align="right">12.5</td>
-<td align="right">76.6</td>
-</tr>
-</tbody></table></div>
-</div></section>
-<section class="doc" id="how-it-works"><div><h2>How it works</h2><ul class="toc"><li><a href="#starting-point">Starting point</a></li><li><a href="#weights">Weights</a></li><li><a href="#speed">Speed</a></li><li><a href="#the-cpu-tier">The CPU tier</a></li><li><a href="#word-timings">Word timings</a></li><li><a href="#sampling">Sampling</a></li><li><a href="#failed-experiments">Failed experiments</a></li><li><a href="#benchmark-notes">Benchmark notes</a></li><li><a href="#open-work">Open work</a></li></ul></div><div class="body"><p>Everything here goes beyond what the model card and the phonon-tts source say. &quot;The reference&quot; is the PyTorch model in Hugging Face Transformers (<code>GradiumPhononTTSForConditionalGeneration</code>), and the baseline is phonon-tts 0.6.0. Numbers marked (A/B) are the effect of one technique, measured with and without it on the M3 Max in headless Chrome. They are not from the benchmark above.</p>
-<h3 id="starting-point">Starting point</h3>
-<p>The engine is new code: WGSL compute shaders, TypeScript and, for the CPU, Rust compiled to WebAssembly, with no phonon-tts or ONNX Runtime inside. <a href="https://github.com/blixt/phonon/blob/main/bench/parity.py">bench/parity.py</a> checks the engine against the reference. It runs the reference in f32 with the engine&#39;s own noise in place of <code>torch.randn</code>, so both should make the same take of each text. On the 11 benchmark texts in the voice Delia, all 11 came out the same length to the frame (the Rainbow passage is 349 frames). The log-mel distance from the reference was 2.6 dB on average, and the waveforms correlated at 0.51. For scale, the reference with a different seed was 9.5 dB away, correlated at 0.21, and had a different length in 6 of the 11 texts. The waveforms are not identical, because int8 weights and an f16 key/value cache change the fine detail of each frame.</p>
-<p>The tokenizer must be <code>tokenizer.5.0.0.json</code>, not <code>tokenizer.json</code>. Only the first has the 191 normalizer rules the model expects, which, for example, turn brackets into commas and add a final period. <a href="https://github.com/blixt/phonon/blob/main/src/tokenizer.ts">tokenizer.ts</a> runs those rules, Metaspace splitting and a Unigram Viterbi search with byte fallback, and its ids match the Python tokenizer.</p>
-<h3 id="weights">Weights</h3>
-<p><a href="https://github.com/blixt/phonon/blob/main/scripts/build-weights.ts">scripts/build-weights.ts</a> converts Gradium&#39;s <code>model.safetensors</code> (the language model in bf16, the codec decoder in f32) once, with <a href="https://github.com/blixt/phonon/blob/main/src/checkpoint.ts">checkpoint.ts</a>, into the file the library downloads from <a href="https://huggingface.co/blixt/phonon-31m-en-webgpu">blixt/phonon-31m-en-webgpu</a>. It does not use the GGUF file.</p>
-<ul>
-<li>The checkpoint stores rotary pairs interleaved (dims 2j and 2j+1). The converter moves the rows of q and k to halves (j and j+32) in each head, so a kernel rotates with two contiguous reads.</li>
-<li>The flow head does one LSD step, from time 0 to time 1. Its time embedding is the same at every step, and the converter adds it once to the bias of <code>cond_embed</code>.</li>
-<li>The codec&#39;s latent projection (1×1, no bias) is merged into the depthwise ×16 upsampling weights, and one kernel denormalizes, projects and upsamples the latents.</li>
-<li>The codec transformer&#39;s layer scales are multiplied into its output projection and second MLP weights.</li>
-<li>Convolution weights become [out][tap][in]. Transposed convolutions have kernel = 2 × stride, and each becomes one GEMM per output phase, [out][phase][tap][in], in which a kernel gathers its inputs and never scatters.</li>
-<li>Every tensor with 16,384 values or more becomes int8, with one f16 scale per 32 values along its rows. The scale is max |value| / 127 after rounding the values to f16, and quantized values round half to even. Other tensors stay f16. Shaders read the whole blob as <code>u32</code> words and unpack with <code>unpack4xI8</code> and <code>unpack2x16float</code>, and all arithmetic is f32, which means no shader needs the <code>shader-f16</code> feature.</li>
-<li>On the 110 warm clips per runtime of the benchmark, Whisper large-v3-turbo found no word errors in blixt/phonon&#39;s speech (95% interval 0 to 0%), against 0.22% (0 to 0.54%) for phonon-tts on WebGPU. The paired difference is −0.22 points (−0.53 to 0). WavLM speaker embeddings of blixt/phonon&#39;s clips are as close to phonon-tts&#39;s clips of the same text (cosine 0.988) as phonon-tts&#39;s clips are to each other across seeds (0.989). UTMOS predicts 4.40 for both. Nobody has run a listening test.</li>
-<li>The file is 43.7 MB, against 103 MB for the checkpoint and 64.5 MB for Gradium&#39;s GGUF file. <code>npm run build-weights</code> rebuilds it byte for byte, and its model card gives the SHA-256.</li>
-<li>The 40M checkpoints have the same tensors, with 9 language-model layers in place of 6. The converter reads the layer count from the checkpoint. Each file is 53.7 MB, against 122 MB for a checkpoint and 74.6 MB for Gradium&#39;s GGUF file. Each model has its own tokenizer, and blixt/phonon&#39;s ids match the Python tokenizer&#39;s on text in all 5 languages. Whisper large-v3-turbo heard test sentences from each model in its languages as written.</li>
-</ul>
-<h3 id="speed">Speed</h3>
-<p>In order of their effect:</p>
-<ol>
-<li>The whole autoregressive loop stays on the GPU. A 32-byte state buffer holds the position the next step reads, the frame it makes, the end of speech and the codec&#39;s position (<code>STATE</code> in <a href="https://github.com/blixt/phonon/blob/main/src/kernels.ts">kernels.ts</a>), and each step&#39;s last kernel moves it on. The page encodes many steps into one submit without reading anything back. Results come back through mapped staging buffers, up to 3 submits behind the GPU.</li>
-<li>One GEMV kernel does every single-row matrix product. 32 lanes work on each output row, each lane loads 16 bytes of weights at a time, and the lanes sum with subgroup operations where every subgroup has exactly 32 lanes (Apple and NVIDIA). Other GPUs use a shared-memory reduction, which is also tested. LayerNorm, with its affine weights and the flow head&#39;s adaLN modulation, runs as the GEMV&#39;s prologue in one pass (sum and sum of squares). Together with the int8 weights, this GEMV cuts the language model&#39;s step from 0.65 ms to 0.30 ms (A/B).</li>
-<li>Each voice is prefilled once. A voice is 125 rows of speaker latents. The engine runs them through the language model&#39;s layers once (the last layer only as far as its keys and values) and keeps their keys and values (1.5 MB in f16 for the 6 layers of Phonon 31M), and each text copies them into the cache and prefills only its own tokens. This cuts first audio from 8.8 ms to 4.9 ms (A/B).</li>
-<li>Nothing is allocated per request. All buffers and bind groups exist from the start: about 108 MB with Phonon 31M, plus 1.5 MB for each voice used. The key/value cache is f16.</li>
-<li>A step&#39;s attention is split over the keys (flash-decoding). 8 workgroups per head each take a share of the keys and leave a partial sum with its maximum, and the output projection&#39;s GEMV merges the splits in its prologue, at no extra dispatch. Inside a split, 8 lanes share each key for the scores, and 16 lanes × 8 key groups make the values. This halves a layer&#39;s attention, from 30 µs to 15 µs (A/B).</li>
-<li>The GPU decides the end of speech. The step&#39;s last kernel computes the end-of-speech logit, and when it passes 4.0 the kernel writes how many frames to keep. Every heavy kernel reads that number and returns at once for later frames, which makes the steps a submit runs past the end cost about 2 µs each. On short texts, this raises the speed from 115× to 130× (A/B).</li>
-<li>Audio comes out in chunks of 1, 2, 4 and then 8 frames. All chunk sizes share one decoder state: the codec transformer&#39;s ring of keys and values (window 251, ring 512 positions at 200 Hz) and each convolution stage&#39;s left context. After each chunk, one small kernel moves every stage&#39;s last rows to its front, and the convolutions never need a position. The engine clears that context before each text. Chunk size does not change the audio in my tests, though the repository has no test for it.</li>
-<li>Pipelines compile in the background. Each bind group layout is read from its shader&#39;s <code>@binding</code> declarations, which lets bind groups exist before <code>createComputePipelineAsync</code> finishes. This cuts the first request after a load from about 53 ms to 13-19 ms (A/B).</li>
-<li>The prefill has 4 fixed sizes. The text and BOS rows are padded to 64, 128, 192 or 256 rows, each size has prebuilt operations, and a text only writes its ids. Padding rows cannot change the real rows, because attention is causal. Each padding row writes keys and values at a position after BOS, and the step at that position writes its own key and value before it reads the cache. After the prefill, the BOS row is copied to row 0, where the step&#39;s flow head reads.</li>
-<li>The codec&#39;s convolutions are split-K GEMMs with 64×64 tiles, A and B in shared memory as vec4 along K (16 KB, the portable limit). When a GEMM has few output tiles, K is split to reach about 160 workgroups and a second kernel sums the parts. Row tiles are capped at 4 when choosing the splits, so all text lengths share a few shader variants.</li>
-<li>The prefill and the codec transformer use a flash-style attention kernel: 16 query rows share each tile of 16 keys in shared memory, with an online softmax. It gives about 2% (A/B).</li>
-</ol>
-<p>An empty dependent dispatch costs about 1.6 µs in Chrome and WebKit on the M3 Max. A Phonon 31M step has 49 dispatches (5 for each of the 6 layers, 19 for the flow head and the end of the step), and their barriers and ramps take about a third of its 300 µs.</p>
-<h3 id="the-cpu-tier">The CPU tier</h3>
-<p>A browser without WebGPU runs the same model on the CPU. <a href="https://github.com/blixt/phonon/blob/main/src/lm.ts">lm.ts</a> and <a href="https://github.com/blixt/phonon/blob/main/src/codec.ts">codec.ts</a> build their ops through an interface (<a href="https://github.com/blixt/phonon/blob/main/src/graph.ts">graph.ts</a>) that both backends implement, so both run one graph, and <a href="https://github.com/blixt/phonon/blob/main/src/engine.ts">engine.ts</a> drives both with the same loop. The CPU&#39;s ops are about a dozen kernels in Rust with WebAssembly SIMD (<a href="https://github.com/blixt/phonon/tree/main/cpu">cpu</a>), in one module of 77 KB (17 KB with gzip), and a worker of 10 KB with gzip. Each op is a descriptor of a few words in the module&#39;s memory, written once when the graph is built, and a submit runs its ops in one call. The engine runs in a worker, so speaking never blocks the page. The weights are the same file. The key and value cache is f32, where WebGPU&#39;s is f16.</p>
-<p>On the M3 Max, under load from other work (load average about 20), in Chrome, interleaved over 5 rounds of the 11 benchmark texts:</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>Runtime</th>
-<th align="right">Threads</th>
-<th align="right">Speed (× real time)</th>
-<th align="right">First audio, warm (ms)</th>
-<th align="right">Cold start (ms)</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>blixt/phonon, CPU</strong></td>
-<td align="right">8</td>
-<td align="right">37.5</td>
-<td align="right">4.0</td>
-<td align="right">86</td>
-</tr>
-<tr>
-<td><strong>blixt/phonon, CPU</strong></td>
-<td align="right">3</td>
-<td align="right">17.8</td>
-<td align="right">8.5</td>
-<td align="right">99</td>
-</tr>
-<tr>
-<td><strong>blixt/phonon, CPU</strong></td>
-<td align="right">1</td>
-<td align="right">7.0</td>
-<td align="right">20.1</td>
-<td align="right">138</td>
-</tr>
-<tr>
-<td>phonon-tts, CPU</td>
-<td align="right">3</td>
-<td align="right">11.2</td>
-<td align="right">12.2</td>
-<td align="right">310</td>
-</tr>
-<tr>
-<td>phonon-tts, CPU</td>
-<td align="right">1</td>
-<td align="right">5.7</td>
-<td align="right">23.6</td>
-<td align="right">451</td>
-</tr>
-</tbody></table></div>
-<p>In order of their effect:</p>
-<ol>
-<li>Relaxed SIMD. A second build of the module uses <code>f32x4.relaxed_madd</code>, a fused multiply-add, and the page loads it where the browser validates it (Chrome 114, Firefox 146). It makes speech 1.47 times faster on one thread (7.1× against 4.8×, A/B). Safari has no relaxed SIMD and runs the other build.</li>
-<li>Threads. With shared memory, pool workers take part in every op. Each op&#39;s work is in units that threads claim from a counter in chunks, so a thread on an efficiency core, or one the system preempts, holds back no one. An op waits only for the threads that joined it, and a thread that wakes after the engine&#39;s thread has finished the op skips it. On 12 threads this gives 38.5× against 28.5× for fixed shares, and on 16 threads of a busy machine 22.7× against 10.5× (A/B). Speech is the same for any number of threads: a unit&#39;s sums never depend on which thread runs it.</li>
-<li>Dot-product GEMM tiles. A tile of rows by columns keeps its sums along K in vector lanes, from contiguous loads of the activations and of the weights dequantized into a panel, and adds the lanes once at its end. On the codec&#39;s first convolution it ran at 31 GMAC/s against 23 for the best tile that broadcasts one activation at a time (A/B). The best shape depends on the CPU: 4 × 4 or 2 × 8 on the M3 Max, and 2 × 4 on a Ryzen 7 9700X, which has 16 SIMD registers to the M3&#39;s 32 (35 against 25 GMAC/s). The engine times each shape on two of the codec&#39;s products when it first loads (70 ms on one thread of the M3 Max) and keeps the fastest in the browser&#39;s cache.</li>
-<li>No work on padding. A text&#39;s prefill marks its padding rows (<code>Gate</code> &quot;text&quot; in <a href="https://github.com/blixt/phonon/blob/main/src/graph.ts">graph.ts</a>), and the CPU skips them. WebGPU still computes them, as its prefill sizes are fixed, and its output is unchanged. This cut first audio of a sentence on one thread from 48 ms to 20 ms in the benchmark.</li>
-<li>int16 GEMV. An LM step&#39;s input is rounded to int16 with one scale per 32 values, and each row of int8 weights meets it in <code>i32x4.dot_i16x8_s</code>, 8 products per instruction. It made the GEMVs 1.7 to 2.3 times faster on the Ryzen, and speech 3% faster on the M3 Max (A/B).</li>
-</ol>
-<p>The threads need a cross-origin isolated page, and GitHub Pages cannot set headers. The demo, when it finds no WebGPU adapter, registers a small service worker (<a href="https://github.com/blixt/phonon/blob/main/site/coi.js">coi.js</a>) that adds them, and moves to its own URL with <code>?cpu</code>. The service worker&#39;s scopes are that URL and the folder <code>cpu/</code> of the CPU tier&#39;s files, as a worker&#39;s script is matched by its own URL. It never controls the demo&#39;s plain URL, so a visitor with WebGPU is never controlled, isolated or reloaded, in any tab. A page that finds an adapter unregisters it, and a <code>?cpu</code> page with an adapter moves back to the plain URL. This was tested in headless Chrome in both orders, a visit without WebGPU then one with it and the reverse, and the CPU side in Firefox and WebKit. On the M3 Max the reload makes the CPU tier about 5 times faster (37.5× on 8 threads against 7.0× on one), and the reload took 80 to 100 ms from a local server, on a first visit that downloads 44 MB anyway. To compare the two tiers on one device, open the demo with <code>?cpu=force</code>: it then runs on the CPU, with threads, even where WebGPU works. A library user can set the headers on their own server, or run on one thread.</p>
-<p>The CPU tier is checked against WebGPU and the reference:</p>
-<ul>
-<li><a href="https://github.com/blixt/phonon/blob/main/bench/ops.mjs">bench/ops.mjs</a> runs every op of the graph on WebGPU and on the CPU with the model&#39;s weights and fixed inputs: each GEMM tile shape, both GEMVs and both builds, 268 outputs. Each output must be within 1e-4 of its largest value, 1e-3 with the int16 GEMV, and 2e-3 where WebGPU keeps the cache in f16 or takes the sine of a large angle. A kernel that changes on one side fails it.</li>
-<li><a href="https://github.com/blixt/phonon/blob/main/bench/golden.mjs">bench/golden.mjs</a> speaks 5 clips on each backend and checks each against the reference&#39;s take (<a href="https://github.com/blixt/phonon/blob/main/bench/golden.json">bench/golden.json</a>, from <a href="https://github.com/blixt/phonon/blob/main/bench/golden.py">bench/golden.py</a>): the same length in frames, within 4 dB in log-mel distance, and word starts within one frame of the other backend. A change to the shared graph fails it on both backends.</li>
-<li>Parity (<a href="https://github.com/blixt/phonon/blob/main/bench/parity.py">bench/parity.py</a>) over the 11 benchmark texts with seeds 1, 2 and 3 in the voice Delia: WebGPU made 31 of the 33 clips the same length as the reference, the CPU 30. On the 30 Harvard clips both were 2.68 dB from the reference on average, correlated at 0.53. The Rainbow passage drifted from the reference on both, at a different point in each seed.</li>
-<li>Word starts against wav2vec2 alignment, on the 11 texts in 4 voices (712 words): a mean of 66.8 ms and a median of 65 ms on the CPU, against 66.7 ms and 65 ms on WebGPU. On the 10 Harvard sentences in Delia the CPU&#39;s word times equal WebGPU&#39;s to the bit.</li>
-<li>All five 40M models gave the same lengths as on WebGPU, and the same word times on 8 of 10 test sentences.</li>
-<li>Chrome 153, Firefox 155 and WebKit (headless, on macOS) all ran it, threaded and not, and made the same audio to the bit.</li>
-</ul>
-<p>The CPU tier&#39;s memory is 115 MB for Phonon 31M and 139 MB for a 40M model, in the module&#39;s memory: the weights (43.3 or 53.4 MB), the f32 key and value cache (25 or 38 MB), the codec&#39;s stages and the activations. The worker keeps no other copy of the weights: Chrome measured its whole worker at 116 MB with Phonon 31M on one thread.</p>
-<h3 id="word-timings">Word timings</h3>
-<ol>
-<li>Find a head that follows the text. I ran the reference on four texts and recorded each head&#39;s attention over the text tokens at every 80 ms frame. Each head got a score: the correlation between the frame number and the token it attends most, times the share of frames that do not move back, times its mean peak attention. Layer 3, head 0 scored 0.78. The next best (layer 3, head 5) scored 0.45, and all others 0.15 or less. Layer 3, head 0 has a correlation of 0.99 or more, never moves back and puts about 80% of its attention on one token.</li>
-<li>Record it on the GPU. In every step, the layer 3 attention kernel writes head 0&#39;s scores over the text tokens into an alignment buffer, one row per frame. A small extra kernel in the prefill writes frame 0&#39;s row from the BOS row&#39;s query. The rows of each submit&#39;s frames come back with its audio, in the readback the engine makes anyway, about 1 KB per frame.</li>
-<li>Turn the scores into a position. For each frame, take the token with the highest score and average the token index over the 2 tokens on each side of it, with softmax weights. The position never moves back. Frame 0&#39;s position counts no further than frame 1&#39;s: frame 0&#39;s row comes from the end-of-text query, and in some 40M models that query reads the last token, which would pin every word to the start.</li>
-<li>Correct the lead. The head reaches a word a few frames before the audio does, and the times shift back by the model&#39;s lag: 3 frames (240 ms), or 2 frames for the German 40M model. After a pause, the head reaches the next word 400 to 570 ms early, because it moves on when the previous word ends. A word start that falls where the audio is quieter than −45 dB (in 10 ms steps) moves to where the sound begins.</li>
-<li>Group the tokens into words. A token that starts with ▁ starts a word, unless it is only punctuation.</li>
-<li>Report each word once nothing still to come can change it. Every step looks only at earlier frames and audio, except three short looks ahead: interpolation needs the next frame, the silence step needs the audio up to where sound begins, and a word&#39;s end is the next word&#39;s start. <a href="https://github.com/blixt/phonon/blob/main/src/timing.ts">timing.ts</a> takes frames and audio as they arrive and reports a word as soon as the token after it has its start. A whole text goes through the same code, and on 47 texts in all seven models (814 words) the words reported while speaking equalled the words of the finished text. A word&#39;s end waits for the next word&#39;s start, and the last word waits for the end of the text. With audio made much faster than real time, a word arrives before it is heard. A long word, or a device that makes audio only a little faster than real time, can make it arrive after its sound has begun.</li>
-</ol>
-<p>I chose the 3-frame shift and the −45 dB threshold on 110 words of four other texts. On those words, a 4-frame shift without the silence step was a mean 110 ms from a wav2vec2 forced aligner, and the chosen settings were about 55 ms. The figure above is a held-out check on the 11 benchmark texts in 4 voices (712 words). Word starts are a mean 67 ms and a median 65 ms from the aligner, 76% are within 100 ms, and the 90th percentile is 125 ms. The median signed difference is +40 ms, with the engine later. Only word starts were scored here, and the aligner has its own error of a few tens of milliseconds. The &quot;never move back&quot; rule could also hide a repeated or skipped word.</p>
-<p>Each 40M model has its own head and lag, and <a href="https://github.com/blixt/phonon/blob/main/src/files.ts">files.ts</a> names them. <a href="https://github.com/blixt/phonon/blob/main/bench/heads.mjs">bench/heads.mjs</a> speaks 4 other texts in the model&#39;s language once with each of the 72 heads (9 layers of 8) and replays the word times at several lags. <a href="https://github.com/blixt/phonon/blob/main/bench/heads.py">bench/heads.py</a> scores them against <a href="https://pytorch.org/audio/stable/generated/torchaudio.pipelines.MMS_FA.html">MMS</a> forced alignment of romanized text, which works in all five languages and scored the multilingual model&#39;s English within 2 ms of <a href="https://huggingface.co/facebook/wav2vec2-base-960h">wav2vec2</a>. The head is the one with the lowest mean word-start error at lag 3. Another lag replaces 3 only when it is no worse on any measure (mean, median, 90th percentile and share within 80 ms, of word starts and of tokens inside words) and better on the mean. That is German&#39;s lag of 2, which also held in each voice and on held-out text. For the other models, every other lag made some measure worse. In each model one head was best by far:</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>Model</th>
-<th>Head (layer, head), lag</th>
-<th>Search: next best</th>
-<th align="right">Held out: mean, median</th>
-<th align="right">Within 100 ms</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>phonon-40m-en</code></td>
-<td>6, 0, 3</td>
-<td>3, 4</td>
-<td align="right">65 ms, 66 ms</td>
-<td align="right">79%</td>
-</tr>
-<tr>
-<td><code>phonon-40m-fr</code></td>
-<td>4, 1, 3</td>
-<td>4, 4</td>
-<td align="right">42 ms, 32 ms</td>
-<td align="right">93%</td>
-</tr>
-<tr>
-<td><code>phonon-40m-de</code></td>
-<td>3, 5, 2</td>
-<td>3, 3</td>
-<td align="right">39 ms, 31 ms</td>
-<td align="right">93%</td>
-</tr>
-<tr>
-<td><code>phonon-40m-es</code></td>
-<td>4, 6, 3</td>
-<td>4, 4</td>
-<td align="right">60 ms, 58 ms</td>
-<td align="right">85%</td>
-</tr>
-<tr>
-<td><code>phonon-40m-pt</code></td>
-<td>4, 2, 3</td>
-<td>4, 5</td>
-<td align="right">58 ms, 55 ms</td>
-<td align="right">86%</td>
-</tr>
-<tr>
-<td><code>phonon-40m-multilingual</code></td>
-<td>4, 1, 3</td>
-<td>4, 4</td>
-<td align="right">35 to 57 ms by language</td>
-<td align="right">84 to 97%</td>
-</tr>
-</tbody></table></div>
-<p>The held-out check is 6 other texts in 2 voices for each language (106 to 124 words), scored with MMS. The multilingual model&#39;s head was chosen on English and held up in all five languages.</p>
-<p>Token starts inside words come from the same head and are about as close as word starts. MMS aligns each character, which gives the true start of a token in the middle of a word:</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>Model, texts</th>
-<th align="right">Word starts: mean, median</th>
-<th align="right">Tokens inside words: mean, median</th>
-<th align="right">Tokens inside words: median signed</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>phonon-31m-en</code>, 11 benchmark texts, 2 voices</td>
-<td align="right">69 ms, 69 ms</td>
-<td align="right">66 ms, 57 ms</td>
-<td align="right">+47 ms</td>
-</tr>
-<tr>
-<td><code>phonon-40m-fr</code>, 6 texts, 2 voices</td>
-<td align="right">39 ms, 31 ms</td>
-<td align="right">48 ms, 34 ms</td>
-<td align="right">+4 ms</td>
-</tr>
-<tr>
-<td><code>phonon-40m-de</code></td>
-<td align="right">39 ms, 31 ms</td>
-<td align="right">45 ms, 35 ms</td>
-<td align="right">+20 ms</td>
-</tr>
-<tr>
-<td><code>phonon-40m-es</code></td>
-<td align="right">60 ms, 56 ms</td>
-<td align="right">87 ms, 91 ms</td>
-<td align="right">+90 ms</td>
-</tr>
-<tr>
-<td><code>phonon-40m-pt</code></td>
-<td align="right">58 ms, 55 ms</td>
-<td align="right">87 ms, 57 ms</td>
-<td align="right">+52 ms</td>
-</tr>
-</tbody></table></div>
-<p>Much of the rest is a steady late offset in a model, not scatter: Spanish tokens inside words are a median 90 ms late. For those models, a lag that would remove it makes another measure worse.</p>
-<h3 id="sampling">Sampling</h3>
-<p>The flow head&#39;s noise comes from a PCG hash of the seed, the frame and the channel, through Box-Muller, at temperature 0.3. phonon-tts and the reference use other random number generators, and the same seed gives a different take of the same text.</p>
-<p>A text ends when the end-of-speech logit passes 4.0, plus 1 frame, or 3 frames for a text of at most 4 words, as the checkpoint&#39;s <code>processor_config.json</code> says. A text gets at most (tokens / 3 + 2) seconds of frames, as in the reference, and never more than 768 frames (61 s). One text can have up to 240 tokens. <a href="https://github.com/blixt/phonon/blob/main/src/index.ts">index.ts</a> cuts longer texts at sentence ends, then at word ends, and joins the parts and their word times. Each part gets the next seed, because the noise depends on the seed and the frame, and each part starts again at frame 0.</p>
-<p>Speed uses the model&#39;s <code>duration_delta</code> condition. The engine computes the condition vector and the BOS row for a value in the browser and writes them into the weights. I measured clip lengths at several values to make a table from speed to value: 0.77× at +0.6 and 1.3× at −0.45. Values below −0.45 made speech no faster. <a href="https://github.com/blixt/phonon/blob/main/src/pace.ts">pace.ts</a> interpolates the table.</p>
-<h3 id="failed-experiments">Failed experiments</h3>
-<ul>
-<li>Allocating uniforms and split-K buffers for each text added up to 17.3 GB of GPU buffers over 412 requests, all left to the garbage collector.</li>
-<li>Averaging the token index over all tokens, not just around the peak, made the word highlight jump ahead: a little attention on the last token pulled frame 0 to about the 4th token.</li>
-<li>More attention splits (16 or 32 per head) changed nothing.</li>
-<li>Deeper submit queues, or batches of 8 frames before the GPU decided the end, were slower or delayed the first audio.</li>
-<li>Indirect dispatch to skip work past the end costs 5-6 µs per dispatch, against 1.6 µs for a direct one. Kernels that return at once are cheaper.</li>
-<li>vec4 shared-memory tiles in the codec GEMM gave no measurable gain over scalar tiles. The kernel keeps them, since they cost nothing. My first try had a data race: WGSL can store a whole vector when a thread writes one of its components, and threads must not share a vec4 that each writes in part. A padding column against bank conflicts did not fit in 16 KB.</li>
-<li>int4 weights for the language model and the flow head cut 43 MB to 29.5 MB with the same recognizer errors, but gave no speed. They moved clip lengths by up to ±10%, against ±3% for int8. Nobody listened to them, and int8 stayed.</li>
-<li>Chunks of 16 frames made a test hang. I did not find the cause, and chunks stop at 8.</li>
-<li>New split-K variants per text length made the first text of each new length compile new shaders (332 ms). Capping the row tiles at 4 fixed it.</li>
-<li><code>layout: &quot;auto&quot;</code> drops bindings that a shader does not use, and a bind group with the full set then fails. Every kernel now touches all its bindings, and the layouts come from the declarations.</li>
-<li>More than 8 storage buffers in one shader breaks the portable limit. The weights are one buffer, bound once, and kernels get each tensor&#39;s offset in a uniform.</li>
-<li>An <code>uncapturederror</code> handler in a worker crashes the page after a synthesis in WebKit. The engine has none.</li>
-<li>On the CPU, a GEMM tile that broadcasts one activation at a time to 8 or 16 columns lost to the best dot-product tile on every product measured, on the M3 Max and on the Ryzen. A dot-product tile of 6 × 4 needs more vector registers than the M3 Max has, and ran at 15 GMAC/s against 24 for 4 × 4.</li>
-<li>A SIMD epilogue for 4 rows of a GEMV at a time, in place of a scalar one for each row, did not change the f32 GEMV&#39;s speed on the Ryzen (4 GMAC/s for <code>fc1</code>).</li>
-</ul>
-<h3 id="benchmark-notes">Benchmark notes</h3>
-<ul>
-<li><code>kokoro-js</code> <code>stream()</code> never returned on a plain string here. The benchmark calls <code>generate</code> once per sentence.</li>
-<li>Headless WebKit with an in-memory profile keeps no Cache Storage between workers. Use a profile on disk.</li>
-<li>Playwright drops the page when a route fulfils a 100 MB body in Chromium. The benchmark redirects to a local server instead.</li>
-<li>The PC could not reach the Mac over Tailscale (a shared node is one-way). An SSH tunnel carried the page and Chrome&#39;s debugging port, and the page loaded as <code>localhost</code>, which WebGPU accepts as a secure origin.</li>
-<li>phonon-tts loads only public Hugging Face repositories in a browser, and Gradium&#39;s 40M models are gated. For the 40M run, <code>HF_LOCAL</code> in <a href="https://github.com/blixt/phonon/blob/main/bench/drive.mjs">bench/drive.mjs</a> served the model&#39;s files from a local download and answered phonon-tts&#39;s lookup of the repository as for a public one.</li>
-<li>Kokoro 82M did not finish on the iPhone. A first visit and a cold run each finished once. After that, Safari either closed the tab on load (&quot;A problem repeatedly occurred&quot;) or the page stopped before its first audio. Its fp32 model is 326 MB. The iPhone ran it on its own, after the three Phonon runtimes, because a crashed tab stops the page.</li>
-<li>On the iPhone, phonon-tts on the CPU ran on 1 thread in 5 of its 21 runs: its worker threads failed to start with &quot;Out of memory&quot;, and it went on without them.</li>
-</ul>
-<h3 id="open-work">Open work</h3>
-<ul>
-<li>Fewer dispatches: folding the noise into the flow head&#39;s input GEMV, and the end-of-speech, output and latent projections into one workgroup, should give 3-6%.</li>
-<li>Faster codec convolutions: wider tiles per thread, and direct kernels for the last convolution (1 output channel) and <code>s3r1</code> (32 channels).</li>
-<li>Text normalization of numbers and symbols, as phonon-tts does.</li>
-<li>A CPU build for Safari with int16 GEMMs (<code>i32x4.dot_i16x8_s</code>), as Safari has no fused multiply-add in WebAssembly. It should make the codec about 1.5 times faster there.</li>
-<li>CPU attention that shares each key and value between 4 query rows, and ELU in the convolutions&#39; loads (together about 10% of the CPU&#39;s time).</li>
-<li>An f16 key and value cache on the CPU, which would save 13 MB with Phonon 31M.</li>
-</ul>
-</div></section>
-<section class="doc" id="method"><div><h2>Method</h2></div><div class="body"><div class="table"><table>
-<thead>
-<tr>
-<th>Device</th>
-<th>Browser</th>
-<th>Note</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>MacBook Pro, Apple M3 Max</td>
-<td>Chrome 153, headless</td>
-<td>Metal 3, 32-lane subgroups</td>
-</tr>
-<tr>
-<td>PC, NVIDIA RTX 2080 Ti, AMD Ryzen 7 3700X, Windows 11</td>
-<td>Chrome 156, headless</td>
-<td>Turing, 32-lane subgroups</td>
-</tr>
-<tr>
-<td>iPhone 17 Pro (A19 Pro)</td>
-<td>Safari 27.2</td>
-<td>Safari reports 4 CPU cores</td>
-</tr>
-</tbody></table></div>
-<ul>
-<li>Texts: the 10 Harvard sentences of list 1 (IEEE, 1969) and the first paragraph of the Rainbow Passage (Fairbanks, 1960), in <a href="https://github.com/blixt/phonon/blob/main/bench/phrases.json">bench/phrases.json</a>.</li>
-<li>Runtimes: blixt/phonon, phonon-tts 0.6.0 on WebGPU and on the CPU (3 threads, <code>q8</code> weights, no text normalization so that both Phonon runtimes do the same work), and kokoro-js 1.2.1 with Kokoro 82M in fp32 on WebGPU. Both Phonon runtimes use the same model revision and the voice Delia. Kokoro uses <code>af_heart</code>.</li>
-<li>Runs: 10 rounds of first visits, then 10 rounds of cold runs and 10 rounds of warm runs. Each round runs every runtime once, in an order that rotates each round. One untimed cold run per runtime fills the caches again before the cold runs.</li>
-<li>First visits: before each one, the page deletes its site&#39;s Cache Storage, IndexedDB and origin private file system. Every fetch to another origin, in the page and in its workers, goes past the HTTP cache, and <a href="https://github.com/blixt/phonon/blob/main/bench/netcount.js">bench/netcount.js</a> records its bytes and when its first and last byte came. The runtimes&#39; code comes from the benchmark server, and the analysis counts it at its gzip size. After each first visit, a 16 MB download from Hugging Face measures the connection. A cold run is a fresh page that loads the runtime and speaks the first Harvard sentence. A warm run is a fresh page that loads the runtime, speaks one untimed sentence, then speaks all 11 texts with that round&#39;s seed. The Mac and the PC each waited until their CPU was under 15% and their GPU under 10% for a minute before they started (<a href="https://github.com/blixt/phonon/blob/main/bench/wait-quiet.sh">bench/wait-quiet.sh</a> on the Mac). The iPhone ran with Safari in the foreground.</li>
-<li>First audio is the time from the call to the first chunk of audio.</li>
-</ul>
-<p>To run it again:</p>
-<pre><code class="language-sh">npm install
-npm run build
-node bench/run.mjs                                  # serves the page and plans the runs
-node bench/drive.mjs &quot;http://127.0.0.1:7893/bench/?device=mac&quot;   # or open that page on a device
-python bench/plots.py &amp;&amp; python bench/table.py      # figures and table
-</code></pre>
-<p>The 40M run, with Gradium&#39;s gated files downloaded to a local folder:</p>
-<pre><code class="language-sh">node bench/run.mjs --first-runs 3 --runs 5 --runtimes ours,oursMultilingual,gradiumWebgpu,gradiumWebgpuMultilingual --audio none --out bench/results/40m
-HF_LOCAL=&quot;gradium/phonon-40m-multilingual=path/to/download&quot; node bench/drive.mjs &quot;http://127.0.0.1:7893/bench/?device=mac&quot;
-</code></pre>
-<p>The backend checks (bench/ops.mjs and bench/golden.mjs) run in headless Chrome with WebGPU, through the <code>playwright-core</code> dev dependency. Playwright&#39;s Chromium is a separate download, once:</p>
-<pre><code class="language-sh">npm install
-node node_modules/playwright-core/cli.js install chromium
-npm run build                               # dist/cpu holds the WebAssembly; npm run build-cpu rebuilds it with Rust
-npm run test-backends
-</code></pre>
-<p><code>PLAYWRIGHT=/path/to/a/package.json</code> makes the bench scripts take <code>playwright-core</code> from another install. The CPU tier&#39;s run, and its parity with the reference:</p>
-<pre><code class="language-sh">node bench/run.mjs --runs 5 --kinds cold,warm --runtimes oursCpu,oursCpu3,oursCpu1,gradiumCpu,gradiumCpu1 --audio none --out bench/results/cpu
-node bench/drive.mjs &quot;http://127.0.0.1:7893/bench/?device=mac&quot;
-node bench/parity.mjs out/webgpu webgpu 1,2,3 &amp;&amp; node bench/parity.mjs out/cpu cpu 1,2,3
-python bench/parity.py out/webgpu out/cpu
-</code></pre>
-<p><code>npm run build-cpu</code> rebuilds the WebAssembly modules, and needs Rust with the wasm32-unknown-unknown target and rust-src.</p>
-</div></section>
-<section class="doc" id="limits"><div><h2>Limits</h2></div><div class="body"><ul>
-<li>Without WebGPU, the browser must have WebAssembly SIMD (Chrome 91, Firefox 89, Safari 16.4). On Android, Chrome turns WebGPU off under Advanced Protection and on some GPUs, and the demo then speaks on the CPU. &quot;Copy details&quot; copies the browser, the GPU, the backend and the last error for a bug report.</li>
-<li>Safari has no relaxed SIMD, and its CPU tier runs the build without fused multiply-adds, about 1.5 times slower.</li>
-<li>Only Phonon 31M, in English, is Apache-2.0. The 40M models are under CC BY-NC 4.0: no commercial use.</li>
-<li>phonon-tts can write out numbers, amounts, dates and symbols as words before it speaks, in each language&#39;s own way. blixt/phonon cannot, and numbers read best written as words.</li>
-<li>The word times follow the model&#39;s attention. They are not a forced alignment.</li>
-</ul>
-</div></section>
-<section class="doc" id="credits-and-license"><div><h2>Credits and license</h2></div><div class="body"><p>The models, their tokenizers and the voices are by <a href="https://gradium.ai">Gradium</a>. Phonon 31M is under the Apache License 2.0, and the Phonon 40M models under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Phonon builds on <a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS</a> and the Mimi codec by <a href="https://kyutai.org">Kyutai</a>. This repository does not include a model. The code downloads Gradium&#39;s voices from Hugging Face at a pinned revision, and the converted weights from <a href="https://huggingface.co/blixt/phonon-31m-en-webgpu">blixt/phonon-31m-en-webgpu</a> and <a href="https://huggingface.co/blixt/phonon-40m-webgpu">blixt/phonon-40m-webgpu</a>, which credit Gradium and keep each model&#39;s license.</p>
-<p>The code in this repository is under the <a href="https://github.com/blixt/phonon/tree/main/LICENSE">Apache License 2.0</a>. See <a href="https://github.com/blixt/phonon/tree/main/NOTICE">NOTICE</a>.</p>
-</div></section>
-</div>
-</main>
-<script type="module" src="site.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Phonon • Speech in your browser</title>
+    <link href="./style.css" rel="stylesheet" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header>
+      <b
+        ><svg
+          width="35"
+          height="32"
+          aria-hidden="true"
+          viewBox="0 0 35 32"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="5"
+          stroke-linecap="round"
+        >
+          <path d="M3 13v6m7-13v20m7-23v26m7-20v14m7-10v6" /></svg
+        >Phonon</b
+      ><a href="https://github.com/blixt/phonon">GitHub ↗</a>
+    </header>
+    <main>
+      <section>
+        <h1>Give this page <br />a voice<span>.</span></h1>
+        <p>
+          Type a line and hear it spoken on your device. Your text stays in this
+          tab.
+        </p>
+        <div id="controls">
+          <label
+            >English model
+            <select id="model">
+              <option value="4.5">4.5M · 9 voices</option>
+              <option value="6.8">6.8M · Delia</option>
+              <option value="13">13M · Delia</option>
+            </select>
+          </label>
+          <fieldset>
+            <legend id="voiceLabel">Voice</legend>
+            <div id="voices"></div>
+          </fieldset>
+          <small id="size"></small>
+        </div>
+      </section>
+      <section class="studio">
+        <canvas width="1120" height="440" aria-hidden="true"></canvas>
+        <div class="copy">
+          <textarea
+            spellcheck="false"
+            aria-label="Text to speak"
+            maxlength="1600"
+            rows="5"
+          >
+You're listening to a web page. Watch the words light up as I speak.</textarea>
+          <div id="caption" hidden></div>
+          <div class="actions">
+            <button id="speak">▶ &nbsp;Speak</button
+            ><output aria-live="polite">Ready</output>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>English · 24 kHz · WebGPU</span
+      ><span
+        >Models by
+        <a href="https://gradium.ai/blog/phonon-gets-smaller-dec-2026"
+          >Gradium</a
+        >
+        · <a href="./credits.txt">Noncommercial use</a></span
+      >
+    </footer>
+    <script type="module" src="./demo.js"></script>
+  </body>
 </html>

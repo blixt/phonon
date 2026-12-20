@@ -1,0 +1,12 @@
+{
+ "phrases":[
+  {"id":"welcome","text":"Welcome back. Your train leaves from platform seven in twelve minutes. Would you like me to read out the stops?"},
+  {"id":"story","text":"I thought the house was empty. Then, somewhere upstairs, I heard a child begin to laugh."},
+  {"id":"dialogue","text":"Wait, really? I thought you said Tuesday! Well, that changes everything."},
+  {"id":"weather","text":"The rain should clear by noon, but take an umbrella if you're walking to the station."},
+  {"id":"number","text":"That comes to forty seven dollars and fifty cents, including tax."},
+  {"id":"difficult","text":"Could you leave the blue canoe beside the old wooden pier before the tide goes out?"},
+  {"id":"address","text":"Turn left on Orchard Street, then take the second exit at the roundabout."},
+  {"id":"narration","text":"At the edge of the forest, a narrow path curved uphill through the ferns. By the time we reached the top, the morning fog had lifted. We could see the lighthouse, the harbor, and a tiny red boat coming home."}
+ ]
+}

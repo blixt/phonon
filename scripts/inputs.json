@@ -1,0 +1,42 @@
+{
+  "4.5/config.json": {
+    "url": "https://models.gradium.ai/a3532faf96f8c6d8/phonon-4.5m-en-36894c6c/config.json",
+    "sha256": "5a272b623849c3cb522360ba466711f378b3f0f2182e34730c56a2a0fdde69c1"
+  },
+  "4.5/model.q8.gguf": {
+    "url": "https://models.gradium.ai/a3532faf96f8c6d8/phonon-4.5m-en-36894c6c/model.q8.gguf",
+    "sha256": "655374cc3af17bd2f1e1e49960ae68900ed7dc146114ca2674ca84b1f6ee505c"
+  },
+  "4.5/tokenizer.json": {
+    "url": "https://models.gradium.ai/a3532faf96f8c6d8/phonon-4.5m-en-36894c6c/tokenizer.json",
+    "sha256": "691a00068fa7b989f2f3e5ae5daa2d1a5bb319f2d5360deafcfb19a8bb6e7936"
+  },
+  "6.8/config.json": {
+    "url": "https://models.gradium.ai/a3532faf96f8c6d8/phonon-6.8m-en-eaeeb489/config.json",
+    "sha256": "29bc9fd62463aca416dfbccb9401795b4e48aa132860d62454992930ac2b36b1"
+  },
+  "6.8/model.q8.gguf": {
+    "url": "https://models.gradium.ai/a3532faf96f8c6d8/phonon-6.8m-en-eaeeb489/model.q8.gguf",
+    "sha256": "7cb8106a65d662086a93111cc144b01daee5d264626bb481aa788f699f370183"
+  },
+  "6.8/tokenizer.json": {
+    "url": "https://models.gradium.ai/a3532faf96f8c6d8/phonon-6.8m-en-eaeeb489/tokenizer.json",
+    "sha256": "6f96d721c7f5c279af1cc91e986015b67d65b92048dd508d2a441c3b564f2f0f"
+  },
+  "13/config.json": {
+    "url": "https://models.gradium.ai/a3532faf96f8c6d8/phonon-13m-en-69ad2219/config.json",
+    "sha256": "1f40ced22dfee63a825b9a73b9c0c6bdd0c65088a1457383e662f860e6ee3698"
+  },
+  "13/model.q8.gguf": {
+    "url": "https://models.gradium.ai/a3532faf96f8c6d8/phonon-13m-en-69ad2219/model.q8.gguf",
+    "sha256": "76451f2ac8c4657c77ecb6001ac8679e36fb1c3b443081edda525a59c9be0923"
+  },
+  "13/tokenizer.json": {
+    "url": "https://models.gradium.ai/a3532faf96f8c6d8/phonon-13m-en-69ad2219/tokenizer.json",
+    "sha256": "6f96d721c7f5c279af1cc91e986015b67d65b92048dd508d2a441c3b564f2f0f"
+  },
+  "Delia.safetensors": {
+    "url": "https://huggingface.co/gradium/phonon-voices/resolve/0ee17205f254b5abc43b266c8a0f215565c352f7/voices/nGzMHMPAWGaJFHOo.safetensors",
+    "sha256": "a0c3dcb91b2247eca56536be9ae8e8becc1c807b1136c5fe101552d6a155b24a"
+  }
+}

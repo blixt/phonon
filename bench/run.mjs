@@ -1,118 +1,261 @@
-// Runs the benchmark: serves the repository and plans each device's runs. Open
-// `/bench/?device=NAME` on a device (over https, or localhost: WebGPU needs a secure page).
-// First, 5 rounds of first visits: a fresh page that deletes all of its origin's storage, fetches
-// past the HTTP cache, loads one runtime and speaks one phrase, so each one downloads its files.
-// Then one untimed cold run per runtime fills the caches again, and 10 rounds of cold runs and 10
-// rounds of warm runs follow. Each round runs every runtime once, in an order that rotates by
-// round, so slow drifts in machine load and network speed spread over all runtimes. Each warm
-// round uses its own seed. Results go to bench/results/NAME.jsonl, and every warm clip of an
-// --audio device to bench/results/audio/NAME/RUNTIME/ID~ROUND.wav.
-// Usage: node bench/run.mjs [--port 7893] [--runs 10] [--first-runs 5] [--kinds first,cold,warm]
-//   [--runtimes ours,gradiumWebgpu,...] [--audio mac] [--out bench/results]
-import { appendFileSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { serve } from "./serve.mjs";
+import http from "node:http";
+import {
+  readdirSync,
+  readFileSync as read,
+  writeFileSync as write,
+  existsSync,
+  mkdirSync,
+  appendFileSync as append,
+} from "node:fs";
+import { resolve, extname, join, sep } from "node:path";
+import { spawn } from "node:child_process";
+import { brotliCompressSync, constants, gzipSync } from "node:zlib";
+import { chromium } from "playwright-core";
+const env = process.env,
+  device = env.WK ? "webkit" : "chrome";
+const dest = resolve(env.OUT || "results"),
+  folder = resolve(env.DATA || "data");
+mkdirSync(dest, { recursive: true });
+const { phrases } = JSON.parse(
+  read(process.env.PHRASES || "bench/phrases.json"),
+);
+const variants = (
+  env.CASES ||
+  ["4.5", "6.8", "13"]
+    .flatMap((id) => [
+      id + "/stock",
+      id + "/phonon/exact",
+      id + "/phonon/compact",
+    ])
+    .join(",")
+)
+  .split(",")
+  .map((s) => {
+    const [model, variant, mode = "q8"] = s.split("/");
+    return { model, variant, mode };
+  });
+const jobs = [];
+for (const [kind, count] of [
+  ["first", +env.FIRST || 0],
+  ["prime", env.COLD ? 1 : 0],
+  ["cold", +env.COLD || 0],
+  ["warm", +(env.RUNS ?? 1)],
+]) {
+  for (let i = 0; i < count; i++)
+    for (let j = 0; j < variants.length; j++) {
+      const item = variants[(i + j) % variants.length];
+      jobs.push({
+        ...item,
+        kind,
+        seed: i * (+env.REPEAT || 1) + 1,
+        repeat: +env.REPEAT || 1,
+        phrases: phrases.slice(0, Number(env.TEXTS || 11)),
 
-const arg = (name, fallback) => {
-  const i = process.argv.indexOf(name);
-  return i < 0 ? fallback : process.argv[i + 1];
+        shared: !!env.SHARED,
+        check: !!env.CHECK,
+        record: kind === "warm" && !!env.AUDIO,
+      });
+    }
+}
+const code = read("bench/browser.js", "utf8");
+const saved = new Map();
+const mime = {
+  ".js": "text/javascript",
+  ".wasm": "application/wasm",
+  ".json": "application/json",
 };
-const here = dirname(new URL(import.meta.url).pathname);
-const root = join(here, "..");
-const runs = Number(arg("--runs", "10"));
-const firstRuns = Number(arg("--first-runs", "5"));
-const kinds = new Set(arg("--kinds", "first,cold,warm").split(","));
-const runtimes = arg("--runtimes", "ours,gradiumWebgpu,gradiumCpu,kokoro").split(",");
-const audioDevices = new Set(arg("--audio", "mac").split(","));
-const { phrases, cold } = JSON.parse(readFileSync(join(here, "phrases.json"), "utf8"));
-const coldPhrase = phrases.filter((p) => p.id === cold);
-const out = arg("--out", join(here, "results"));
-mkdirSync(out, { recursive: true });
-
-/** When each device's page last beat. */
-const beats = new Map();
-/** Each device's plan and where it stands. */
-const devices = new Map();
-function plan(device) {
-  const tasks = [];
-  const order = (r) => runtimes.map((_, i) => runtimes[(i + r) % runtimes.length]);
-  if (kinds.has("first"))
-    for (let r = 1; r <= firstRuns; r++)
-      for (const runtime of order(r)) tasks.push({ runtime, kind: "first", run: r, runs: firstRuns, phrases: coldPhrase });
-  if (kinds.has("cold") || kinds.has("warm"))
-    for (const runtime of runtimes) tasks.push({ runtime, kind: "cold", run: 0, runs, phrases: coldPhrase, prime: true });
-  if (kinds.has("cold"))
-    for (let r = 1; r <= runs; r++)
-      for (const runtime of order(r)) tasks.push({ runtime, kind: "cold", run: r, runs, phrases: coldPhrase });
-  if (kinds.has("warm"))
-    for (let r = 1; r <= runs; r++)
-      for (const runtime of order(r))
-        tasks.push({ runtime, kind: "warm", run: r, runs, phrases, seed: r, saveAudio: audioDevices.has(device) });
-  return tasks.map((t, index) => ({ ...t, id: `${device}-${index}`, index, total: tasks.length }));
+// Precompress once, before the browser clock starts.
+const encodings = env.WK ? ["gzip"] : ["br"];
+function cache(file, enc) {
+  const k = file + enc;
+  if (!saved.has(k))
+    saved.set(
+      k,
+      env.PRECOMPRESSED && existsSync(file + "." + enc)
+        ? read(file + "." + enc)
+        : enc === "gzip"
+          ? gzipSync(read(file), { level: 9 })
+          : brotliCompressSync(read(file), {
+              params: {
+                [constants.BROTLI_PARAM_QUALITY]: Number(env.BR || 11),
+              },
+            }),
+    );
+  return saved.get(k);
 }
-const record = (device, row) => appendFileSync(join(out, `${device}.jsonl`), JSON.stringify({ at: new Date().toISOString(), ...row }) + "\n");
-
-function next(device, hello) {
-  let d = devices.get(device);
-  if (!d) {
-    d = { tasks: plan(device), at: 0, tries: 0, failed: new Set() };
-    devices.set(device, d);
-    record(device, { hello });
-  }
-  const skip = () => {
-    while (d.at < d.tasks.length && d.failed.has(d.tasks[d.at].runtime)) {
-      record(device, { task: d.tasks[d.at], skipped: true });
-      d.at++;
-    }
-  };
-  if (hello.done) {
-    const task = d.tasks[d.at];
-    if (task && hello.done.id === task.id) {
-      record(device, { task: { ...task, phrases: task.phrases.map((p) => p.id) }, result: hello.done });
-      // A runtime that fails twice in a row on a device is skipped there.
-      d.failures = hello.done.error ? (d.failures ?? 0) + 1 : 0;
-      if (d.failures >= 2) d.failed.add(task.runtime);
-      d.at++;
-      d.tries = 0;
-    }
-  } else if (d.tries >= 3) {
-    // The page came back without a result three times: it crashed running this task.
-    const task = d.tasks[d.at];
-    record(device, { task: { ...task, phrases: task.phrases.map((p) => p.id) }, result: { error: "The page reloaded three times without a result." } });
-    d.failed.add(task.runtime);
-    d.at++;
-    d.tries = 0;
-  }
-  skip();
-  if (d.at >= d.tasks.length) return { kind: "done" };
-  if (!hello.done) d.tries++;
-  const { prime, ...task } = d.tasks[d.at];
-  console.log(device, task.index + 1, "/", task.total, task.runtime, task.kind, task.run, prime ? "(priming)" : "");
-  return task;
+const packageRoot = resolve("node_modules/phonon-tts");
+const files = new Set();
+for (const { model, variant, mode } of variants) {
+  if (variant === "stock") {
+    for (const name of readdirSync(packageRoot, { recursive: true }).filter(
+      (x) => !x.startsWith("wasm-threads/") && /\.(js|wasm)$/.test(x),
+    ))
+      files.add(join(packageRoot, name));
+    for (const name of ["model.q8.gguf", "config.json", "tokenizer.json"])
+      files.add(join(folder, model, name));
+    if (model !== "4.5") files.add(join(folder, "Delia.safetensors"));
+  } else
+    (files.add(resolve("dist", variant + ".js")),
+      files.add(join(folder, model, mode + ".bin")));
 }
-
-const port = Number(arg("--port", "7893"));
-await serve({
-  root,
-  port,
-  onPost(path, body) {
-    if (path === "/next") return next(body.device, body);
-    // The page beats every 3 s while it runs: a device whose beats stop has crashed or frozen.
-    if (path === "/beat") {
-      beats.set(body.device, Date.now());
-      return {};
-    }
-    if (path === "/status") {
-      const d = devices.get(body.device);
-      const beat = beats.get(body.device);
-      return { done: !!d && d.at >= d.tasks.length, at: d?.at ?? 0, sinceBeatMs: beat ? Date.now() - beat : null };
-    }
-    if (path === "/audio") {
-      const dir = join(out, "audio", body.device, body.runtime);
-      mkdirSync(dir, { recursive: true });
-      writeFileSync(join(dir, `${body.id}~${body.run}.wav`), Buffer.from(body.wav, "base64"));
-      return {};
-    }
-  },
+for (const f of files) for (const enc of encodings) cache(f, enc);
+const records = join(dest, device + ".jsonl");
+let finish, fail;
+const done = new Promise((res, rej) => {
+  finish = res;
+  fail = rej;
 });
-console.log(`serving on http://127.0.0.1:${port}/bench/?device=NAME`);
+let watchdog, current;
+const server = http.createServer(async (req, res) => {
+  try {
+    const u = new URL(req.url, "http://localhost"),
+      i = Number(u.searchParams.get("i")),
+      job = jobs[i],
+      path = u.pathname;
+    if (env.DEBUG) console.log(req.url);
+    const send = (b, t = "application/json") => {
+      res.setHeader("content-type", t);
+      res.end(b);
+    };
+    res.setHeader("Cross-Origin-Opener-Policy", "same-origin");
+    res.setHeader("Cross-Origin-Embedder-Policy", "require-corp");
+    res.setHeader("Cache-Control", "no-store");
+
+    if (path === "/favicon.ico") {
+      res.writeHead(204);
+      res.end();
+      return;
+    }
+    if (path === "/")
+      return send(
+        "<!doctype html><meta charset=utf-8><script type=module>" +
+          code +
+          "</script>",
+        "text/html",
+      );
+    if (path === "/job") {
+      if (!job) {
+        send("null");
+        finish();
+        return;
+      }
+      current = job;
+      current.files = [];
+      clearTimeout(watchdog);
+      watchdog = setTimeout(
+        () => fail(Error("Timeout " + i)),
+        Number(env.TIMEOUT || 240000),
+      );
+      return send(JSON.stringify(job));
+    }
+    if (req.method === "POST" && job) {
+      const body = [];
+      for await (const b of req) body.push(b);
+      const data = Buffer.concat(body);
+      if (path === "/result") {
+        const log = JSON.parse(data);
+        log.files = current.files;
+        append(records, JSON.stringify(log) + "\n");
+        console.log(
+          i + 1 + "/" + jobs.length,
+          job.model,
+          job.variant,
+          job.mode,
+          job.kind,
+          log.error || [
+            log.cold.toFixed(1),
+            log.rows.map((r) => Math.round(r.rt)).sort((a, b) => a - b)[
+              log.rows.length >> 1
+            ],
+            log.planMatches?.filter((x) => !x).length,
+          ],
+        );
+        if (log.error || log.planMatches?.includes(false))
+          fail(Error(log.error || "Token plan mismatch"));
+        return send("true");
+      }
+      const id = path.split("/")[2];
+      if (
+        job.record &&
+        /^\/clip\//.test(path) &&
+        phrases.some((p) => p.id === id)
+      ) {
+        const dir = join(
+          dest,
+          "clips",
+          [job.model, job.variant, job.mode].join("-"),
+        );
+        mkdirSync(dir, { recursive: true });
+        write(
+          join(
+            dir,
+            id +
+              "~" +
+              (Number(u.searchParams.get("take")) || job.seed) +
+              ".f32",
+          ),
+          data,
+        );
+        return send("true");
+      }
+    }
+    const [, key, ...rest] = path.split("/");
+    const base = {
+      pkg: resolve("node_modules/phonon-tts"),
+      data: folder,
+      dist: resolve("dist"),
+    }[key];
+    if (typeof base === "string") {
+      const file = resolve(base, ...rest);
+      if (file.startsWith(base + sep) && existsSync(file) && rest.at(-1)) {
+        const enc = req.headers["accept-encoding"]?.includes("br")
+          ? "br"
+          : "gzip";
+        const cached = current?.kind !== "first";
+        res.setHeader(
+          "Cache-Control",
+          cached ? "public,max-age=3600,immutable" : "no-store",
+        );
+        if (enc) res.setHeader("Content-Encoding", enc);
+        const b = cache(file, enc);
+        current?.files.push({ path, enc, size: b.length });
+        res.setHeader("Content-Length", b.length);
+        return send(b, mime[extname(file)] || "application/octet-stream");
+      }
+    }
+    res.writeHead(404);
+    res.end();
+  } catch (e) {
+    res.destroy();
+    fail(e);
+  }
+});
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
+const url = "http://127.0.0.1:" + server.address().port + "/?i=0";
+let child, browser;
+try {
+  watchdog = setTimeout(() => fail(Error("startup timeout")), 60000);
+  if (env.WK) {
+    child = spawn(env.WK, [url], { stdio: "inherit" });
+    child.on("exit", (c) => fail(Error("WebKit exit " + c)));
+  } else {
+    browser = await chromium.launch({
+      channel: "chrome",
+      headless: true,
+      args: ["--use-mock-keychain", "--password-store=basic"],
+    });
+    const page = await browser.newPage();
+    page.on("pageerror", fail);
+    page.on("console", (m) => {
+      if (m.type() === "error") console.error(m.text().slice(0, 500));
+    });
+    await page.goto(url);
+  }
+  await done;
+} finally {
+  clearTimeout(watchdog);
+  child?.kill();
+  await browser?.close();
+  server.closeAllConnections();
+  server.close();
+}
