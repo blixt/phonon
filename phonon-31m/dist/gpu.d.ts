@@ -34,7 +34,7 @@ export declare class GpuGraph implements G.Graph<GPUBuffer, Op> {
     readonly device: GPUDevice;
     readonly weights: GPUBuffer;
     readonly state: GPUBuffer;
-    readonly depth = 3;
+    readonly depth = 2;
     readonly kvBytes = 2;
     /** Bound where a kernel's binding goes unused. */
     readonly zero: GPUBuffer;

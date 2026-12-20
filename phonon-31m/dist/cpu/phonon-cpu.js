@@ -136,7 +136,7 @@ var PROMPT = 125;
 var S_MAX = 1024;
 var F_MAX = 768;
 var TEXT_MAX = 240;
-var PREFILL = [64, 128, 192, 256];
+var PREFILL = [16, 32, 64, 128, 192, 256];
 var BOS = 4294967294;
 var PAD = 4294967295;
 var LN_EPS = "1e-5";
@@ -969,6 +969,7 @@ var Codec = class {
         const out = dst === this.audio ? { buf: dst, ctx: 0 } : dst;
         return g.gemm(src.buf, `${name}.w`, out.buf, {
           M: src.rate * T2,
+          rowsPerFrame: 16 * src.rate,
           K: o.k * o.cin,
           N: o.cout,
           bias: `${name}.b`,
@@ -983,6 +984,7 @@ var Codec = class {
       };
       const convT = (name, src, dst, o) => g.gemm(src.buf, `${name}.w`, dst.buf, {
         M: src.rate * T2,
+        rowsPerFrame: 16 * src.rate,
         K: 2 * o.cin,
         N: o.cout,
         bias: `${name}.b`,

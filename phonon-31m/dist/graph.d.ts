@@ -85,6 +85,8 @@ export interface Gemm<B> {
     K: number;
     N: number;
     gate: Gate;
+    /** Input rows per audio frame for a codec op. Transformer rows default to 16. */
+    rowsPerFrame?: number;
     act?: Act;
     bias?: string;
     res?: Residual;

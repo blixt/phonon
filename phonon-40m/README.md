@@ -15,7 +15,7 @@ Use one multilingual checkpoint for **English, French, German, Spanish and Portu
 | French | Augustin | 49.34 |
 | German | Mats | 49.42 |
 | Portuguese | Davi | 49.40 |
-| Spanish | Marcos | 49.34 |
+| Spanish | Marcos | 49.33 |
 
 These [Brotli 11 totals](https://github.com/blixt/phonon#download-sizes) include the WebGPU runtime, weights, tokenizer, catalog and one voice. The demo updates the size for your selection. The host’s actual transfer may vary.
 

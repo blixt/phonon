@@ -14,7 +14,7 @@ export const UNIFORMS = {
   embedRows: ["eo", "eso", "bo"],
   upsample: ["T", "wo", "wso", "mo", "so"],
   shiftRows: ["T"],
-  gemm: ["M", "yo", "ro", "rows", "wo", "bo", "wso"],
+  gemm: ["M", "yo", "ro", "rows", "wo", "bo", "wso", "per"],
   gemmReduce: ["rows", "yo", "ro", "stride", "bo"],
   gemv: ["xo", "yo", "ro", "go", "so", "ho", "wo", "bo", "vo", "lgo", "lbo", "wso"],
   finishStep: ["ewo", "ebo", "ngo", "nbo"],
@@ -26,6 +26,7 @@ function struct(fields: Fields, types: Record<string, string> = {}): string {
   return `struct P { ${[...fields, ...pad].map((f) => `${f}: ${types[f] ?? "u32"}`).join(", ")} }`;
 }
 export interface GemmOptions {
+  tile: 16 | 32;
   K: number;
   N: number;
   act?: Act;
@@ -200,7 +201,8 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
 /** Causal (optionally windowed) attention for many query rows, flash style: a workgroup takes
  *  16 query rows of one head and walks the keys in tiles of 16 through shared memory with an
  *  online softmax, so each key is read once per 16 rows. Thread (r, c): row r, key c for the
- *  scores and dims 4c..4c+3 for the output. */
+ *  scores and dims 4c..4c+3 for the output. XOR the key row into its
+ *  shared-memory column so the 16 simultaneous reads use distinct offsets. */
 export function attention({ cache }: { cache: Cache }): string {
   const { kv16, at, gate, slot, window } = cacheParts(cache);
   const kT = kv16 ? "vec2<u32>" : "vec4<f32>";
@@ -239,11 +241,11 @@ fn main(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_index) 
     let kp = t + r;   // this thread loads key t + r, dims 4c..4c+3
     if (kp < k1) {
       let s = ${slot("kp")} * 128u + h * 16u + c;
-      ks[r][c] = ${rd("kc", "s")}; vs[r][c] = ${rd("vc", "s")};
-    } else { ks[r][c] = vec4<f32>(0.0); vs[r][c] = vec4<f32>(0.0); }
+      ks[r][c ^ r] = ${rd("kc", "s")}; vs[r][c] = ${rd("vc", "s")};
+    } else { ks[r][c ^ r] = vec4<f32>(0.0); vs[r][c] = vec4<f32>(0.0); }
     workgroupBarrier();
     var d = 0.0;
-    for (var e = 0u; e < 16u; e++) { d += dot(qs[r][e], ks[c][e]); }
+    for (var e = 0u; e < 16u; e++) { d += dot(qs[r][e], ks[c][e ^ c]); }
     let kc2 = t + c;
     sc[r][c] = select(-1e30, d, rowOk && kc2 <= pos && kc2 >= mylo && kc2 < k1);
     workgroupBarrier();
@@ -355,11 +357,10 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
 }`;
 }
 
-/** GEMM: 64x64 tiles, K in steps of 32, optional split-K. With splits > 1 it writes raw
+/** GEMM: 16 or 32 rows by 64 columns, K in steps of 32, optional split-K. With splits > 1 it writes raw
  *  partial sums, and gemmReduce finishes them. A convolution reads its input stage from row 0,
  *  where its (k - 1) * dil rows of left context begin; a transposed one has one row of context
- *  and runs one GEMM per output phase. Each thread loads one 16-byte word of weights per K step
- *  (8 f16, or 16 int8 for half the threads). */
+ *  and runs one GEMM per output phase. Each lane loads two vectors of activations and one or more 16-byte weight blocks. */
 export function gemm({
   K,
   N,
@@ -368,6 +369,7 @@ export function gemm({
   res = "none",
   load = "linear",
   conv = null,
+  tile,
   splits = 1,
   q8,
   gate,
@@ -390,13 +392,15 @@ export function gemm({
 }`;
   const Ks = Math.ceil(K / splits / 32) * 32;
   const wrow = isT ? stride * K : K;
-  // Tiles in shared memory, k-major: As[row][k/4] and Bs[n][k/4] as vec4 along k (16 KB, the
-  // portable limit). Each thread stores the whole vec4s it loaded.
+  // Spread each group of four weight rows across the eight vector
+  // offsets. XOR is its own inverse, so the inner loop visits
+  // the original K order while adjacent lanes read different offsets.
   const bLoad = q8
     ? `
-    if (li < 128u) {
-      let row = li / 2u; let kq = (li % 2u) * 16u;
+    for (var wi = li; wi < 128u; wi += ${tile * 4}u) {
+      let row = wi / 2u; let kq = (wi % 2u) * 16u;
       let n = tn + row;
+      let shift = (row >> 2u) & 7u;
       var q = vec4<u32>(0u); var sc = 0.0;
       if (n < ${N}u) {
         let col = wbase + kt + kq;
@@ -404,18 +408,21 @@ export function gemm({
         sc = hf(p.wso + n * ${wrow / Q8_GROUP}u + col / ${Q8_GROUP}u);
       }
       let k4 = kq / 4u;
-      Bs[row][k4] = vec4<f32>(unpack4xI8(q.x)) * sc; Bs[row][k4 + 1u] = vec4<f32>(unpack4xI8(q.y)) * sc;
-      Bs[row][k4 + 2u] = vec4<f32>(unpack4xI8(q.z)) * sc; Bs[row][k4 + 3u] = vec4<f32>(unpack4xI8(q.w)) * sc;
+      Bs[row][shift ^ k4] = vec4<f32>(unpack4xI8(q.x)) * sc; Bs[row][shift ^ (k4 + 1u)] = vec4<f32>(unpack4xI8(q.y)) * sc;
+      Bs[row][shift ^ (k4 + 2u)] = vec4<f32>(unpack4xI8(q.z)) * sc; Bs[row][shift ^ (k4 + 3u)] = vec4<f32>(unpack4xI8(q.w)) * sc;
     }`
     : `
-    {
-      let row = li / 4u; let kq = (li % 4u) * 8u;
+    for (var wi = li; wi < 256u; wi += ${tile * 4}u) {
+      let row = wi / 4u; let kq = (wi % 4u) * 8u;
       let n = tn + row;
+      let shift = (row >> 2u) & 7u;
       var q = vec4<u32>(0u);
       if (n < ${N}u) { q = wv[(p.wo * 2u + n * ${wrow}u + wbase + kt + kq) / 8u]; }
-      Bs[row][kq / 4u] = vec4<f32>(unpack2x16float(q.x), unpack2x16float(q.y));
-      Bs[row][kq / 4u + 1u] = vec4<f32>(unpack2x16float(q.z), unpack2x16float(q.w));
+      Bs[row][shift ^ (kq / 4u)] = vec4<f32>(unpack2x16float(q.x), unpack2x16float(q.y));
+      Bs[row][shift ^ (kq / 4u + 1u)] = vec4<f32>(unpack2x16float(q.z), unpack2x16float(q.w));
     }`;
+  // The text length is also the row index of BOS. Only tiles strictly
+  // past that row can be skipped during causal prefill.
   const epilogue =
     splits > 1
       ? `y[(sp * p.rows + orow) * ${N}u + n] = v;`
@@ -432,16 +439,18 @@ ${struct(UNIFORMS.gemm)}
 @group(0) @binding(3) var<storage, read> r: array<f32>;
 @group(0) @binding(4) var<uniform> p: P;
 @group(0) @binding(5) var<storage, read> st: array<u32>;
-var<workgroup> As: array<array<vec4<f32>, 8>, 64>;
+var<workgroup> As: array<array<vec4<f32>, 8>, ${tile}>;
 var<workgroup> Bs: array<array<vec4<f32>, 8>, 64>;
 ${BLOB}
 ${ACT}
 ${aLoad}
-@compute @workgroup_size(16, 16)
+@compute @workgroup_size(16, ${tile / 4})
 fn main(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_id) lid: vec3<u32>) {
   _ = &x; _ = &wv; _ = &y; _ = &r; _ = &st;
   ${GATES[gate]}
-  let tm = wid.y * 64u;
+  let tm = wid.y * ${tile}u;
+  ${gate === "chunk" ? `if (st[${END}] != 0u && tm >= (st[${END}] - st[${CHUNK}] / 16u) * p.per) { return; }` : ""}
+  ${gate === "text" ? `if (tm > st[${TEXT}]) { return; }` : ""}
   let tn = wid.x * 64u;
   let ph = wid.z / ${splits}u;
   let sp = wid.z % ${splits}u;
@@ -452,24 +461,29 @@ fn main(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_id) lid
   var acc: array<vec4<f32>, 4>;
   for (var kt = k0; kt < k1; kt += 32u) {
     for (var e = 0u; e < 2u; e++) {
-      let idx = li + e * 256u;        // 512 vec4 = 64 rows x 8 vec4 (32 k)
+      let idx = li + e * ${tile * 4}u;
       let row = idx / 8u; let k4 = idx % 8u;
       As[row][k4] = loadA(tm + row, kt + k4 * 4u);
     }
     ${bLoad}
     workgroupBarrier();
-    for (var k4 = 0u; k4 < 8u; k4++) {
-      let a0 = As[lid.y * 4u][k4]; let a1 = As[lid.y * 4u + 1u][k4]; let a2 = As[lid.y * 4u + 2u][k4]; let a3 = As[lid.y * 4u + 3u][k4];
-      let b0 = Bs[lid.x * 4u][k4]; let b1 = Bs[lid.x * 4u + 1u][k4]; let b2 = Bs[lid.x * 4u + 2u][k4]; let b3 = Bs[lid.x * 4u + 3u][k4];
-      acc[0] += vec4<f32>(dot(a0, b0), dot(a0, b1), dot(a0, b2), dot(a0, b3));
-      acc[1] += vec4<f32>(dot(a1, b0), dot(a1, b1), dot(a1, b2), dot(a1, b3));
-      acc[2] += vec4<f32>(dot(a2, b0), dot(a2, b1), dot(a2, b2), dot(a2, b3));
-      acc[3] += vec4<f32>(dot(a3, b0), dot(a3, b1), dot(a3, b2), dot(a3, b3));
+    if (lid.x * 4u < ${N}u) {
+      for (var k4 = 0u; k4 < 8u; k4++) {
+        let w = k4 ^ (lid.x & 7u);
+        let a0 = As[lid.y][k4]; let a1 = As[lid.y + ${tile / 4}u][k4];
+        let a2 = As[lid.y + ${tile / 2}u][k4]; let a3 = As[lid.y + ${3 * tile / 4}u][k4];
+        let b0 = Bs[lid.x * 4u][w]; let b1 = Bs[lid.x * 4u + 1u][w];
+        let b2 = Bs[lid.x * 4u + 2u][w]; let b3 = Bs[lid.x * 4u + 3u][w];
+        acc[0] += vec4<f32>(dot(a0, b0), dot(a0, b1), dot(a0, b2), dot(a0, b3));
+        acc[1] += vec4<f32>(dot(a1, b0), dot(a1, b1), dot(a1, b2), dot(a1, b3));
+        acc[2] += vec4<f32>(dot(a2, b0), dot(a2, b1), dot(a2, b2), dot(a2, b3));
+        acc[3] += vec4<f32>(dot(a3, b0), dot(a3, b1), dot(a3, b2), dot(a3, b3));
+      }
     }
     workgroupBarrier();
   }
   for (var i = 0u; i < 4u; i++) {
-    let m = tm + lid.y * 4u + i;
+    let m = tm + lid.y + i * ${tile / 4}u;
     if (m >= p.M) { continue; }
     let orow = ${isT ? `(m * ${stride}u + ph)` : "m"};
     for (var j = 0u; j < 4u; j++) {
@@ -553,8 +567,8 @@ export function gemv({
   sg,
 }: GemvOptions): string {
   const { WG, R, U, LPR, RPP, RS } = gemvShape(K);
-  const K4 = K / 4;
   const xo = "p.xo / 4u";
+  const direct = !ln && !combine;
   const pre = ln
     ? `
   // one pass: sum and sum of squares (f32 is ample for 512 values of this size)
@@ -597,9 +611,10 @@ export function gemv({
     xs[i] = num / den;
   }
   workgroupBarrier();`
-      : `
-  for (var i = li; i < ${K4}u; i += ${WG}u) { xs[i] = x[${xo} + i]; }
-  workgroupBarrier();`;
+      : "";
+  // Only transformed inputs need shared memory. Plain GEMVs can read
+  // consecutive 16-value blocks straight from the source buffer.
+  const input = direct ? "x" : "xs";
   return `${sg ? "enable subgroups;" : ""}
 ${struct(UNIFORMS.gemv)}
 @group(0) @binding(0) var<storage, read> x: array<vec4<f32>>;
@@ -610,7 +625,7 @@ ${struct(UNIFORMS.gemv)}
 @group(0) @binding(5) var<storage, read> gv: array<f32>;
 @group(0) @binding(6) var<storage, read> md: array<vec4<f32>>;
 @group(0) @binding(7) var<storage, read> st: array<u32>;
-var<workgroup> xs: array<vec4<f32>, ${Math.max(K4, 128)}>;
+${direct ? "" : "var<workgroup> xs: array<vec4<f32>, 128>;"}
 ${ln ? `var<workgroup> lnr: array<vec2<f32>, ${sg ? WG / 32 : WG}>;` : ""}
 ${BLOB}
 ${ACT}
@@ -632,8 +647,9 @@ fn main(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_index) 
         let u = ul + i * ${LPR}u;
         let q = wv[wb + u];
         let sc = hf(p.wso + n * ${K / Q8_GROUP}u + (u * 16u) / ${Q8_GROUP}u);
-        let a = dot(xs[u * 4u], vec4<f32>(unpack4xI8(q.x))) + dot(xs[u * 4u + 1u], vec4<f32>(unpack4xI8(q.y)))
-              + dot(xs[u * 4u + 2u], vec4<f32>(unpack4xI8(q.z))) + dot(xs[u * 4u + 3u], vec4<f32>(unpack4xI8(q.w)));
+        let base = ${direct ? xo + " + " : ""}u * 4u;
+        let a = dot(${input}[base], vec4<f32>(unpack4xI8(q.x))) + dot(${input}[base + 1u], vec4<f32>(unpack4xI8(q.y)))
+              + dot(${input}[base + 2u], vec4<f32>(unpack4xI8(q.z))) + dot(${input}[base + 3u], vec4<f32>(unpack4xI8(q.w)));
         acc[j] += a * sc;
       }
     }

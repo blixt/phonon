@@ -63,6 +63,7 @@ export class Codec<B, O> {
         const out = dst === this.audio ? { buf: dst as B, ctx: 0 } : (dst as Stage<B>);
         return g.gemm(src.buf, `${name}.w`, out.buf, {
           M: src.rate * T,
+          rowsPerFrame: 16 * src.rate,
           K: o.k * o.cin,
           N: o.cout,
           bias: `${name}.b`,
@@ -83,6 +84,7 @@ export class Codec<B, O> {
       ) =>
         g.gemm(src.buf, `${name}.w`, dst.buf, {
           M: src.rate * T,
+          rowsPerFrame: 16 * src.rate,
           K: 2 * o.cin,
           N: o.cout,
           bias: `${name}.b`,

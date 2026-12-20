@@ -1,7 +1,7 @@
 // Phonon's flow LM as ops of a backend (graph.ts): a transformer (6 layers or 9) over the voice
 // prompt, the text and the audio latents, and the flow head that samples each next latent. A
 // voice's 125 prompt rows go through the layers once (`voice`), and a text then copies their keys
-// and values in. The prefill runs the text and BOS rows padded to a multiple of 64: one fixed op
+// and values in. The prefill runs the text and BOS rows padded to a supported length: one fixed op
 // set per size, so a text only writes its ids. A step feeds the position in the state buffer and
 // makes one frame.
 import { STATE, type AlignRows, type Cache, type Encoder, type Graph } from "./graph";
@@ -16,7 +16,7 @@ export const S_MAX = 1024;
 export const F_MAX = 768;
 export const TEXT_MAX = 240;
 /** Prefill sizes: the text and BOS rows, padded. */
-const PREFILL = [64, 128, 192, 256];
+const PREFILL = [16, 32, 64, 128, 192, 256];
 /** Token ids past any real one: BOS, and padding (a zero row). */
 const BOS = 0xfffffffe;
 const PAD = 0xffffffff;

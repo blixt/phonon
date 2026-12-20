@@ -147,6 +147,51 @@ try {
   assert.ok(
     !urls.some((url) => /\/(31m|40m)\/|huggingface|\.wasm|\.bin/.test(url)),
   );
+  // Reuse the same readback buffers immediately after both EOS and abort.
+  // Compare bytes in the page to avoid a round trip between calls.
+  await page.evaluate(async () => {
+    const { openModel } = await import("./model.js");
+    const api = await openModel("4.5");
+    try {
+      const speak = async (abort = false) => {
+        const controller = new AbortController();
+        const audio = [];
+        const words = await api.speak("The sun is setting over the water.", {
+          signal: controller.signal,
+          seed: 3,
+          onAudio(pcm) {
+            audio.push(
+              new Uint8Array(pcm.buffer, pcm.byteOffset, pcm.byteLength),
+            );
+            if (abort) controller.abort();
+          },
+        });
+        if (abort && audio.length !== 1)
+          throw Error("Abort did not stop delivery");
+        return { audio, words };
+      };
+      const first = await speak();
+      if (first.audio.length < 2 || !first.words.length)
+        throw Error("Incomplete speech");
+      const second = await speak();
+      await speak(true);
+      const third = await speak();
+      for (const { audio, words } of [second, third]) {
+        if (
+          JSON.stringify(words) !== JSON.stringify(first.words) ||
+          audio.length !== first.audio.length ||
+          audio.some(
+            (chunk, i) =>
+              chunk.length !== first.audio[i].length ||
+              chunk.some((byte, j) => byte !== first.audio[i][j]),
+          )
+        )
+          throw Error("Reused buffers changed audio or word timing");
+      }
+    } finally {
+      api.close();
+    }
+  });
   urls.length = 0;
   await page.click('[href="../"]');
   await page.click('[href="./40m/"]');

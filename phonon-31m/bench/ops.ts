@@ -107,6 +107,29 @@ const cases: Case[] = [
     },
   },
   {
+    name: "gemm prefill, 16-row tile",
+    build: (g, t) => {
+      const y = t.f32(16 * 1536);
+      return {
+        state: { text: 15 },
+        ops: g.gemm(t.f32(16 * H, wave(52)), "l0.qkv", y, { M: 16, K: H, N: 1536, gate: "text" }),
+        out: [{ name: "y", buf: y, count: 16 * 1536 }],
+      };
+    },
+  },
+  {
+    name: "gemm prefill, BOS at a tile boundary",
+    build: (g, t) => {
+      // The first row of the next tile is still live. Ignore the padding.
+      const y = t.f32(128 * 1536);
+      return {
+        state: { text: 64 },
+        ops: g.gemm(t.f32(128 * H, wave(53)), "l0.qkv", y, { M: 128, K: H, N: 1536, gate: "text" }),
+        out: [{ name: "y", buf: y, count: 65 * 1536 }],
+      };
+    },
+  },
+  {
     name: "gemm linear, 37 rows",
     build: (g, t) => {
       const y = t.f32(37 * 1536);

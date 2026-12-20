@@ -47,6 +47,13 @@ export function timings() {
             );
           if (!js.includes("let tokenIdx")) throw Error("missing scores");
         } else {
+          // A speculative second submit can extend past the last live frame.
+          // Let the upstream finally block unmap that empty readback. Queue
+          // ordering keeps its writes ahead of the next utterance's reset.
+          sub(
+            "this.onAudio(pcm);\n        }",
+            "this.onAudio(pcm);\n        }\n        if (!stopped && this.keep !== null && this.delivered >= this.keep) break;",
+          );
           // Emit one frame, then eight. Keep smaller sizes for the tail.
           sub(
             "const grow = CHUNKS[Math.min(this.decodes, CHUNKS.length - 1)];",

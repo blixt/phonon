@@ -121,7 +121,7 @@ for (let seed = 1; seed <= +ROUNDS; seed++) {
       const side = sides[(k + seed - 1) % sides.length];
       const local = { ...t.local };
       if (side === "exact") local["/packed"] = t.id + "/exact";
-      jobs.push({ ...t, side, local, seed, record: !WK, files: [] });
+      jobs.push({ ...t, side, local, seed, record: true, files: [] });
     }
   }
 }
@@ -194,7 +194,9 @@ if (!process.env.SIZES_ONLY) {
           const key = path.split("/")[2];
           if (!job.phrases.some((p) => p.id === key) || !job.record)
             throw Error(path);
-          const dir = OUT + "/clips/" + job.id + "-" + job.side + "-q8";
+          const folder = WK ? "webkit-clips" : "clips";
+          const dir =
+            OUT + "/" + folder + "/" + job.id + "-" + job.side + "-q8";
           mkdirSync(dir, { recursive: true });
           write(dir + "/" + key + "~" + job.seed + ".f32", data);
         }

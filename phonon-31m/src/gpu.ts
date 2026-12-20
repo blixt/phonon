@@ -32,7 +32,7 @@ export function encode(enc: GPUCommandEncoder, ops: Op[]) {
   for (const o of ops) {
     pass.setPipeline(o.pipe.pipeline!);
     pass.setBindGroup(0, o.bindGroup);
-    pass.dispatchWorkgroups(...o.groups);
+    pass.dispatchWorkgroups(o.groups[0], o.groups[1], o.groups[2]);
   }
   pass.end();
 }
@@ -103,7 +103,8 @@ export class GpuGraph implements G.Graph<GPUBuffer, Op> {
   readonly device: GPUDevice;
   readonly weights: GPUBuffer;
   readonly state: GPUBuffer;
-  readonly depth = 3;
+  // Overlap decode with readback, limiting work queued past the last frame.
+  readonly depth = 2;
   readonly kvBytes = 2;
   /** Bound where a kernel's binding goes unused. */
   readonly zero: GPUBuffer;
@@ -264,17 +265,20 @@ export class GpuGraph implements G.Graph<GPUBuffer, Op> {
     const { res, rbuf } = residual(o.res ?? "none", o.rbuf, ybuf);
     const w = this.words(wname);
     const phases = load === "convT" ? conv!.stride! : 1;
-    // Row tiles are capped at 4, so long inputs share the split counts of shorter ones.
+    // Keep the original split-K boundaries even when the workgroup geometry
+    // changes. Different partial sums can change the generated speech.
+    const tile = M === 16 ? 16 : 32;
     const tiles = Math.ceil(n / 64) * Math.min(4, Math.ceil(M / 64)) * phases;
     const splits = Math.max(1, Math.min(Math.floor(160 / tiles), Math.floor(k / 128)));
     const groups: [number, number, number] = [
       Math.ceil(n / 64),
-      Math.ceil(M / 64),
+      Math.ceil(M / tile),
       phases * splits,
     ];
     const bo = o.bias ? this.half(o.bias) : 0;
-    const shape = { K: k, N: n, load, conv, q8: w.q8, gate };
+    const shape: K.GemmOptions = { tile, K: k, N: n, load, conv, q8: w.q8, gate };
     const P = K.UNIFORMS.gemm;
+    const per = gate === "chunk" ? (o.rowsPerFrame ?? 16) : 0;
     if (splits === 1) {
       const code = K.gemm({ ...shape, act: o.act, bias: !!o.bias, res });
       return [
@@ -285,7 +289,7 @@ export class GpuGraph implements G.Graph<GPUBuffer, Op> {
             this.weights,
             ybuf,
             rbuf ?? this.zero,
-            this.u(P, { M, yo, ro, wo: w.wo, bo, wso: w.wso }),
+            this.u(P, { M, per, yo, ro, wo: w.wo, bo, wso: w.wso }),
             this.state,
           ],
           groups,
@@ -302,7 +306,7 @@ export class GpuGraph implements G.Graph<GPUBuffer, Op> {
           this.weights,
           part,
           this.zero,
-          this.u(P, { M, rows: rowsOut, wo: w.wo, wso: w.wso }),
+          this.u(P, { M, per, rows: rowsOut, wo: w.wo, wso: w.wso }),
           this.state,
         ],
         groups,

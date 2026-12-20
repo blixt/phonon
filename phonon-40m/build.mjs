@@ -24,6 +24,7 @@ await build({
   ...options,
   entryPoints: [".build/index.ts"],
   splitting: true,
+  minify: true,
   outdir: "dist",
   entryNames: "phonon",
   chunkNames: "cpu/[name]-[hash]",

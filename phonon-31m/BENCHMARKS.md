@@ -1,6 +1,6 @@
 # Phonon 31M benchmarks and implementation
 
-These are the original measurements. For the new side-by-side runs in the same browser versions, [compare all models with Gradium](https://blixt.xyz/phonon/compare/).
+These are the original measurements. For matched runs on the M6 Mac mini, [compare all models with Gradium](https://blixt.xyz/phonon/compare/).
 
 [Try 31M](https://blixt.xyz/phonon/31m/) · [Package guide](README.md) · [Original measurements](https://github.com/blixt/phonon/tree/36e7e5eff820733be38e9df19ccf58ae891bd45c#results)
 
@@ -24,7 +24,7 @@ Against Gradium's own browser package, [phonon-tts](https://www.npmjs.com/packag
 
 ## Results
 
-The current 31M distribution takes **39.70 MB Brotli** for a fresh WebGPU session with Delia. See the [common measurement method](../README.md#download-sizes). The first-visit times below retain the original benchmark’s transport settings.
+The current 31M distribution takes **39.69 MB Brotli** for a fresh WebGPU session with Delia. See the [common measurement method](../README.md#download-sizes). The first-visit times below retain the original benchmark’s transport settings.
 
 ![Speed of each runtime on each device](docs/figures/speed.svg)
 
@@ -94,7 +94,7 @@ The tokenizer must be `tokenizer.5.0.0.json`, not `tokenizer.json`. Only the fir
 
 In order of their effect:
 
-1. The whole autoregressive loop stays on the GPU. A 32-byte state buffer holds the position the next step reads, the frame it makes, the end of speech and the codec's position (`STATE` in [kernels.ts](src/kernels.ts)), and each step's last kernel moves it on. The page encodes many steps into one submit without reading anything back. Results come back through mapped staging buffers, up to 3 submits behind the GPU.
+1. The whole autoregressive loop stays on the GPU. A 32-byte state buffer holds the position the next step reads, the frame it makes, the end of speech and the codec's position (`STATE` in [kernels.ts](src/kernels.ts)), and each step's last kernel moves it on. The page encodes many steps into one submit without reading anything back. Results come back through mapped staging buffers. The current WebGPU backend keeps up to two submissions in flight.
 2. One GEMV kernel does every single-row matrix product. 32 lanes work on each output row, each lane loads 16 bytes of weights at a time, and the lanes sum with subgroup operations where every subgroup has exactly 32 lanes (Apple and NVIDIA). Other GPUs use a shared-memory reduction, which is also tested. LayerNorm, with its affine weights and the flow head's adaLN modulation, runs as the GEMV's prologue in one pass (sum and sum of squares). Together with the int8 weights, this GEMV cuts the language model's step from 0.65 ms to 0.30 ms (A/B).
 3. Each voice is prefilled once. A voice is 125 rows of speaker latents. The engine runs them through the language model's layers once (the last layer only as far as its keys and values) and keeps their keys and values (1.5 MB in f16 for the 6 layers of Phonon 31M), and each text copies them into the cache and prefills only its own tokens. This cuts first audio from 8.8 ms to 4.9 ms (A/B).
 4. Nothing is allocated per request. All buffers and bind groups exist from the start: about 108 MB with Phonon 31M, plus 1.5 MB for each voice used. The key/value cache is f16.
@@ -102,8 +102,8 @@ In order of their effect:
 6. The GPU decides the end of speech. The step's last kernel computes the end-of-speech logit, and when it passes 4.0 the kernel writes how many frames to keep. Every heavy kernel reads that number and returns at once for later frames, which makes the steps a submit runs past the end cost about 2 µs each. On short texts, this raises the speed from 115× to 130× (A/B).
 7. Audio comes out in chunks of 1, 2, 4 and then 8 frames. All chunk sizes share one decoder state: the codec transformer's ring of keys and values (window 251, ring 512 positions at 200 Hz) and each convolution stage's left context. After each chunk, one small kernel moves every stage's last rows to its front, and the convolutions never need a position. The engine clears that context before each text. Chunk size does not change the audio in my tests, though the repository has no test for it.
 8. Pipelines compile in the background. Each bind group layout is read from its shader's `@binding` declarations, which lets bind groups exist before `createComputePipelineAsync` finishes. This cuts the first request after a load from about 53 ms to 13-19 ms (A/B).
-9. The prefill has 4 fixed sizes. The text and BOS rows are padded to 64, 128, 192 or 256 rows, each size has prebuilt operations, and a text only writes its ids. Padding rows cannot change the real rows, because attention is causal. Each padding row writes keys and values at a position after BOS, and the step at that position writes its own key and value before it reads the cache. After the prefill, the BOS row is copied to row 0, where the step's flow head reads.
-10. The codec's convolutions are split-K GEMMs with 64×64 tiles, A and B in shared memory as vec4 along K (16 KB, the portable limit). When a GEMM has few output tiles, K is split to reach about 160 workgroups and a second kernel sums the parts. Row tiles are capped at 4 when choosing the splits, so all text lengths share a few shader variants.
+9. The prefill now pads the text and BOS to 16, 32, 64, 128, 192 or 256 rows. Each size has prebuilt operations, so a text only writes its ids. Padding rows cannot change the real rows, because attention is causal. Each padding row writes keys and values at a position after BOS, and the step at that position writes its own key and value before it reads the cache. After the prefill, the BOS row is copied to row 0, where the step's flow head reads.
+10. Matrix products now process 16 or 32 rows by 64 columns at a time. The shader spreads adjacent groups of weight rows across different shared-memory offsets, then reads them in the original order. Split-K still partitions the sums as it did with 64-row tiles to preserve rounding. The codec skips tiles entirely past the last audio frame.
 11. The prefill and the codec transformer use a flash-style attention kernel: 16 query rows share each tile of 16 keys in shared memory, with an online softmax. It gives about 2% (A/B).
 
 An empty dependent dispatch costs about 1.6 µs in Chrome and WebKit on the M3 Max. A Phonon 31M step has 49 dispatches (5 for each of the 6 layers, 19 for the flow head and the end of the step), and their barriers and ramps take about a third of its 300 µs.

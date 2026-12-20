@@ -7,13 +7,14 @@ export declare const UNIFORMS: {
     readonly embedRows: readonly ["eo", "eso", "bo"];
     readonly upsample: readonly ["T", "wo", "wso", "mo", "so"];
     readonly shiftRows: readonly ["T"];
-    readonly gemm: readonly ["M", "yo", "ro", "rows", "wo", "bo", "wso"];
+    readonly gemm: readonly ["M", "yo", "ro", "rows", "wo", "bo", "wso", "per"];
     readonly gemmReduce: readonly ["rows", "yo", "ro", "stride", "bo"];
     readonly gemv: readonly ["xo", "yo", "ro", "go", "so", "ho", "wo", "bo", "vo", "lgo", "lbo", "wso"];
     readonly finishStep: readonly ["ewo", "ebo", "ngo", "nbo"];
 };
 export type Fields = readonly string[];
 export interface GemmOptions {
+    tile: 16 | 32;
     K: number;
     N: number;
     act?: Act;
@@ -55,7 +56,8 @@ export declare function ropeKV({ theta, cache }: {
 /** Causal (optionally windowed) attention for many query rows, flash style: a workgroup takes
  *  16 query rows of one head and walks the keys in tiles of 16 through shared memory with an
  *  online softmax, so each key is read once per 16 rows. Thread (r, c): row r, key c for the
- *  scores and dims 4c..4c+3 for the output. */
+ *  scores and dims 4c..4c+3 for the output. XOR the key row into its
+ *  shared-memory column so the 16 simultaneous reads use distinct offsets. */
 export declare function attention({ cache }: {
     cache: Cache;
 }): string;
@@ -77,12 +79,11 @@ export declare function shiftRows(stages: {
     rate: number;
     ch: number;
 }[]): string;
-/** GEMM: 64x64 tiles, K in steps of 32, optional split-K. With splits > 1 it writes raw
+/** GEMM: 16 or 32 rows by 64 columns, K in steps of 32, optional split-K. With splits > 1 it writes raw
  *  partial sums, and gemmReduce finishes them. A convolution reads its input stage from row 0,
  *  where its (k - 1) * dil rows of left context begin; a transposed one has one row of context
- *  and runs one GEMM per output phase. Each thread loads one 16-byte word of weights per K step
- *  (8 f16, or 16 int8 for half the threads). */
-export declare function gemm({ K, N, act, bias, res, load, conv, splits, q8, gate, }: GemmOptions): string;
+ *  and runs one GEMM per output phase. Each lane loads two vectors of activations and one or more 16-byte weight blocks. */
+export declare function gemm({ K, N, act, bias, res, load, conv, tile, splits, q8, gate, }: GemmOptions): string;
 /** Finishes a split-K GEMM: sums the partials, then bias, activation and residual. */
 export declare function gemmReduce({ N, splits, act, bias, res, gate, }: {
     N: number;

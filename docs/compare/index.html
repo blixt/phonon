@@ -32,8 +32,8 @@
       <h1>Browser benchmarks<span>.</span></h1>
       <p class="intro">
         Gradium’s official WebGPU runtime and blixt/phonon, tested on the same
-        M3&nbsp;Max with the same texts and seeds. Each pair uses the same
-        voice. Background load varied across runs.
+        M6 Mac&nbsp;mini with the same texts and seeds. Each pair uses the same
+        voice.
       </p>
       <form>
         <label
@@ -82,10 +82,11 @@
       <section id="method">
         <h2>How we tested</h2>
         <p>
-          Apple M3 Max, macOS 27.2, 20 December 2026. Headless Chrome
-          159.0.8154.113 and the system WebKit used by Safari 27.2, via an
-          offscreen WKWebView. These are desktop results. Device load affected
-          the timings. Use the run ranges to judge how stable a difference is.
+          Mac mini with Apple M6 and 32 GB RAM, macOS 27.2.1, 20 December 2026. Headless Chrome
+          159.0.8154.108 and the system WebKit used by Safari 27.2, via an
+          offscreen WKWebView. Both runs started with over 98% CPU idle and
+          0% GPU utilization. WebKit had occasional long pauses on both
+          implementations. The charts include those requests.
         </p>
         <p>
           Each model and engine ran on three fresh pages. Each page spoke a
@@ -120,6 +121,10 @@
           tuning.
         </p>
         <p>
+          <a href="https://github.com/blixt/phonon/tree/main/compare#what-changed-on-the-mac-mini"
+            >Before and after ↗</a
+          >
+          ·
           <a href="https://github.com/blixt/phonon/tree/main/compare"
             >Protocol and raw data ↗</a
           >

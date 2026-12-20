@@ -109,3 +109,23 @@ test("every checkpoint has both engines and the same inputs on both sides", () =
     }
   }
 });
+
+test("the chooser and package table use the chart's Chrome medians", () => {
+  const chooser = readFileSync("docs/index.html", "utf8");
+  const readme = readFileSync("README.md", "utf8");
+  const latency = new Intl.NumberFormat("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  const featured = ["31", "4.5"].map(
+    (id) => results.find((d) => d.id === id && d.side === "ours").chrome,
+  );
+  const rates = featured.map((d) => Math.round(d.rt[0]) + "×");
+  const times = featured.map((d) => latency.format(d.first[0]) + " ms");
+  assert.deepEqual(
+    Array.from(chooser.matchAll(/<b>(\d+×)<\/b> real time/g), (m) => m[1]),
+    rates,
+  );
+  assert.ok(readme.includes(rates.join(" real time | ") + " real time"));
+  assert.ok(readme.includes(times.join(" | ")));
+});

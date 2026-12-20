@@ -9,9 +9,9 @@ Generate streaming speech on your device at 24 kHz. Choose your English model by
 | **Try it** | **[Phonon 31M →](https://blixt.xyz/phonon/31m/)** | **[Phonon 4.5M →](https://blixt.xyz/phonon/small/)** |
 | Model license | [Apache 2.0](https://huggingface.co/gradium/phonon-31m-en) | [CC BY-NC 4.0](https://huggingface.co/gradium/phonon-4.5m-en-9voices) |
 | English voices | 37, downloaded individually | 9, all included |
-| Warm synthesis in Chrome | 58× real time | 107× real time |
-| Warm first audio in Chrome | 8.55 ms | 5.04 ms |
-| [First play](#download-sizes) | 39.70 MB Brotli | 6.07 MB Brotli |
+| Warm synthesis in Chrome | 123× real time | 286× real time |
+| Warm first audio in Chrome | 1.49 ms | 1.27 ms |
+| [First play](#download-sizes) | 39.69 MB Brotli | 6.07 MB Brotli |
 | Browser engine | WebGPU with a WebAssembly CPU fallback | WebGPU |
 | **Get started** | [31M package](phonon-31m/) · [Benchmarks](phonon-31m/BENCHMARKS.md) | [Small package](phonon-small/) · [Benchmarks](phonon-small/bench/) |
 
@@ -31,11 +31,11 @@ All three packages estimate the start and end of each word during synthesis. Use
 
 [![Warm generation speed and first audio for six English checkpoints in Chrome. The last column in each plot shows the three runs’ low and high values.](compare/chrome.png)](https://blixt.xyz/phonon/compare/#speed)
 
-Across all 14 model and language pairs, the default builds transferred **20–42% fewer bytes** than Gradium. Median time from a fresh page to first audio was lower in all 28 comparisons across Chrome and WebKit on local loopback. Warm generation results varied by browser and model.
+Across all 14 model and language pairs, the default builds transferred **20–42% fewer bytes** than Gradium. Median time from a fresh page to first audio was lower in all 28 comparisons across Chrome and WebKit on local loopback. In Chrome, all 14 default builds had higher median throughput and lower median first-audio latency. Some gaps were small. In WebKit, Gradium led on throughput in 10 of 14 pairs. [See the previous release on the same Mac mini](compare/#what-changed-on-the-mac-mini).
 
-The table above uses the matched Chrome 159.0.8154.113 run on an M3 Max, with Compact for 4.5M. It shows medians across 33 warm requests per model. The first chunk contains 80 ms of audio. Background load varied considerably. Check the run ranges before drawing conclusions about small differences.
+The table above uses the matched Chrome 159.0.8154.108 run on an M6 Mac mini, with Compact for 4.5M. It shows medians across 33 warm requests per model. The first chunk contains 80 ms of audio. Check the run ranges before drawing conclusions about small differences.
 
-The [original small-model run](phonon-small/bench/) measured 187× real time and 2.16 ms to first audio for 4.5M Compact in Chrome 159.0.8154.110. The [original 31M results](phonon-31m/BENCHMARKS.md) used Chrome 153 on this Mac. Those separate runs are excluded from the graphs.
+The [original small-model run](phonon-small/bench/) measured 187× real time and 2.16 ms to first audio for 4.5M Compact in Chrome 159.0.8154.110. The [original 31M results](phonon-31m/BENCHMARKS.md) used Chrome 153 on an M3 Max. Those separate runs are excluded from the graphs.
 
 ## Download sizes
 
@@ -46,7 +46,7 @@ Each figure is the size of a first WebGPU play on a CDN with **Brotli quality 11
 | 4.5M | All nine | 6.07 |
 | 6.8M | Delia | 7.68 |
 | 13M | Delia | 12.50 |
-| 31M | Delia | 39.70 |
+| 31M | Delia | 39.69 |
 | 40M multilingual | Delia | 49.34 |
 
 Totals include the inference JavaScript, model, tokenizer, voice catalog when required and the voice data needed to speak. They exclude the demo interface, HTTP headers and optional CPU fallback. The small models use Compact. See [Exact sizes](phonon-small/#choose-a-model) and [40M language options](phonon-40m/#download-sizes) for other choices.
