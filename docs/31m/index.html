@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Phonon 31M · Commercial</title>
+    <link href="../style.css" rel="stylesheet" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body class="commercial">
+    <header>
+      <b
+        ><svg
+          width="35"
+          height="32"
+          aria-hidden="true"
+          viewBox="0 0 35 32"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="5"
+          stroke-linecap="round"
+        >
+          <path d="M3 13v6m7-13v20m7-23v26m7-20v14m7-10v6" /></svg
+        >Phonon</b
+      ><a href="../">← Both models</a>
+    </header>
+    <main>
+      <section>
+        <h1>Phonon 31M<span>.</span></h1>
+        <p>
+          <a href="https://huggingface.co/gradium/phonon-31m-en">Apache 2.0</a>
+          · Commercial use allowed
+        </p>
+        <fieldset id="controls" aria-label="Speech settings">
+          <label
+            >English voice
+            <select id="voice">
+              <option>Alfie</option>
+              <option>Azgorath</option>
+              <option>Bryony</option>
+              <option>Captain Silas Blackwater</option>
+              <option selected>Delia</option>
+              <option>Easton</option>
+              <option>Edwin</option>
+              <option>Elodie-Rose</option>
+              <option>Everly</option>
+              <option>Fairy Godmother</option>
+              <option>Fennick the Young Elf</option>
+              <option>Freya</option>
+              <option>Grub the Ogre</option>
+              <option>Hadley</option>
+              <option>Harper</option>
+              <option>Hugh</option>
+              <option>Imogen</option>
+              <option>Juniper</option>
+              <option>Lottie</option>
+              <option>Maeve</option>
+              <option>Master Aldric</option>
+              <option>Micah</option>
+              <option>Miles</option>
+              <option>Morwenna of the Deep</option>
+              <option>Old Mortlake</option>
+              <option>Pippa</option>
+              <option>Preston</option>
+              <option>Russell</option>
+              <option>Sir Bramwell</option>
+              <option>Spencer</option>
+              <option>Teddy</option>
+              <option>The Snow Queen</option>
+              <option>The Thing Under the Stairs</option>
+              <option>Toby</option>
+              <option>Trevor</option>
+              <option>Vyrmathrax the Ancient</option>
+              <option>Zoey</option>
+            </select></label
+          >
+          <label
+            >Pace
+            <select id="pace">
+              <option value="0.85">Slower · 0.85×</option>
+              <option value="1" selected>Natural · 1×</option>
+              <option value="1.2">Quicker · 1.2×</option>
+            </select></label
+          >
+          <small id="size"></small>
+        </fieldset>
+      </section>
+      <section class="studio">
+        <canvas width="1120" height="440" aria-hidden="true"></canvas>
+        <div class="copy">
+          <textarea
+            spellcheck="false"
+            aria-label="Text to speak"
+            maxlength="1600"
+            rows="5"
+          >
+You're listening to a web page. Watch the words light up as I speak.</textarea>
+          <div id="caption" hidden></div>
+          <div class="actions">
+            <button id="speak">▶ &nbsp;Speak</button
+            ><output aria-live="polite">Ready</output>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>English · 24 kHz · <span id="backend">WebGPU or CPU</span></span
+      ><span
+        >Model by
+        <a href="https://huggingface.co/gradium/phonon-31m-en">Gradium</a>
+        ·
+        <a href="https://github.com/blixt/phonon/tree/main/phonon-31m"
+          >Source ↗</a
+        ></span
+      >
+    </footer>
+    <script type="module" src="./demo.js"></script>
+  </body>
+</html>

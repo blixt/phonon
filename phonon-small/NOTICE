@@ -1,0 +1,4 @@
+Phonon on WebGPU
+Copyright 2026 Blixt
+
+This independent browser demo includes modified GPU code from phonon-tts 0.10.0 by Gradium. It builds on Pocket TTS and the Mimi codec by Kyutai (https://kyutai.org). See credits.txt for the model sources, changes and licenses. No endorsement is implied.

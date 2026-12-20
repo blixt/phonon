@@ -1,4 +1,11 @@
-Phonon on WebGPU
+Phonon in the browser
 Copyright 2026 Blixt
 
-This independent browser demo includes modified GPU code from phonon-tts 0.10.0 by Gradium. It builds on Pocket TTS and the Mimi codec by Kyutai (https://kyutai.org). See docs/credits.txt for the model sources, changes and licenses. No endorsement is implied.
+This independent project runs Gradium's Phonon models. Phonon builds on
+Pocket TTS and the Mimi codec by Kyutai. No endorsement is implied.
+
+The 31M package fetches Apache 2.0 model and voice files. See phonon-31m/NOTICE.
+The small package uses modified GPU code from Gradium's phonon-tts 0.10.0.
+See phonon-small/LICENSE-Gradium and phonon-small/NOTICE. Converted weights
+in docs/small/models are CC BY-NC 4.0. See docs/small/credits.txt for
+attribution, changes and source URLs.

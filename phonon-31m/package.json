@@ -1,0 +1,32 @@
+{
+  "name": "phonon-31m",
+  "version": "0.2.0",
+  "description": "Phonon 31M text-to-speech on WebGPU, with the time of every word.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/phonon.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "NOTICE",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "rm -f dist/cpu/remote-*.js && esbuild src/index.ts --bundle --splitting --format=esm --target=es2022 --outdir=dist --entry-names=phonon --chunk-names=cpu/[name]-[hash] && esbuild src/cpu-worker.ts --bundle --format=esm --target=es2022 --define:__PROFILE__=false --outfile=dist/cpu/phonon-cpu.js && tsc -p tsconfig.build.json",
+    "check": "tsc -p . --noEmit",
+    "bench": "node bench/run.mjs",
+    "test": "esbuild src/*.test.ts --bundle --platform=node --format=esm --outdir=.test --log-level=warning && node --test .test/",
+    "build-weights": "esbuild scripts/build-weights.ts --bundle --platform=node --format=esm --outfile=.test/build-weights.mjs --log-level=warning && node .test/build-weights.mjs",
+    "build-cpu": "sh cpu/build.sh",
+    "test-backends": "node bench/ops.mjs && node bench/golden.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "1.63.0",
+    "typescript": "^7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/blixt/phonon"
+  }
+}

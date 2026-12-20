@@ -1,80 +1,42 @@
-# Phonon on WebGPU
+# Phonon in the browser
 
-Give a web page a voice in **6.07 MB**. This library turns English text into streaming 24 kHz speech and estimates when each word is spoken. The model runs in the browser. Text and audio stay on the device.
+Two independent ways to turn English text into streaming speech. Both run locally at 24 kHz and give you word timings as they speak. Choose by the license you need.
 
-[Try the demo](https://blixt.xyz/phonon/) · [Benchmarks](bench/README.md) · [Gradium's models](https://gradium.ai/blog/phonon-gets-smaller-dec-2026)
+| | Fastest for commercial use | Fastest for noncommercial use |
+| --- | --- | --- |
+| **Try it** | **[Phonon 31M →](https://blixt.xyz/phonon/31m/)** | **[Phonon 4.5M →](https://blixt.xyz/phonon/small/)** |
+| Model license | [Apache 2.0](https://huggingface.co/gradium/phonon-31m-en) | [CC BY-NC 4.0](https://huggingface.co/gradium/phonon-4.5m-en-9voices) |
+| English voices | 37, downloaded individually | 9, all included |
+| Warm synthesis | 115× real time | 187× real time |
+| Warm first audio | 3.2 ms | 2.16 ms |
+| First visit | 44.3 MB | 6.07 MB with Brotli |
+| Browser engine | WebGPU with a WebAssembly CPU fallback | WebGPU |
+| **Get started** | [31M package](phonon-31m/) · [Benchmarks](phonon-31m/BENCHMARKS.md) | [Small package](phonon-small/) · [Benchmarks](phonon-small/bench/) |
 
-## Choose a model
+Both runtimes have Apache 2.0 licenses. **The weights have separate terms.** For a commercial product, use 31M. The small package also supports 6.8M and 13M, both under the same noncommercial terms as 4.5M.
 
-| Model | Voices | Compact | Exact |
-| --- | --- | ---: | ---: |
-| 4.5M | Nine built in, switch without downloading again | 6.07 MB | 8.35 MB |
-| 6.8M | One voice of your choice per file | 7.68 MB | 11.11 MB |
-| 13M | One voice of your choice per file | 12.50 MB | 17.69 MB |
+## Measurements
 
-These are first-visit downloads with Brotli quality 11, including JavaScript, the tokenizer, voice data and weights. The static demo uses gzip for portability. Its 4.5M model file is 6.22 MB.
+“Fastest” refers to the highest warm throughput measured here in each license group. 31M is the only commercial checkpoint in this comparison. 4.5M Compact and Exact tied at the displayed precision. The demo uses Compact for the smaller download.
 
-**Compact** trades some precision for size. It can change pronunciation and timing. **Exact** keeps the compiled Q8 weights. In our tests, every sample matched Gradium's WebGPU output for the same text, voice, seed and browser.
+The two benchmarks used the same eleven texts on an Apple M3 Max in separate headless Chrome runs, version 153 for 31M and 159 for the small models. First audio measures the first generated samples, before playback buffering. Browser, device and text can change the ranking.
 
-## Try it locally
+First visits count the runtime, tokenizer, voice data and weights, excluding the demo interface. The 31M weights alone are 43.7 MB. The 4.5M figure uses a CDN configured for Brotli quality 11. The live demo serves a 6.22 MB gzip pack plus JavaScript.
 
-Use Node 26 and a browser with WebGPU and Float16Array. The demo already includes all three Compact packs.
+## Run or build one
+
+[Open the chooser](https://blixt.xyz/phonon/) or run `npm start` from this directory and open [localhost](http://127.0.0.1:8080/). The chooser loads neither runtime. Each demo requests weights on first play.
+
+For your own app, work in **one** package with Node 26. Each has its own lockfile, build, tests and entry point. The root is just the demo host and test runner.
 
 ```sh
-npm start
-```
-
-Open [localhost](http://127.0.0.1:8080), choose a voice and edit the text. Spell out numbers and abbreviations. The demo downloads only the model you play.
-
-## Use it in a page
-
-Build the module and prepare one model. The packer downloads pinned inputs from Gradium, verifies them and writes both profiles.
-
-```sh
+cd phonon-31m       # or cd phonon-small
 npm ci
+npm test
 npm run build
-npm run models -- 4.5
+npm pack
 ```
 
-Serve `dist/phonon.js` and `data/4.5/compact.bin` from a secure origin. Call this from a button click and keep the loaded model for subsequent requests.
+The two distributions share no inference code or weights. The demos share presentation, audio playback and captions. To refresh both demos, install dependencies with `npm ci` in each package and at the root, then run `npm run build` and `npm run test:browser` at the root with Chrome installed. The small model files are already in [docs/small/models](docs/small/models/).
 
-```js
-import { load } from "./dist/phonon.js"
-
-let speech, audio
-
-export async function play(text) {
-  audio ??= new AudioContext()
-  await audio.resume()
-  speech ??= await load("./data/4.5/compact.bin")
-  let next = audio.currentTime + 0.06
-  return speech.speak(text, {
-    onAudio(samples) {
-      const buffer = audio.createBuffer(1, samples.length, 24000)
-      buffer.copyToChannel(samples, 0)
-      const source = audio.createBufferSource()
-      source.buffer = buffer
-      source.connect(audio.destination)
-      next = Math.max(next, audio.currentTime)
-      source.start(next)
-      next += buffer.duration
-    },
-    onWord({ text, start, end }) {
-      console.log(text, start, end)
-    }
-  })
-}
-```
-
-Word times are approximate, in seconds from the start of the utterance. Callbacks arrive during generation, usually ahead of playback. Use the audio clock for highlighting. See [the demo](docs/demo.js) for cancellation, playback and voice selection.
-
-- Pass a voice ID from `speech.voices` via `{ voice }` on 4.5M. Tilly is the default.
-- Pass `{ seed, temperature }` for repeatable comparisons. Defaults are 1 and 0.3.
-- Use one utterance per instance at a time. Pass an AbortSignal as `signal` to stop generation. Stop queued playback separately. Call `speech.close()` when finished.
-- To use a prepared voice with 6.8M or 13M, see [packing and serving](scripts/README.md). Load packs only from trusted sources.
-
-## License
-
-The runtime is [Apache 2.0](LICENSE) and incorporates [Gradium's GPU code](LICENSE-Gradium). All three model packs are **CC BY-NC 4.0**. Commercial use of the models requires separate permission from Gradium. [Sources and credits](docs/credits.txt).[^1]
-
-[^1]: The earlier 31M and 40M project is available in [legacy/](legacy/README.md).
+[Source credits](NOTICE) · [Earlier 40M multilingual release, noncommercial](https://github.com/blixt/phonon/tree/36e7e5eff820733be38e9df19ccf58ae891bd45c#other-models)

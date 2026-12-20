@@ -1,0 +1,134 @@
+main {
+  display: block;
+  padding: 5% 0 3%;
+}
+main > p {
+  max-width: none;
+  margin: 18px 0 32px;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.choices a {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  overflow: hidden;
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 6px 25px #2720500b;
+}
+.banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--blue);
+  overflow: hidden;
+}
+.banner strong {
+  position: absolute;
+  left: 6%;
+  color: white;
+  font-size: clamp(54px, 6.4vw, 82px);
+  letter-spacing: -0.075em;
+  line-height: 1;
+}
+.banner canvas {
+  margin-left: 26%;
+  width: 92%;
+  background: none;
+}
+section {
+  padding: 5% 6% 6%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1;
+}
+h2 {
+  font-size: clamp(20px, 2.1vw, 27px);
+  letter-spacing: -0.05em;
+  line-height: 1.15;
+  margin: 0;
+}
+section p {
+  margin: 6px 0 18px;
+  font-size: 16px;
+}
+.info {
+  margin-top: auto;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 15px;
+}
+.info b {
+  font-size: 25px;
+  letter-spacing: -1px;
+}
+i {
+  height: 16px;
+  align-self: center;
+  border-left: 1px solid var(--line);
+  margin: 0 8px;
+}
+section span {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  background: var(--blue);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 40px;
+}
+section span b {
+  font-size: 22px;
+}
+.choices a:hover span {
+  background: var(--ink);
+}
+footer span {
+  max-width: 78%;
+}
+@media (max-width: 800px) {
+  main {
+    padding: 25px 0;
+  }
+  main > p {
+    margin: 10px 0 20px;
+  }
+  .choices {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .banner canvas {
+    width: 75%;
+    margin-left: 35%;
+  }
+  section {
+    padding: 15px 6%;
+  }
+  section p {
+    margin: 4px 0 7px;
+    font-size: 14px;
+  }
+  .info {
+    font-size: 14px;
+  }
+  .info b {
+    font-size: 21px;
+  }
+  section span {
+    margin: 10px 0 0;
+    padding: 5px 16px;
+    font-size: 16px;
+  }
+  footer span {
+    max-width: none;
+  }
+}

@@ -248,3 +248,13 @@ footer {
     font-size: 13px;
   }
 }
+.commercial {
+  --blue: #006a59;
+}
+#controls {
+  margin: 0;
+}
+#controls > label {
+  display: block;
+  margin-bottom: 15px;
+}

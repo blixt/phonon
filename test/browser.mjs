@@ -18,18 +18,90 @@ try {
   });
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  await page.goto(line.toString().trim() + "phonon/");
+  const urls = [];
+  page.on("request", (r) => urls.push(r.url()));
+  page.on("response", (r) => {
+    if (r.status() >= 400)
+      errors.push(r.status() + " " + new URL(r.url()).pathname);
+  });
+  async function shot(name) {
+    if (process.env.SHOTS)
+      await page.screenshot({
+        path: process.env.SHOTS + "/" + name + ".png",
+        fullPage: true,
+      });
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      page.viewportSize().width,
+    );
+  }
+  const base = process.env.BASE_URL || line.toString().trim() + "phonon/";
+  await page.goto(base);
+  await page.waitForSelector(".choices");
+  await shot("desktop");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await shot("phone");
+  assert.ok(
+    !urls.some((url) => /\/(31m|small)\/|phonon.js|huggingface|\.gz/.test(url)),
+  );
+  await page.click('[href="./31m/"]');
+  await page.waitForSelector("#size:not(:empty)");
+  await shot("commercial-phone");
+  await page.setViewportSize({ width: 1280, height: 840 });
+  await shot("commercial");
+  assert.equal(await page.locator("#voice option").count(), 37);
+  assert.ok(!urls.some((url) => /huggingface|\.bin/.test(url)));
+  const play = async () => {
+    await page.fill("textarea", "What a glorious day for a walk.");
+    await page.click("#speak");
+    await page.waitForFunction(
+      () =>
+        document.querySelector(".current") ||
+        !document.querySelector("#controls").disabled,
+      null,
+      { timeout: 60000 },
+    );
+    const result = await page.innerText("output");
+    console.log(await page.innerText("#backend"), result, errors);
+    assert.match(result, /First audio/);
+    await page.waitForSelector("#controls:enabled");
+  };
+  await play();
+  assert.equal(await page.innerText("#backend"), "WebGPU");
+  const names = await page.evaluate(async () => {
+    const { Phonon, MODELS } = await import("./phonon.js");
+    if (Object.keys(MODELS).join() !== "phonon-31m-en")
+      throw Error("Unexpected model");
+    const api = await Phonon.load();
+    const names = api.voices.map((v) => v.name).sort();
+    await api.close();
+    return names;
+  });
+  assert.deepEqual(
+    names,
+    await page.locator("#voice option").allTextContents(),
+  );
+  await page.selectOption("#voice", "Freya");
+  await page.selectOption("#pace", "1.2");
+  await play();
+  assert.ok(!urls.some((url) => /\/cpu\//.test(url)));
+  await page.goto(base + "31m/?cpu=force");
+  await page.waitForSelector("#size:not(:empty)");
+  await play();
+  assert.equal(await page.innerText("#backend"), "CPU");
+  assert.ok(await page.evaluate(() => crossOriginIsolated));
+  assert.ok(urls.some((url) => url.includes(".wasm")));
+  assert.ok(urls.some((url) => url.includes("phonon-31m-en.int8.bin")));
+  assert.ok(!urls.some((url) => /\/small\/|40m|\.gz/.test(url)));
+  urls.length = 0;
+  await page.click('[href="../"]');
+  await page.click('[href="./small/"]');
   await page.waitForSelector("#voices button");
   assert.equal(await page.locator("#voices button").count(), 9);
-  if (process.env.SHOTS)
-    await page.screenshot({ path: process.env.SHOTS + "/desktop.png" });
-  await page.setViewportSize({ width: 390, height: 960 });
-  if (process.env.SHOTS)
-    await page.screenshot({
-      path: process.env.SHOTS + "/phone.png",
-      fullPage: true,
-    });
-  assert.equal(await page.evaluate(() => document.body.scrollWidth), 390);
+  await shot("small");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await shot("small-phone");
+  assert.ok(!urls.some((url) => url.endsWith(".gz")));
   for (const m of ["4.5", "6.8", "13"]) {
     await page.selectOption("#model", m);
     if (m === "4.5") await page.getByText("Freya", { exact: true }).click();
@@ -48,6 +120,13 @@ try {
     await page.waitForSelector("#model:enabled");
     assert.match(await page.innerText("output"), /First audio/);
   }
+  assert.deepEqual(
+    urls
+      .filter((url) => url.endsWith(".gz"))
+      .map((url) => url.split("/").pop()),
+    ["4.5.gz", "6.8.gz", "13.gz"],
+  );
+  assert.ok(!urls.some((url) => /\/31m\/|huggingface|\.wasm|\.bin/.test(url)));
   assert.deepEqual(errors, []);
 } finally {
   await browser?.close();

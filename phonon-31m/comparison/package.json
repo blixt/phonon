@@ -1,0 +1,9 @@
+{
+  "name": "phonon-31m-comparison",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "kokoro-js": "1.2.1",
+    "phonon-tts": "0.6.0"
+  }
+}

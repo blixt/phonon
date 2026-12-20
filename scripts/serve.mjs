@@ -5,6 +5,7 @@ const mime = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css",
   ".js": "text/javascript",
+  ".wasm": "application/wasm",
   ".gz": "application/octet-stream",
   ".txt": "text/plain",
   ".svg": "image/svg+xml",
@@ -12,11 +13,15 @@ const mime = {
 const root = new URL("../docs/", import.meta.url);
 const server = http.createServer(async (req, res) => {
   try {
-    const path =
+    let path =
       new URL(req.url, "http://localhost").pathname
         .replace(/^\/phonon\//, "/")
         .slice(1) || "index.html";
-    if (!/^(models\/)?[\w.-]+$/.test(path) || !mime[extname(path)])
+    if (path.endsWith("/")) path += "index.html";
+    if (
+      !/^((31m|small)\/(cpu\/|models\/)?)?[\w.-]+$/.test(path) ||
+      !mime[extname(path)]
+    )
       throw Error();
     const b = await readFile(new URL(path, root));
     res.writeHead(200, {

@@ -1,0 +1,31 @@
+{
+  "name": "phonon-small",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Streaming speech and word timings for Gradium's small English Phonon models.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "models": "node scripts/models.mjs",
+    "test": "node --test test/*.test.js",
+    "bench": "node bench/run.mjs"
+  },
+  "devDependencies": {
+    "phonon-tts": "0.10.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3"
+  },
+  "exports": "./dist/phonon.js",
+  "files": [
+    "dist/phonon.js",
+    "credits.txt",
+    "LICENSE",
+    "LICENSE-Gradium",
+    "NOTICE"
+  ]
+}
