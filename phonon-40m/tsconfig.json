@@ -1,0 +1,5 @@
+{
+  "extends":"../phonon-31m/tsconfig.json",
+  "compilerOptions":{"rootDir":".build","outDir":"dist","emitDeclarationOnly":true},
+  "include":[".build/*.ts"]
+}

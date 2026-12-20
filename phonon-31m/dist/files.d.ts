@@ -1,27 +1,10 @@
-export declare const MODEL_CACHE = "phonon-webgpu";
+import { type ModelFiles as Checkpoint } from "./catalog";
+export type { Align } from "./catalog";
+export { CATALOG_URL, voiceUrl, MODEL_CACHE } from "./catalog";
+export type ModelFiles = Checkpoint<Language>;
+export declare const DEFAULT_MODEL = "phonon-31m-en";
 export type Language = "en";
-export interface Align {
-    layer: number;
-    head: number;
-    lag: number;
-}
 export declare const DEFAULT_VOICE: Record<Language, string>;
-export interface ModelFiles {
-    /** Gradium's checkpoint the weights come from. */
-    source: {
-        repo: string;
-        revision: string;
-    };
-    /** The engine's weights, converted from the source (checkpoint.ts). */
-    weights: string;
-    /** Its tokenizer.5.0.0.json. */
-    tokenizer: string;
-    languages: Language[];
-    license: string;
-    /** The attention head whose scores follow the text as it speaks, and how many frames it reads
-     *  ahead of the audio: the word times. bench/heads.mjs finds both. */
-    align: Align;
-}
 export declare const MODELS: {
     "phonon-31m-en": {
         source: {
@@ -40,6 +23,3 @@ export declare const MODELS: {
     };
 };
 export type ModelId = keyof typeof MODELS;
-/** The voice catalog: one JSON line per voice. */
-export declare const CATALOG_URL: string;
-export declare const voiceUrl: (id: string) => string;

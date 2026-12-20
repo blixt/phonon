@@ -19,7 +19,7 @@ const server = http.createServer(async (req, res) => {
         .slice(1) || "index.html";
     if (path.endsWith("/")) path += "index.html";
     if (
-      !/^((31m|small)\/(cpu\/|models\/)?)?[\w.-]+$/.test(path) ||
+      !/^((31m|40m|small)\/(cpu\/|models\/)?)?[\w.-]+$/.test(path) ||
       !mime[extname(path)]
     )
       throw Error();

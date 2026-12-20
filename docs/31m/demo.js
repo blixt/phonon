@@ -1,3 +1,4 @@
+import {enableThreads} from "../threads.js";
 import { Phonon } from "./phonon.js";
 import { portraits } from "../portraits.js";
 import { player } from "../player.js";
@@ -13,41 +14,7 @@ const render = (level) =>
     level,
   );
 voice.onchange = () => render(0);
-// Pages cannot set isolation headers. Enable threads only on this demo's
-// CPU route and its worker assets. Private browsing may allow just one thread.
-async function enableThreads() {
-  const sw = navigator.serviceWorker;
-  if (!sw || crossOriginIsolated || navigator.hardwareConcurrency < 2)
-    return false;
-  if (
-    !cpu &&
-    (await navigator.gpu
-      ?.requestAdapter({ powerPreference: "high-performance" })
-      .catch(() => null))
-  )
-    return false;
-  const key = "phonon-31m-isolation";
-  const url = new URL(location.href);
-  if (url.searchParams.has("cpu") && sessionStorage.getItem(key)) return false;
-  await Promise.all(
-    ["./?cpu", "./cpu/"].map(async (scope) => {
-      const r = await sw.register("./coi.js", { scope });
-      const w = r.installing ?? r.waiting ?? r.active;
-      if (w && w.state !== "activated")
-        await new Promise((resolve, reject) => {
-          setTimeout(reject, 5000);
-          w.addEventListener("statechange", () => {
-            if (w.state === "activated") resolve();
-            if (w.state === "redundant") reject();
-          });
-        });
-    }),
-  );
-  sessionStorage.setItem(key, "1");
-  location.replace(cpu ? "./?cpu=force" : "./?cpu");
-  return true;
-}
-if (!(await enableThreads().catch(() => false)))
+if (!(await enableThreads(cpu).catch(() => false)))
   player({
     open: (signal) =>
       Phonon.load({

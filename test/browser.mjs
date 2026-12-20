@@ -1,3 +1,4 @@
+import { multilingual } from "./multilingual.mjs";
 import { chromium } from "playwright-core";
 import { once } from "node:events";
 import { spawn } from "node:child_process";
@@ -42,7 +43,9 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await shot("phone");
   assert.ok(
-    !urls.some((url) => /\/(31m|small)\/|phonon.js|huggingface|\.gz/.test(url)),
+    !urls.some((url) =>
+      /\/(31m|40m|small)\/|phonon.js|huggingface|\.gz/.test(url),
+    ),
   );
   await page.click('[href="./31m/"]');
   await page.waitForSelector("#size:not(:empty)");
@@ -126,7 +129,13 @@ try {
       .map((url) => url.split("/").pop()),
     ["4.5.gz", "6.8.gz", "13.gz"],
   );
-  assert.ok(!urls.some((url) => /\/31m\/|huggingface|\.wasm|\.bin/.test(url)));
+  assert.ok(
+    !urls.some((url) => /\/(31m|40m)\/|huggingface|\.wasm|\.bin/.test(url)),
+  );
+  urls.length = 0;
+  await page.click('[href="../"]');
+  await page.click('[href="./40m/"]');
+  await multilingual(page, urls, shot);
   assert.deepEqual(errors, []);
 } finally {
   await browser?.close();

@@ -4,9 +4,9 @@
   "type": "module",
   "scripts": {
     "start": "node scripts/serve.mjs",
-    "build": "npm --prefix phonon-31m run build && npm --prefix phonon-small run build && npm run site",
+    "build": "npm --prefix phonon-31m run build && npm --prefix phonon-40m run build && npm --prefix phonon-small run build && npm run site",
     "site": "node scripts/site.mjs",
-    "test": "npm --prefix phonon-31m test && npm --prefix phonon-small test",
+    "test": "npm --prefix phonon-31m test && npm --prefix phonon-small test && npm --prefix phonon-40m test",
     "test:browser": "node test/browser.mjs"
   },
   "devDependencies": {

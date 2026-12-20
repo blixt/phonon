@@ -9,3 +9,4 @@ The small package uses modified GPU code from Gradium's phonon-tts 0.10.0.
 See phonon-small/LICENSE-Gradium and phonon-small/NOTICE. Converted weights
 in docs/small/models are CC BY-NC 4.0. See docs/small/credits.txt for
 attribution, changes and source URLs.
+The 40M package fetches CC BY-NC 4.0 weights. See phonon-40m/NOTICE.

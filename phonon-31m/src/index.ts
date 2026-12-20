@@ -6,6 +6,7 @@ import { cached } from "./cache";
 import {
   CATALOG_URL,
   DEFAULT_VOICE,
+  DEFAULT_MODEL,
   MODELS,
   voiceUrl,
   type Align,
@@ -58,7 +59,7 @@ async function startCpu(packed: ArrayBuffer, align: Align, threads: number): Pro
 }
 
 export interface LoadOptions {
-  /** files.ts MODELS: Phonon 31M by default. */
+  /** A checkpoint from this package’s model registry. */
   model?: ModelId;
   /** Hears the download in percent. */
   progress?: (percent: number) => void;
@@ -151,8 +152,8 @@ export class Phonon {
 
   /** Loads a model: a download the first time, then the browser's cache. It runs on WebGPU
    *  when the browser has an adapter, else on the CPU, in a worker. */
-  static async load({ model = "phonon-31m-en", progress, backend = "auto", threads }: LoadOptions = {}): Promise<Phonon> {
-    if (model !== "phonon-31m-en") throw new Error("This build supports only phonon-31m-en.");
+  static async load({ model = DEFAULT_MODEL, progress, backend = "auto", threads }: LoadOptions = {}): Promise<Phonon> {
+    if (!Object.hasOwn(MODELS, model)) throw new Error("Unsupported model in this build: " + model);
     const files: ModelFiles = MODELS[model];
     const gpu = (navigator as Navigator & { gpu?: GPU }).gpu;
     const adapter =

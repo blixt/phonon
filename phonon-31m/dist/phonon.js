@@ -139,9 +139,16 @@ function readVoice(buffer) {
   return out;
 }
 
-// src/files.ts
+// src/catalog.ts
 var hubFile = (repo, revision, path) => `https://huggingface.co/${repo}/resolve/${revision}/${path}`;
 var MODEL_CACHE = "phonon-webgpu";
+var VOICES_REPO = "gradium/phonon-voices";
+var VOICES_REVISION = "0ee17205f254b5abc43b266c8a0f215565c352f7";
+var CATALOG_URL = hubFile(VOICES_REPO, VOICES_REVISION, "voices.jsonl");
+var voiceUrl = (id) => hubFile(VOICES_REPO, VOICES_REVISION, `voices/${id}.safetensors`);
+
+// src/files.ts
+var DEFAULT_MODEL = "phonon-31m-en";
 var DEFAULT_VOICE = { en: "Delia" };
 var SOURCE_31M = { repo: "gradium/phonon-31m-en", revision: "92741c5b07d085ff840e26fea8ce43110b87852f" };
 var MODELS = {
@@ -154,10 +161,6 @@ var MODELS = {
     align: { layer: 3, head: 0, lag: 3 }
   }
 };
-var VOICES_REPO = "gradium/phonon-voices";
-var VOICES_REVISION = "0ee17205f254b5abc43b266c8a0f215565c352f7";
-var CATALOG_URL = hubFile(VOICES_REPO, VOICES_REVISION, "voices.jsonl");
-var voiceUrl = (id) => hubFile(VOICES_REPO, VOICES_REVISION, `voices/${id}.safetensors`);
 
 // src/cache.ts
 async function open() {
@@ -2094,8 +2097,8 @@ var Phonon = class _Phonon {
   }
   /** Loads a model: a download the first time, then the browser's cache. It runs on WebGPU
    *  when the browser has an adapter, else on the CPU, in a worker. */
-  static async load({ model = "phonon-31m-en", progress, backend = "auto", threads } = {}) {
-    if (model !== "phonon-31m-en") throw new Error("This build supports only phonon-31m-en.");
+  static async load({ model = DEFAULT_MODEL, progress, backend = "auto", threads } = {}) {
+    if (!Object.hasOwn(MODELS, model)) throw new Error("Unsupported model in this build: " + model);
     const files = MODELS[model];
     const gpu = navigator.gpu;
     const adapter = backend === "cpu" ? null : await gpu?.requestAdapter({ powerPreference: "high-performance" }).catch(() => null);

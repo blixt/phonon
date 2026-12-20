@@ -1,6 +1,6 @@
 # Phonon in the browser
 
-Two independent ways to turn English text into streaming speech. Both run locally at 24 kHz and give you word timings as they speak. Choose by the license you need.
+Generate streaming speech on your device at 24 kHz. Choose your English model by license, or [try Phonon 40M in five languages](https://blixt.xyz/phonon/40m/).
 
 | | Fastest for commercial use | Fastest for noncommercial use |
 | --- | --- | --- |
@@ -13,7 +13,15 @@ Two independent ways to turn English text into streaming speech. Both run locall
 | Browser engine | WebGPU with a WebAssembly CPU fallback | WebGPU |
 | **Get started** | [31M package](phonon-31m/) · [Benchmarks](phonon-31m/BENCHMARKS.md) | [Small package](phonon-small/) · [Benchmarks](phonon-small/bench/) |
 
-Both runtimes have Apache 2.0 licenses. **The weights have separate terms.** For a commercial product, use 31M. The small package also supports 6.8M and 13M, both under the same noncommercial terms as 4.5M.
+All three runtimes have Apache 2.0 licenses. **The weights have separate terms.** For a commercial product, use 31M. The small package also supports 6.8M and 13M, both under the same noncommercial terms as 4.5M.
+
+### Multilingual speech
+
+[Phonon 40M](phonon-40m/) supports English, French, German, Spanish and Portuguese under CC BY-NC 4.0. Switch languages with one model download or choose a separate checkpoint for each language. The three new small models are English-only.
+
+### Word highlighting
+
+All three packages estimate the start and end of each word during synthesis. Use `onWord` to highlight captions against the playback clock. Gradium’s [phonon-tts 0.10.0 browser API](https://github.com/gradium-ai/xn-ptts/blob/18b05be638aeee7b1bcedc3a0db263a91276cdd8/ptts-wasm/js/index.d.ts#L121-L188) returns audio and generation statistics. This project adds word timings directly from the model’s attention, without a second transcription pass.
 
 ## Measurements
 
@@ -30,13 +38,13 @@ First visits count the runtime, tokenizer, voice data and weights, excluding the
 For your own app, work in **one** package with Node 26. Each has its own lockfile, build, tests and entry point. The root is just the demo host and test runner.
 
 ```sh
-cd phonon-31m       # or cd phonon-small
+cd phonon-31m       # or phonon-small or phonon-40m
 npm ci
-npm test
 npm run build
+npm test
 npm pack
 ```
 
-The two distributions share no inference code or weights. The demos share presentation, audio playback and captions. To refresh both demos, install dependencies with `npm ci` in each package and at the root, then run `npm run build` and `npm run test:browser` at the root with Chrome installed. The small model files are already in [docs/small/models](docs/small/models/).
+Each demo downloads only its own runtime. The 31M and 40M builds share kernel source and use separate model registries. The small runtime has its own inference implementation. To refresh all demos, install dependencies with `npm ci` in each package and at the root, then run `npm run build` and `npm run test:browser` at the root with Chrome installed. The small model files are already in [docs/small/models](docs/small/models/).
 
-[Source credits](NOTICE) · [Earlier 40M multilingual release, noncommercial](https://github.com/blixt/phonon/tree/36e7e5eff820733be38e9df19ccf58ae891bd45c#other-models)
+[Source credits](NOTICE)

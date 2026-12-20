@@ -87,9 +87,14 @@ function withoutWeights(m) {
   return { tensors: m.tensors, pace, blob: new Uint8Array() };
 }
 
-// src/files.ts
+// src/catalog.ts
 var hubFile = (repo, revision, path) => `https://huggingface.co/${repo}/resolve/${revision}/${path}`;
 var MODEL_CACHE = "phonon-webgpu";
+var VOICES_REPO = "gradium/phonon-voices";
+var VOICES_REVISION = "0ee17205f254b5abc43b266c8a0f215565c352f7";
+var CATALOG_URL = hubFile(VOICES_REPO, VOICES_REVISION, "voices.jsonl");
+
+// src/files.ts
 var SOURCE_31M = { repo: "gradium/phonon-31m-en", revision: "92741c5b07d085ff840e26fea8ce43110b87852f" };
 var MODELS = {
   "phonon-31m-en": {
@@ -101,9 +106,6 @@ var MODELS = {
     align: { layer: 3, head: 0, lag: 3 }
   }
 };
-var VOICES_REPO = "gradium/phonon-voices";
-var VOICES_REVISION = "0ee17205f254b5abc43b266c8a0f215565c352f7";
-var CATALOG_URL = hubFile(VOICES_REPO, VOICES_REVISION, "voices.jsonl");
 
 // src/cache.ts
 async function open() {

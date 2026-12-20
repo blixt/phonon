@@ -1,0 +1,19 @@
+Phonon 40M for the browser
+Copyright 2026 Blixt
+
+This independent engine runs Gradium's Phonon 40M models. Phonon builds on
+Pocket TTS and the Mimi codec by Kyutai. No endorsement is implied.
+
+Weights and tokenizers by Gradium are under CC BY-NC 4.0.
+https://creativecommons.org/licenses/by-nc/4.0/
+https://huggingface.co/gradium/phonon-40m-multilingual
+https://huggingface.co/gradium/phonon-40m-en
+https://huggingface.co/gradium/phonon-40m-fr
+https://huggingface.co/gradium/phonon-40m-de
+https://huggingface.co/gradium/phonon-40m-es
+https://huggingface.co/gradium/phonon-40m-pt
+
+The browser fetches converted files from https://huggingface.co/blixt/phonon-40m-webgpu.
+Large matrices have been quantized to int8 and tensors repacked for inference.
+The voice catalog and voice files by Gradium use Apache 2.0.
+https://huggingface.co/gradium/phonon-voices

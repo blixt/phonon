@@ -10,7 +10,7 @@ export type Backend = {
     simd: "relaxed" | "simd";
 };
 export interface LoadOptions {
-    /** files.ts MODELS: Phonon 31M by default. */
+    /** A checkpoint from this package’s model registry. */
     model?: ModelId;
     /** Hears the download in percent. */
     progress?: (percent: number) => void;

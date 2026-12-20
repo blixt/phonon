@@ -258,3 +258,32 @@ footer {
   display: block;
   margin-bottom: 15px;
 }
+.multilingual {
+  --blue: #6c3287;
+}
+.multilingual label select {
+  margin-top: 3px;
+  padding: 8px;
+}
+.multilingual main {
+  padding: 4% 0;
+}
+.multilingual main p {
+  margin: 14px 0 24px;
+}
+@media (max-width: 800px) {
+  .multilingual #controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+  }
+  .multilingual #size {
+    grid-column: span 2;
+  }
+  .multilingual main p {
+    margin: 8px 0 12px;
+  }
+  .multilingual select {
+    font-size: 15px;
+  }
+}
