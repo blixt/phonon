@@ -29,11 +29,11 @@ All three packages estimate the start and end of each word during synthesis. Use
 
 [Explore the graphs](https://blixt.xyz/phonon/compare/) for download size, startup, inference speed, speech quality and word timing. Choose Chrome or system WebKit and compare each implementation on the same checkpoint, language, texts, voice and seeds. The three small models have both Compact and Exact results. 4.5M uses Tilly, while the other English models use Delia.
 
-[![Warm generation speed and first audio for six English checkpoints in Chrome. The last column in each plot shows the three runs’ low and high values.](compare/chrome.png)](https://blixt.xyz/phonon/compare/#speed)
+[![Warm generation speed and first audio for six English checkpoints in Chrome.](compare/chrome.png)](https://blixt.xyz/phonon/compare/#speed)
 
 Across all 14 model and language pairs, the default builds transferred **20–42% fewer bytes** than Gradium. Median time from a fresh page to first audio was lower in all 28 comparisons across Chrome and WebKit on local loopback. In Chrome, all 14 default builds had higher median throughput and lower median first-audio latency. Some gaps were small. In WebKit, Gradium led on throughput in 10 of 14 pairs. [See the previous release on the same Mac mini](compare/#what-changed-on-the-mac-mini).
 
-The table above uses the matched Chrome 159.0.8154.108 run on an M6 Mac mini, with Compact for 4.5M. It shows medians across 33 warm requests per model. The first chunk contains 80 ms of audio. Check the run ranges before drawing conclusions about small differences.
+The table above uses the matched Chrome 159.0.8154.108 run on an M6 Mac mini, with Compact for 4.5M. It shows medians across 33 warm requests per model. The first chunk contains 80 ms of audio.
 
 The [original small-model run](phonon-small/bench/) measured 187× real time and 2.16 ms to first audio for 4.5M Compact in Chrome 159.0.8154.110. The [original 31M results](phonon-31m/BENCHMARKS.md) used Chrome 153 on an M3 Max. Those separate runs are excluded from the graphs.
 

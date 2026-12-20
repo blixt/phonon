@@ -67,18 +67,6 @@ nav {
 .key span {
   font-weight: 400;
 }
-.key label {
-  display: flex;
-  margin-left: auto;
-  gap: 6px;
-  align-items: center;
-  cursor: pointer;
-}
-input[type="checkbox"] {
-  width: 17px;
-  height: 17px;
-  accent-color: var(--blue);
-}
 #selection {
   color: var(--quiet);
   font-size: 14px;
@@ -170,7 +158,7 @@ h3 {
 .b1 i {
   background: var(--blue);
 }
-.ranges .bar {
+.counts .bar {
   grid-template-columns: minmax(0, 1fr) 60px 103px;
 }
 .bar small {
@@ -249,18 +237,12 @@ article p {
     padding: 12px 0;
     font-size: 14px;
   }
-  .key label {
-    font-size: 13px;
-  }
   section {
     margin-top: 30px;
-    scroll-margin-top: 99px;
+    scroll-margin-top: 60px;
   }
 }
 @media (max-width: 520px) {
-  .key label {
-    margin-left: 0;
-  }
   article {
     padding: 18px 14px;
   }
@@ -275,20 +257,17 @@ article p {
     font-size: 12px;
   }
   .bar,
-  .ranges .bar {
+  .counts .bar {
     font-size: 14px;
     gap: 5px;
     grid-template-columns: minmax(0, 1fr) 53px;
   }
-  .ranges small {
+  .counts small {
     grid-column: 1/-1;
     font-size: 12px;
   }
-  .ranges .b0 + .b1 {
+  .counts .b0 + .b1 {
     margin-top: 6px;
-  }
-  .key label {
-    flex-basis: 100%;
   }
   h3 {
     font-size: 22px;

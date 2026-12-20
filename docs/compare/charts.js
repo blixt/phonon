@@ -2,8 +2,7 @@ import results from "./results.js";
 const $ = (id) => document.getElementById(id);
 const lang = $("lang"),
   engine = $("engine"),
-  pack = $("pack"),
-  spread = $("spread");
+  pack = $("pack");
 const labels = {
   4.5: "4.5M",
   6.8: "6.8M",
@@ -16,7 +15,6 @@ for (const field of [lang, engine, pack]) {
   if ([...field.options].some((o) => o.value === params.get(field.id)))
     field.value = params.get(field.id);
 }
-spread.checked = params.get("ranges") !== "0";
 const title = (id) =>
   labels[id] ??
   (id.startsWith("multi") ? "40M Multi" : "40M " + id.slice(2).toUpperCase());
@@ -192,17 +190,17 @@ function chart([key, name, unit, digits, higher, note], pairs) {
     "elapsed",
     "duration",
   ].includes(key);
-  function values(row) {
-    if (timed) return row[engine.value][key];
-    if (key === "bytes") return [row[engine.value].bytes / 1e6];
-    if (key === "network") return [row[engine.value].bytes / 6250000];
-    return [row[key]];
+  function valueFor(row) {
+    if (timed) return row[engine.value][key][0];
+    if (key === "bytes") return row[engine.value].bytes / 1e6;
+    if (key === "network") return row[engine.value].bytes / 6250000;
+    return row[key];
   }
-  const rows = pairs.map((pair) => pair.map(values));
+  const rows = pairs.map((pair) => pair.map(valueFor));
   const alone = key === "start" || key === "within" || key === "exact";
   const cap =
     { speaker: 1, within: 100, mos: 5, exact: 33 }[key] ??
-    Math.max(0.001, ...rows.flat(1).map((v) => v[0] ?? 0));
+    Math.max(0.001, ...rows.flat().map((v) => v ?? 0));
   const format = new Intl.NumberFormat("en-US", {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
@@ -218,15 +216,9 @@ function chart([key, name, unit, digits, higher, note], pairs) {
         ? "Higher is better"
         : "Lower is better";
   const unitText = timed ? " · " + (unit === "×" ? "× real time" : unit) : "";
-  const bar = (v, index, row) => {
-    const [value, min, max] = v;
+  const bar = (value, index, row) => {
     if (alone && !index) return "";
-    const detail =
-      key === "wer"
-        ? row.edits + " / " + row.words
-        : timed && spread.checked
-          ? format(min) + "–" + format(max)
-          : "";
+    const detail = key === "wer" ? row.edits + " / " + row.words : "";
     return (
       '<div class="bar b' +
       index +
@@ -251,7 +243,7 @@ function chart([key, name, unit, digits, higher, note], pairs) {
     "</span></div><h3>" +
     name +
     '</h3><div class="plot' +
-    (key === "wer" || (timed && spread.checked) ? " ranges" : "") +
+    (key === "wer" ? " counts" : "") +
     '">' +
     rows
       .map(
@@ -287,10 +279,7 @@ function draw() {
       : stock[0].voice + " on both checkpoints") +
     " · " +
     stock[0].words +
-    " reference words per series" +
-    (spread.checked
-      ? " · Ranges show the three runs’ low and high values."
-      : "");
+    " reference words per series";
   $("charts").innerHTML = series
     .map(
       ([id, name, metrics]) =>
@@ -306,12 +295,10 @@ function draw() {
     )
     .join("");
 }
-for (const field of [lang, engine, pack, spread])
+for (const field of [lang, engine, pack])
   field.addEventListener("change", () => {
     const next = new URL(location.href);
     for (const f of [lang, engine, pack]) next.searchParams.set(f.id, f.value);
-    if (spread.checked) next.searchParams.delete("ranges");
-    else next.searchParams.set("ranges", "0");
     history.replaceState(null, "", next);
     draw();
   });

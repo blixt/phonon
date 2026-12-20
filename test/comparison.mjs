@@ -12,10 +12,11 @@ export async function checkComparison(browser, base) {
     await page.goto(base + "compare/");
     await page.waitForSelector("#speed .bar");
     assert.equal(await page.locator("#charts article").count(), 16);
-    assert.equal(await page.locator("#speed .ranges").count(), 5);
-    await page.setChecked("#spread", false);
-    assert.equal(await page.locator("#speed .ranges").count(), 0);
-    await page.setChecked("#spread", true);
+    assert.equal(
+      await page.locator(".key input, #speed small, #start small").count(),
+      0,
+    );
+    assert.ok(await page.locator("#quality .counts small").count());
     for (const width of [320, 390, 800, 910, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       for (const lang of ["en", "fr", "de", "es", "pt"]) {
@@ -37,7 +38,6 @@ export async function checkComparison(browser, base) {
             await page.locator("#download .b0 strong").first().textContent(),
             n,
           );
-          await page.setChecked("#spread", true);
           const issues = await page.evaluate(() =>
             [
               ...document.querySelectorAll(
