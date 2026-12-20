@@ -9,7 +9,7 @@ Generate streaming speech on your device at 24 kHz. Choose your English model by
 | English voices | 37, downloaded individually | 9, all included |
 | Warm synthesis | 115× real time | 187× real time |
 | Warm first audio | 3.2 ms | 2.16 ms |
-| First visit | 44.3 MB | 6.07 MB with Brotli |
+| [First play](#download-sizes) | 39.70 MB Brotli | 6.07 MB Brotli |
 | Browser engine | WebGPU with a WebAssembly CPU fallback | WebGPU |
 | **Get started** | [31M package](phonon-31m/) · [Benchmarks](phonon-31m/BENCHMARKS.md) | [Small package](phonon-small/) · [Benchmarks](phonon-small/bench/) |
 
@@ -17,7 +17,7 @@ All three runtimes have Apache 2.0 licenses. **The weights have separate terms.*
 
 ### Multilingual speech
 
-[Phonon 40M](phonon-40m/) supports English, French, German, Spanish and Portuguese under CC BY-NC 4.0. Switch languages with one model download or choose a separate checkpoint for each language. The three new small models are English-only.
+[Phonon 40M](phonon-40m/) supports English, French, German, Spanish and Portuguese under CC BY-NC 4.0. The multilingual model takes **49.34 MB Brotli** with Delia. Switch languages with one model download or choose a separate checkpoint for each language. The three new small models are English-only.
 
 ### Word highlighting
 
@@ -29,7 +29,23 @@ All three packages estimate the start and end of each word during synthesis. Use
 
 The two benchmarks used the same eleven texts on an Apple M3 Max in separate headless Chrome runs, version 153 for 31M and 159 for the small models. First audio measures the first generated samples, before playback buffering. Browser, device and text can change the ranking.
 
-First visits count the runtime, tokenizer, voice data and weights, excluding the demo interface. The 31M weights alone are 43.7 MB. The 4.5M figure uses a CDN configured for Brotli quality 11. The live demo serves a 6.22 MB gzip pack plus JavaScript.
+## Download sizes
+
+Each figure is the size of a first WebGPU play on a CDN with **Brotli quality 11**. We compress each response separately and add the bytes before rounding to two decimal places. One MB equals 1,000,000 bytes.
+
+| Model | Voices in the first download | MB Brotli |
+| --- | --- | ---: |
+| 4.5M | All nine | 6.07 |
+| 6.8M | Delia | 7.68 |
+| 13M | Delia | 12.50 |
+| 31M | Delia | 39.70 |
+| 40M multilingual | Delia | 49.34 |
+
+Totals include the inference JavaScript, model, tokenizer, voice catalog when required and the voice data needed to speak. They exclude the demo interface, HTTP headers and optional CPU fallback. The small models use Compact. See [Exact sizes](phonon-small/#choose-a-model) and [40M language options](phonon-40m/#download-sizes) for other choices.
+
+The demo shows these comparison sizes for the selected voice. Actual traffic depends on the host’s compression and browser cache. Switching voices on 31M or multilingual 40M reuses the weights.
+
+To reproduce the [byte counts](docs/bytes.js), build the packages, run `npm --prefix phonon-small run models` and then `npm run sizes`. The [measurement script](scripts/sizes.mjs) caches pinned downloads and compression results in `.cache/brotli-11/`.
 
 ## Run or build one
 

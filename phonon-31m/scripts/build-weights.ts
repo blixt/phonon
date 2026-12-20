@@ -1,7 +1,7 @@
 // Builds the engine's weights file from Gradium's checkpoint, the same way the converter in
 // src/checkpoint.ts did in the browser: the large matrices in int8 with one f16 scale per 32
 // values, everything else f16, in the cache's form (packModel). The file is hosted on Hugging
-// Face (src/files.ts) so a browser downloads 43.7 MB, not the 103 MB checkpoint.
+// Face (src/files.ts) so a browser can skip the original checkpoint.
 // Usage: npm run build-weights -- CHECKPOINT.safetensors OUT.bin
 import { readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";

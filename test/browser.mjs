@@ -1,3 +1,4 @@
+import { sizeLabel } from "../docs/size.js";
 import { multilingual } from "./multilingual.mjs";
 import { chromium } from "playwright-core";
 import { once } from "node:events";
@@ -39,6 +40,12 @@ try {
   const base = process.env.BASE_URL || line.toString().trim() + "phonon/";
   await page.goto(base);
   await page.waitForSelector(".choices");
+  for (const id of ["phonon-31m-en", "4.5", "phonon-40m-multilingual"]) {
+    assert.equal(
+      await page.innerText('[data-size="' + id + '"]'),
+      sizeLabel(id),
+    );
+  }
   await shot("desktop");
   await page.setViewportSize({ width: 390, height: 844 });
   await shot("phone");
@@ -49,6 +56,9 @@ try {
   );
   await page.click('[href="./31m/"]');
   await page.waitForSelector("#size:not(:empty)");
+  assert.ok(
+    (await page.innerText("#size")).startsWith(sizeLabel("phonon-31m-en")),
+  );
   await shot("commercial-phone");
   await page.setViewportSize({ width: 1280, height: 840 });
   await shot("commercial");
@@ -107,6 +117,7 @@ try {
   assert.ok(!urls.some((url) => url.endsWith(".gz")));
   for (const m of ["4.5", "6.8", "13"]) {
     await page.selectOption("#model", m);
+    assert.ok((await page.innerText("#size")).startsWith(sizeLabel(m)));
     if (m === "4.5") await page.getByText("Freya", { exact: true }).click();
     await page.fill("textarea", "What a glorious day for a walk.");
     await page.click("#speak");

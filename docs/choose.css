@@ -168,3 +168,20 @@ footer span {
     font-size: 12px;
   }
 }
+
+.info strong {
+  font-weight: 500;
+  white-space: nowrap;
+}
+@media (max-width: 365px) {
+  .info {
+    gap: 4px;
+    font-size: 13px;
+  }
+  .info b {
+    font-size: 19px;
+  }
+  i {
+    margin: 0 3px;
+  }
+}

@@ -287,3 +287,16 @@ footer {
     font-size: 15px;
   }
 }
+
+.method {
+  display: inline-block;
+  font-size: 13px;
+  margin-left: 6px;
+  color: #56516c;
+}
+@media (max-width: 800px) {
+  .multilingual .method {
+    grid-column: span 2;
+    margin: 3px 0 0;
+  }
+}

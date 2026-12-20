@@ -1,3 +1,4 @@
+import { sizeLabel } from "../size.js";
 import { openModel } from "./model.js";
 import { portraits } from "../portraits.js";
 import { player } from "../player.js";
@@ -19,7 +20,7 @@ let selected = 1;
 const fixed = () => model.value === "4.5";
 const render = (level) =>
   portraits($("canvas"), fixed() ? selected : 5, fixed(), level);
-function choose(api) {
+function choose() {
   const list = fixed() ? names : ["Delia"];
   voices.replaceChildren(
     ...list.map((name, i) => {
@@ -28,15 +29,13 @@ function choose(api) {
       b.setAttribute("aria-pressed", String(!fixed() || i === selected));
       b.onclick = () => {
         selected = i;
-        choose(api);
+        choose();
         voices.children[i].focus();
       };
       return b;
     }),
   );
-  const size = { 4.5: "6.22", 6.8: "7.87", 13: "12.79" }[model.value];
-  $("#size").textContent =
-    size + " MB model · " + (api ? "loaded" : "downloads on first play");
+  $("#size").textContent = sizeLabel(model.value) + " · First play";
   render(0);
 }
 

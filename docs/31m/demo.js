@@ -1,4 +1,5 @@
-import {enableThreads} from "../threads.js";
+import { sizeLabel } from "../size.js";
+import { enableThreads } from "../threads.js";
 import { Phonon } from "./phonon.js";
 import { portraits } from "../portraits.js";
 import { player } from "../player.js";
@@ -13,7 +14,14 @@ const render = (level) =>
     false,
     level,
   );
-voice.onchange = () => render(0);
+function showSize() {
+  document.querySelector("#size").textContent =
+    sizeLabel("phonon-31m-en", "en/" + voice.value) + " · First play";
+}
+voice.onchange = () => {
+  showSize();
+  render(0);
+};
 if (!(await enableThreads(cpu).catch(() => false)))
   player({
     open: (signal) =>
@@ -28,9 +36,7 @@ if (!(await enableThreads(cpu).catch(() => false)))
     options: () => ({ voice: voice.value, speed: Number(pace.value) }),
     render,
     refresh(api) {
-      document.querySelector("#size").textContent = api
-        ? "Model loaded · Voices download individually"
-        : "43.7 MB weights · Downloads on first play";
+      showSize();
       document.querySelector("#backend").textContent =
         api?.backend.name === "webgpu"
           ? "WebGPU"

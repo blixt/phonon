@@ -1,3 +1,4 @@
+import { sizeLabel } from "../size.js";
 import { enableThreads } from "../threads.js";
 import { voices } from "./voices.js";
 import { Phonon, DEFAULT_VOICE } from "./phonon.js";
@@ -24,11 +25,21 @@ const render = (level) =>
     false,
     level,
   );
-voice.onchange = () => render(0);
+const modelId = () =>
+  "phonon-40m-" + (model.value === "single" ? language.value : "multilingual");
+function showSize() {
+  document.querySelector("#size").textContent =
+    sizeLabel(modelId(), language.value + "/" + voice.value) + " · First play";
+}
+voice.onchange = () => {
+  showSize();
+  render(0);
+};
 function chooseLanguage() {
   const lang = language.value;
   voice.replaceChildren(...voices[lang].map((name) => new Option(name, name)));
   voice.value = DEFAULT_VOICE[lang];
+  showSize();
   input.lang = lang;
   if (Object.values(samples).includes(input.value.trim()))
     input.value = samples[lang];
@@ -39,9 +50,7 @@ if (!(await enableThreads(cpu).catch(() => false))) {
   const unload = player({
     open: (signal) =>
       Phonon.load({
-        model:
-          "phonon-40m-" +
-          (model.value === "single" ? language.value : "multilingual"),
+        model: modelId(),
         backend: cpu ? "cpu" : "auto",
         progress: (percent) => {
           if (!signal.aborted)
@@ -52,11 +61,7 @@ if (!(await enableThreads(cpu).catch(() => false))) {
     options: () => ({ voice: voice.value, speed: Number(pace.value) }),
     render,
     refresh(api) {
-      document.querySelector("#size").textContent = api
-        ? "Model loaded · Voices download individually"
-        : model.value === "single"
-          ? "About 54 MB per language · Downloads on first play"
-          : "About 54 MB for all five languages · Downloads on first play";
+      showSize();
       document.querySelector("#backend").textContent =
         api?.backend.name === "webgpu"
           ? "WebGPU"

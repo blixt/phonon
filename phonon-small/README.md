@@ -1,18 +1,18 @@
 # Phonon Small · Noncommercial use only
 
-Give a web page a voice in **6.07 MB**. This library turns English text into streaming 24 kHz speech and estimates when each word is spoken. The model runs in the browser. Text and audio stay on the device.
+Give a web page a voice in **6.07 MB Brotli**. This library turns English text into streaming 24 kHz speech and estimates when each word is spoken. The model runs in the browser. Text and audio stay on the device.
 
 [Try the demo](https://blixt.xyz/phonon/small/) · [Benchmarks](https://github.com/blixt/phonon/tree/main/phonon-small/bench) · [Gradium's models](https://gradium.ai/blog/phonon-gets-smaller-dec-2026)
 
 ## Choose a model
 
-| Model | Voices | Compact | Exact |
+| Model | Voices | Compact · Brotli | Exact · Brotli |
 | --- | --- | ---: | ---: |
 | 4.5M | Nine built in, switch without downloading again | 6.07 MB | 8.35 MB |
 | 6.8M | One voice of your choice per file | 7.68 MB | 11.11 MB |
 | 13M | One voice of your choice per file | 12.50 MB | 17.69 MB |
 
-These are first-visit downloads with Brotli quality 11, including JavaScript, the tokenizer, voice data and weights. The static demo uses gzip for portability. Its 4.5M model file is 6.22 MB.
+These are first-visit downloads with Brotli quality 11, including JavaScript, the tokenizer, voice data and weights. The 6.8M and 13M figures use Delia. Actual transfers vary by host. [Compare all models](https://github.com/blixt/phonon#download-sizes).
 
 **Compact** trades some precision for size. It can change pronunciation and timing. **Exact** keeps the compiled Q8 weights. In our tests, every sample matched Gradium's WebGPU output for the same text, voice, seed and browser.
 

@@ -2,9 +2,22 @@
 
 [Open the multilingual demo](https://blixt.xyz/phonon/40m/) · [Gradium model card](https://huggingface.co/gradium/phonon-40m-multilingual) · [Converted weights](https://huggingface.co/blixt/phonon-40m-webgpu)
 
-Use one multilingual checkpoint for **English, French, German, Spanish and Portuguese**. A first visit takes about 54 MB with one voice. Switching languages keeps the weights in memory and downloads the next voice on demand. Pick a voice in the language of your text. The demo switches example sentences and preserves your own edits.
+Use one multilingual checkpoint for **English, French, German, Spanish and Portuguese**. The first play with Delia takes **49.34 MB Brotli**. Switching languages keeps the weights in memory and downloads the next voice on demand. Pick a voice in the language of your text. The demo switches example sentences and preserves your own edits.
 
 **Noncommercial use only.** Gradium distributes these weights under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The code is [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for attribution and conversion details.
+
+## Download sizes
+
+| 40M checkpoint | First voice | MB Brotli |
+| --- | --- | ---: |
+| Multilingual | Delia | 49.34 |
+| English | Delia | 49.33 |
+| French | Augustin | 49.34 |
+| German | Mats | 49.42 |
+| Portuguese | Davi | 49.40 |
+| Spanish | Marcos | 49.34 |
+
+These [Brotli 11 totals](https://github.com/blixt/phonon#download-sizes) include the WebGPU runtime, weights, tokenizer, catalog and one voice. The demo updates the size for your selection. The host’s actual transfer may vary.
 
 ## Run locally
 

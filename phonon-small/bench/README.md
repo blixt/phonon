@@ -2,21 +2,21 @@
 
 Apple M3 Max, macOS 27.2, 20 December 2026. Headless Chrome 159.0.8154.110 and an offscreen system WKWebView paired with Safari 27.2. Safari's UI and iOS were not tested.
 
-| English | Profile | Brotli MB | gzip MB | Chrome × | WebKit × | Chrome ms | WebKit ms |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 4.5M | Gradium | 10.07 | 11.22 | 170 | 92 | 2.43 | 6.06 |
-| | Exact | 8.35 | 8.71 | 187 | 115 | 2.25 | 4.96 |
-| | Compact | 6.07 | 6.24 | 187 | 108 | 2.16 | 6.02 |
-| 6.8M | Gradium | 13.16 | 14.44 | 173 | 95 | 2.50 | 5.90 |
-| | Exact | 11.11 | 11.52 | 183 | 99 | 2.39 | 5.74 |
-| | Compact | 7.68 | 7.89 | 182 | 111 | 2.41 | 4.84 |
-| 13M | Gradium | 19.95 | 21.36 | 156 | 95 | 3.11 | 6.34 |
-| | Exact | 17.69 | 18.20 | 167 | 108 | 2.86 | 5.24 |
-| | Compact | 12.50 | 12.82 | 166 | 104 | 2.88 | 5.30 |
+| English | Profile | MB Brotli | Chrome × | WebKit × | Chrome ms | WebKit ms |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 4.5M | Gradium | 10.07 | 170 | 92 | 2.43 | 6.06 |
+| | Exact | 8.35 | 187 | 115 | 2.25 | 4.96 |
+| | Compact | 6.07 | 187 | 108 | 2.16 | 6.02 |
+| 6.8M | Gradium | 13.16 | 173 | 95 | 2.50 | 5.90 |
+| | Exact | 11.11 | 183 | 99 | 2.39 | 5.74 |
+| | Compact | 7.68 | 182 | 111 | 2.41 | 4.84 |
+| 13M | Gradium | 19.95 | 156 | 95 | 3.11 | 6.34 |
+| | Exact | 17.69 | 167 | 108 | 2.86 | 5.24 |
+| | Compact | 12.50 | 166 | 104 | 2.88 | 5.30 |
 
 × is the median of audio seconds divided by synthesis seconds per utterance. Milliseconds measure the first PCM callback with a warm model. Loading, playback buffering and hardware latency are separate. Device load varies. Small differences are inconclusive.
 
-First visits count response bodies over loopback including runtime, dependencies, tokenizer, voice and model. Chrome used Brotli 11, WebKit gzip 9. Decimal MB, excluding UI, HTTP headers and connection setup. The benchmark host precompresses its assets. These are potential CDN transfer sizes.
+All download sizes use Brotli quality 11, summed across the WebGPU runtime, dependencies, tokenizer, voice data and model in decimal MB. UI, headers and connection setup are excluded. The timing runs used Brotli in Chrome and gzip in WebKit. [Measurement details](../../README.md#download-sizes).
 
 ## Fidelity
 

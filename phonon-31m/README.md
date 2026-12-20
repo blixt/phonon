@@ -24,7 +24,7 @@ const speech = await tts.speak("The birch canoe slid on the smooth planks.", {
 await tts.close()
 ```
 
-The first visit transfers about 44.3 MB with one voice. The browser caches the [converted weights](https://huggingface.co/blixt/phonon-31m-en-webgpu), tokenizer and selected voices from pinned Hugging Face revisions. Your text and audio stay local.
+The [first-play size](https://github.com/blixt/phonon#download-sizes) is **39.70 MB Brotli** for WebGPU with Delia, including the runtime, weights, tokenizer, voice catalog and voice. The browser caches the [converted weights](https://huggingface.co/blixt/phonon-31m-en-webgpu), tokenizer and selected voices from pinned Hugging Face revisions. Your text and audio stay local.
 
 - Pick a name from `tts.voices` and a speed from 0.77 to 1.3. Pass an AbortSignal as `signal` to interrupt synthesis.
 - Times are in seconds. Use the audio clock to highlight words. [Playback example](https://github.com/blixt/phonon/blob/main/docs/player.js).

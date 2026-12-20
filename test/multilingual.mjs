@@ -1,6 +1,12 @@
+import { sizeLabel } from "../docs/size.js";
 import assert from "node:assert/strict";
 export async function multilingual(page, urls, shot) {
   await page.waitForSelector("#size:not(:empty)");
+  assert.ok(
+    (await page.innerText("#size")).startsWith(
+      sizeLabel("phonon-40m-multilingual"),
+    ),
+  );
   await shot("multilingual-phone");
   await page.setViewportSize({ width: 1280, height: 840 });
   await shot("multilingual");
@@ -14,6 +20,11 @@ export async function multilingual(page, urls, shot) {
   ]) {
     await page.selectOption("#language", language);
     assert.equal(await page.inputValue("#voice"), voice);
+    assert.ok(
+      (await page.innerText("#size")).startsWith(
+        sizeLabel("phonon-40m-multilingual", language + "/" + voice),
+      ),
+    );
     const input = await page.inputValue("textarea");
     await page.click("#speak");
     await page.waitForFunction(
@@ -40,6 +51,11 @@ export async function multilingual(page, urls, shot) {
   await page.fill("textarea", "Bonjour tout le monde.");
   await page.selectOption("#model", "single");
   await page.selectOption("#language", "fr");
+  assert.ok(
+    (await page.innerText("#size")).startsWith(
+      sizeLabel("phonon-40m-fr", "fr/Augustin"),
+    ),
+  );
   assert.equal(await page.inputValue("textarea"), "Bonjour tout le monde.");
   await page.click("#speak");
   await page.waitForSelector(".current", { timeout: 60000 });
