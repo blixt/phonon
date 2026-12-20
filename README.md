@@ -63,4 +63,6 @@ npm pack
 
 Each demo downloads only its own runtime. The 31M and 40M builds share kernel source and use separate model registries. The small runtime has its own inference implementation. To refresh all demos, install dependencies with `npm ci` in each package and at the root, then run `npm run build` and `npm run test:browser` at the root with Chrome installed. The small model files are already in [docs/small/models](docs/small/models/).
 
+The demo HTML includes the initial voice controls, size labels and portraits. After editing [the portrait renderer](scripts/portraits.js) or voice catalog, run `npm run initial` to refresh the pages. The browser test holds back external JavaScript and checks that no controls move when it loads.
+
 [Source credits](NOTICE)

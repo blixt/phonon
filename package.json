@@ -5,10 +5,11 @@
   "scripts": {
     "start": "node scripts/serve.mjs",
     "build": "npm --prefix phonon-31m run build && npm --prefix phonon-40m run build && npm --prefix phonon-small run build && npm run site",
-    "site": "node scripts/site.mjs",
-    "sizes": "node scripts/sizes.mjs",
-    "test": "node --test test/*.test.mjs && npm --prefix phonon-31m test && npm --prefix phonon-small test && npm --prefix phonon-40m test",
-    "test:browser": "node test/browser.mjs"
+    "site": "node scripts/site.mjs && npm run initial",
+    "sizes": "node scripts/sizes.mjs && npm run initial",
+    "test": "node scripts/initial.mjs --check && node --test test/*.test.mjs && npm --prefix phonon-31m test && npm --prefix phonon-small test && npm --prefix phonon-40m test",
+    "test:browser": "node test/browser.mjs",
+    "initial": "node scripts/initial.mjs"
   },
   "devDependencies": {
     "playwright-core": "1.66.1"

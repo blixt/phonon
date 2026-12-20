@@ -2,7 +2,6 @@ import { sizeLabel } from "../size.js";
 import { enableThreads } from "../threads.js";
 import { voices } from "./voices.js";
 import { Phonon, DEFAULT_VOICE } from "./phonon.js";
-import { portraits } from "../portraits.js";
 import { player } from "../player.js";
 
 const model = document.querySelector("#model");
@@ -19,7 +18,7 @@ const voice = document.querySelector("#voice");
 const pace = document.querySelector("#pace");
 const cpu = new URLSearchParams(location.search).get("cpu") === "force";
 const render = (level) =>
-  portraits(
+  window.portraits(
     document.querySelector("canvas"),
     voice.selectedIndex % 9,
     false,
@@ -45,7 +44,7 @@ function chooseLanguage() {
     input.value = samples[lang];
   render(0);
 }
-chooseLanguage();
+if (language.value !== "en") chooseLanguage();
 if (!(await enableThreads(cpu).catch(() => false))) {
   const unload = player({
     open: (signal) =>

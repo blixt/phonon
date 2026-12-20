@@ -11,7 +11,7 @@ const colors = [
 ];
 const petals = [5, 9, 0, 6, 12, 4, 8, 7, 3];
 const ink = "#1a1740";
-export function portraits(canvas, index, fixed, level = 0) {
+function portraits(canvas, index, fixed, level = 0) {
   const g = canvas.getContext("2d");
   g.clearRect(0, 0, canvas.width, canvas.height);
   const ellipse = (x, y, w, h, fill = ink) => {
@@ -61,4 +61,13 @@ export function portraits(canvas, index, fixed, level = 0) {
     const x = i < 5 ? 140 + 210 * i : 245 + 210 * (i - 5);
     draw(i, x, i < 5 ? 126 : 315, i === index ? 114 + level * 10 : 90);
   }
+}
+
+// Draw the starting pose as the HTML is read, before any demo modules arrive.
+for (const canvas of document.querySelectorAll("canvas[data-portrait]")) {
+  portraits(
+    canvas,
+    Number(canvas.dataset.portrait),
+    canvas.hasAttribute("data-group"),
+  );
 }

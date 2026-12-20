@@ -121,6 +121,7 @@ export function player({ open, options, render, refresh }) {
   };
 
   refresh();
+  speak.disabled = false;
   return function unload() {
     api?.close();
     api = null;

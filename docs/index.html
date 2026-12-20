@@ -38,14 +38,14 @@
         <a class="commercial" href="./31m/">
           <div class="banner">
             <strong>31M</strong
-            ><canvas width="1120" height="440" aria-hidden="true"></canvas>
+            ><canvas data-portrait="4" width="1120" height="440" aria-hidden="true"></canvas>
           </div>
           <section>
             <h2>Fastest for commercial use</h2>
             <p>Apache 2.0 · 37 English voices</p>
             <div class="info">
               <b>115×</b> real time <i></i
-              ><strong data-size="phonon-31m-en"></strong>
+              ><strong data-size="phonon-31m-en">39.70 MB Brotli</strong>
             </div>
             <span>Try 31M <b>→</b></span>
           </section>
@@ -53,13 +53,13 @@
         <a href="./small/">
           <div class="banner">
             <strong>4.5M</strong
-            ><canvas width="1120" height="440" aria-hidden="true"></canvas>
+            ><canvas data-portrait="1" width="1120" height="440" aria-hidden="true"></canvas>
           </div>
           <section>
             <h2>Fastest for noncommercial use</h2>
             <p>CC BY-NC 4.0 · 9 English voices</p>
             <div class="info">
-              <b>187×</b> real time <i></i><strong data-size="4.5"></strong>
+              <b>187×</b> real time <i></i><strong data-size="4.5">6.07 MB Brotli</strong>
             </div>
             <span>Try 4.5M <b>→</b></span>
           </section>
@@ -69,7 +69,7 @@
         ><b>Multilingual 40M →</b
         ><span>English, français, Deutsch, español, português</span
         ><small
-          ><strong data-size="phonon-40m-multilingual"></strong> · CC BY-NC
+          ><strong data-size="phonon-40m-multilingual">49.34 MB Brotli</strong> · CC BY-NC
           4.0</small
         ></a
       >
@@ -82,14 +82,80 @@
       >
       <a href="https://github.com/blixt/phonon#measurements">Benchmarks ↗</a>
     </footer>
-    <script type="module">
-      import { sizeLabel } from "./size.js";
-      for (const node of document.querySelectorAll("[data-size]"))
-        node.textContent = sizeLabel(node.dataset.size);
-      import { portraits } from "./portraits.js";
-      const [delia, tilly] = document.querySelectorAll("canvas");
-      portraits(delia, 4, false);
-      portraits(tilly, 1, false);
+    <script data-portraits>
+      const colors = [
+        "#ff9586",
+        "#e4fb68",
+        "#a7dcfe",
+        "#ebb4ff",
+        "#ffbf62",
+        "#80e6b7",
+        "#ffdc56",
+        "#ff98be",
+        "#c8bcff",
+      ];
+      const petals = [5, 9, 0, 6, 12, 4, 8, 7, 3];
+      const ink = "#1a1740";
+      function portraits(canvas, index, fixed, level = 0) {
+        const g = canvas.getContext("2d");
+        g.clearRect(0, 0, canvas.width, canvas.height);
+        const ellipse = (x, y, w, h, fill = ink) => {
+          g.fillStyle = fill;
+          g.beginPath();
+          g.ellipse(x, y, w, h, 0, 0, Math.PI * 2);
+          g.fill();
+        };
+        const draw = (i, x, y, r) => {
+          const active = i === index;
+          g.save();
+          g.translate(x, y);
+          const scale = r / 100;
+          g.scale(scale, scale);
+          g.fillStyle = colors[i];
+          g.beginPath();
+          for (let n = 0; n < 360; n++) {
+            const a = (n * Math.PI) / 180;
+            const len =
+              84 + (i === 4 ? 15 : 10) * Math.cos(petals[i] * (a + Math.PI / 2));
+            g.lineTo(len * Math.cos(a), len * Math.sin(a));
+          }
+          g.closePath();
+          g.fill();
+          const dx = active ? 0 : index - i > 0 ? 5 : -5;
+          for (const s of [-1, 1]) {
+            ellipse(s * 24, -12, 16, 22, "white");
+            ellipse(s * 24 + dx, -10, 8, 13);
+          }
+          if (active && level > 0.05) ellipse(0, 33, 10 + level * 14, 5 + level * 20);
+          else {
+            g.beginPath();
+            g.moveTo(-17, 25);
+            g.quadraticCurveTo(0, active ? 50 : 38, 17, 25);
+            g.lineWidth = 6;
+            g.strokeStyle = ink;
+            g.lineCap = "round";
+            g.stroke();
+          }
+          g.restore();
+        };
+        if (!fixed) {
+          draw(index, 560, 220, 186 + 15 * level);
+          return;
+        }
+        for (let i = 0; i < 9; i++) {
+          const x = i < 5 ? 140 + 210 * i : 245 + 210 * (i - 5);
+          draw(i, x, i < 5 ? 126 : 315, i === index ? 114 + level * 10 : 90);
+        }
+      }
+
+      // Draw the starting pose as the HTML is read, before any demo modules arrive.
+      for (const canvas of document.querySelectorAll("canvas[data-portrait]")) {
+        portraits(
+          canvas,
+          Number(canvas.dataset.portrait),
+          canvas.hasAttribute("data-group"),
+        );
+      }
     </script>
   </body>
 </html>

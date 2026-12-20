@@ -1,7 +1,7 @@
 import { sizeLabel } from "../docs/size.js";
 import assert from "node:assert/strict";
 export async function multilingual(page, urls, shot) {
-  await page.waitForSelector("#size:not(:empty)");
+  await page.waitForSelector("#speak:enabled");
   assert.ok(
     (await page.innerText("#size")).startsWith(
       sizeLabel("phonon-40m-multilingual"),

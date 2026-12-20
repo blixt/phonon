@@ -183,10 +183,13 @@ textarea:focus {
   padding: 14px 20px;
   border-radius: 50px;
 }
-button:disabled,
+button:disabled:not(#speak),
 select:disabled {
   opacity: 0.6;
   cursor: default;
+}
+#speak:disabled {
+  cursor: wait;
 }
 output {
   text-align: right;

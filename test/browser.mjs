@@ -1,3 +1,4 @@
+import { checkLayout } from "./layout.mjs";
 import { sizeLabel } from "../docs/size.js";
 import { multilingual } from "./multilingual.mjs";
 import { chromium } from "playwright-core";
@@ -38,6 +39,7 @@ try {
     );
   }
   const base = process.env.BASE_URL || line.toString().trim() + "phonon/";
+  await checkLayout(browser, base);
   await page.goto(base);
   await page.waitForSelector(".choices");
   for (const id of ["phonon-31m-en", "4.5", "phonon-40m-multilingual"]) {
@@ -55,7 +57,7 @@ try {
     ),
   );
   await page.click('[href="./31m/"]');
-  await page.waitForSelector("#size:not(:empty)");
+  await page.waitForSelector("#speak:enabled");
   assert.ok(
     (await page.innerText("#size")).startsWith(sizeLabel("phonon-31m-en")),
   );
@@ -99,7 +101,7 @@ try {
   await play();
   assert.ok(!urls.some((url) => /\/cpu\//.test(url)));
   await page.goto(base + "31m/?cpu=force");
-  await page.waitForSelector("#size:not(:empty)");
+  await page.waitForSelector("#speak:enabled");
   await play();
   assert.equal(await page.innerText("#backend"), "CPU");
   assert.ok(await page.evaluate(() => crossOriginIsolated));
@@ -109,7 +111,7 @@ try {
   urls.length = 0;
   await page.click('[href="../"]');
   await page.click('[href="./small/"]');
-  await page.waitForSelector("#voices button");
+  await page.waitForSelector("#speak:enabled");
   assert.equal(await page.locator("#voices button").count(), 9);
   await shot("small");
   await page.setViewportSize({ width: 390, height: 844 });

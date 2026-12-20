@@ -1,14 +1,13 @@
 import { sizeLabel } from "../size.js";
 import { enableThreads } from "../threads.js";
 import { Phonon } from "./phonon.js";
-import { portraits } from "../portraits.js";
 import { player } from "../player.js";
 
 const voice = document.querySelector("#voice");
 const pace = document.querySelector("#pace");
 const cpu = new URLSearchParams(location.search).get("cpu") === "force";
 const render = (level) =>
-  portraits(
+  window.portraits(
     document.querySelector("canvas"),
     voice.selectedIndex % 9,
     false,

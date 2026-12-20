@@ -1,40 +1,32 @@
 import { sizeLabel } from "../size.js";
 import { openModel } from "./model.js";
-import { portraits } from "../portraits.js";
 import { player } from "../player.js";
 const $ = (s) => document.querySelector(s);
 const model = $("select"),
   voices = $("#voices");
-const names = [
-  "Harper",
-  "Tilly",
-  "Sterling",
-  "Marlowe",
-  "Reuben",
-  "Brooklyn",
-  "Freya",
-  "Russell",
-  "Toby",
-];
-let selected = 1;
+const buttons = [...voices.children];
+const delia = document.createElement("button");
+delia.textContent = "Delia";
+delia.setAttribute("aria-pressed", "true");
+let selected = buttons.findIndex(
+  (b) => b.getAttribute("aria-pressed") === "true",
+);
 const fixed = () => model.value === "4.5";
 const render = (level) =>
-  portraits($("canvas"), fixed() ? selected : 5, fixed(), level);
+  window.portraits($("canvas"), fixed() ? selected : 5, fixed(), level);
+buttons.forEach((button, index) => {
+  button.onclick = () => {
+    buttons[selected].setAttribute("aria-pressed", "false");
+    selected = index;
+    button.setAttribute("aria-pressed", "true");
+    render(0);
+  };
+});
 function choose() {
-  const list = fixed() ? names : ["Delia"];
-  voices.replaceChildren(
-    ...list.map((name, i) => {
-      const b = document.createElement("button");
-      b.textContent = name;
-      b.setAttribute("aria-pressed", String(!fixed() || i === selected));
-      b.onclick = () => {
-        selected = i;
-        choose();
-        voices.children[i].focus();
-      };
-      return b;
-    }),
-  );
+  if (fixed() && voices.firstElementChild !== buttons[0])
+    voices.replaceChildren(...buttons);
+  if (!fixed() && voices.firstElementChild !== delia)
+    voices.replaceChildren(delia);
   $("#size").textContent = sizeLabel(model.value) + " · First play";
   render(0);
 }
