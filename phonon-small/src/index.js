@@ -12,29 +12,9 @@ import {
   seed32,
 } from "../node_modules/phonon-tts/gpu/support.js";
 
-function embeddings(host, D) {
-  if (!host.projection) return host.embedding;
-  // The nine-voice model stores 64 channels per token. Project only requested rows.
-  const rows = new Map(),
-    W = host.projection,
-    E = host.embedding,
-    K = W.length / D;
-  return {
-    subarray(start) {
-      const id = start / D;
-      if (!rows.has(id)) {
-        const row = new Float32Array(D);
-        for (let r = 0; r < D; r++) {
-          let v = 0;
-          for (let i = 0; i < K; i++) v += W[r * K + i] * E[id * K + i];
-          row[r] = v;
-        }
-        rows.set(id, row);
-      }
-      return rows.get(id);
-    },
-  };
-}
+import { embeddings } from "./project.js";
+import projection from "./project.wat";
+
 async function gpu(shared) {
   const adapter = await navigator.gpu?.requestAdapter({
     powerPreference: "high-performance",
@@ -72,6 +52,7 @@ export async function load(url, { shared = false } = {}) {
       dp4a,
       eosThreshold: config.eos_threshold ?? 4,
       flowLm: config.flow_lm,
+      projectedText: !!h.fields.projection,
     });
     const codec = new GpuCodec(lm, w.codec, { subgroups, mimi: config.mimi });
     const b = new DispatchBuilder(device);
@@ -95,6 +76,7 @@ export async function load(url, { shared = false } = {}) {
           projection: host.projection?.slice(),
         },
         lm.D,
+        projection,
       ),
     };
     const lists = await ready;

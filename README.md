@@ -9,8 +9,8 @@ Generate streaming speech on your device at 24 kHz. Choose your English model by
 | **Try it** | **[Phonon 31M →](https://blixt.xyz/phonon/31m/)** | **[Phonon 4.5M →](https://blixt.xyz/phonon/small/)** |
 | Model license | [Apache 2.0](https://huggingface.co/gradium/phonon-31m-en) | [CC BY-NC 4.0](https://huggingface.co/gradium/phonon-4.5m-en-9voices) |
 | English voices | 37, downloaded individually | 9, all included |
-| Warm synthesis in Chrome | 127× real time | 286× real time |
-| Warm first audio in Chrome | 1.49 ms | 1.29 ms |
+| Warm synthesis in Chrome | 127× real time | 292× real time |
+| Warm first audio in Chrome | 1.49 ms | 1.15 ms |
 | [First play](#download-sizes) | 39.69 MB Brotli | 6.07 MB Brotli |
 | Browser engine | WebGPU with a WebAssembly CPU fallback | WebGPU |
 | **Get started** | [31M package](phonon-31m/) · [Benchmarks](phonon-31m/BENCHMARKS.md) | [Small package](phonon-small/) · [Benchmarks](phonon-small/bench/) |
@@ -31,7 +31,7 @@ All three packages estimate the start and end of each word during synthesis. Use
 
 [![Warm generation speed and first audio for six English checkpoints in Chrome.](compare/chrome.png)](https://blixt.xyz/phonon/compare/#speed)
 
-Across the 14 model and language pairs, the default builds transferred **20–42% fewer bytes** than Gradium. On local loopback, median time from a fresh page to first audio was lower in 28 of 28 comparisons. In Chrome, our builds led on warm throughput in 14 of 14 pairs and first audio in 13 of 14. In WebKit, our builds delivered 320 ms of audio sooner in 14 of 14 pairs. Gradium led on warm throughput in 8 of 14. [Compare with the previous release on the same Mac mini](compare/#what-changed-on-the-mac-mini).
+Across the 14 model and language pairs, the default builds transferred **20–42% fewer bytes** than Gradium. On this Mac mini, median first audio was earlier in all 14 pairs in both Chrome and WebKit, for warm requests and for fresh loads over local loopback. Our builds led on warm throughput in all 14 Chrome pairs and 6 of 14 WebKit pairs. [See the 4.5M latency tests and previous builds](compare/#what-changed-on-the-mac-mini).
 
 The table above uses the matched Chrome 159.0.8154.108 run on an M6 Mac mini, with Compact for 4.5M. It shows medians across 33 warm requests per model. The first chunk contains 80 ms of audio.
 

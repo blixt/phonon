@@ -36,3 +36,13 @@ test("Alignment interpolates in seconds and finishes within the audio", () => {
   assert.equal(words[1].start, words[0].end);
   assert.equal(words[1].end, 3.16);
 });
+
+test("the last word ends on the last sample with any callback grouping", () => {
+  for (const chunks of [[1, 4, 8, 8, 8, 1], [1, 8, 8, 8, 5], [30]]) {
+    const words = [];
+    const clock = alignment(["▁Hello"], 0, 0, (word) => words.push(word));
+    for (const n of chunks) clock.audio(new Float32Array(1920 * n));
+    clock.finish();
+    assert.equal(words[0].end, 2.4);
+  }
+});

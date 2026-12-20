@@ -43,7 +43,7 @@ export function alignment(pieces, lag, offset, emit) {
     frame = 0,
     next = 1,
     pending = 0,
-    elapsed = 0;
+    samples = 0;
   if (words.length) words[0].start = 0;
   function publish(end) {
     const word = words[pending++];
@@ -70,11 +70,14 @@ export function alignment(pieces, lag, offset, emit) {
       frame++;
     },
     audio(pcm) {
-      elapsed += pcm.length / 24000;
+      // Count whole samples so callback boundaries cannot change end times.
+      samples += pcm.length;
+      const elapsed = samples / 24000;
       while (pending + 1 < next && words[pending + 1].start <= elapsed)
         publish(words[pending + 1].start);
     },
     finish() {
+      const elapsed = samples / 24000;
       while (pending < words.length) {
         const w = words[pending];
         w.start = Math.min(elapsed, w.start ?? elapsed);

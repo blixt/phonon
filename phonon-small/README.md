@@ -16,6 +16,8 @@ These are first-visit downloads with Brotli quality 11, including JavaScript, th
 
 **Compact** trades some precision for size. It can change pronunciation and timing. **Exact** keeps the compiled Q8 weights. In our tests, every sample matched Gradium's WebGPU output for the same text, voice, seed and browser.
 
+For 4.5M, the runtime projects text tokens on demand using a small WebAssembly SIMD function included in the JavaScript download. A JavaScript fallback handles browsers or security policies that disable WebAssembly. Both paths use the same summation order. Speech synthesis uses WebGPU. [See the first-audio comparison](../compare/#what-changed-for-45m).
+
 ## Try it locally
 
 Use Node 26 and a browser with WebGPU and Float16Array. The demo already includes all three Compact packs.

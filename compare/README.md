@@ -6,34 +6,51 @@ We ran Gradium's [phonon-tts 0.10.0](https://www.npmjs.com/package/phonon-tts/v/
 
 ## What changed on the Mac mini
 
-We measured [the prior release](https://github.com/blixt/phonon/tree/ce04deb79c43e4066188f25ac335546c5608d94f) on the same mini before optimizing it. The [baseline requests](baseline.csv) contain those timings and the audio and word hashes shared by both runs. Join them to [the new requests](samples.csv) on engine, model, side, language, voice, seed and prompt. The live charts compare the new build with Gradium from the same run. Compare releases separately because browser and driver caches can persist between runs.
+We measured [the original baseline](https://github.com/blixt/phonon/tree/ce04deb79c43e4066188f25ac335546c5608d94f) on the same mini before optimizing it. The [baseline requests](baseline.csv) contain those timings and the baseline audio and word hashes. Join them to [the new requests](samples.csv) on engine, model, side, language, voice, seed and prompt. Each live chart pair compares our build with Gradium from the same run. Compare releases separately because browser and driver caches can persist between runs.
 
 Warm generation in English, with Compact for the three small models. Each cell gives median throughput in multiples of real time and median first audio in milliseconds. Gradium ran alongside the current build.
 
 | Engine | Model | Prior release | Current build | Gradium 0.10.0 |
 | --- | --- | ---: | ---: | ---: |
-| Chrome | 4.5M | 285.1× · 1.28 ms | 286.4× · 1.29 ms | 260.5× · 1.28 ms |
-| Chrome | 6.8M | 269.8× · 1.33 ms | 268.5× · 1.32 ms | 249.7× · 1.40 ms |
-| Chrome | 13M | 227.0× · 1.55 ms | 225.5× · 1.54 ms | 211.2× · 1.64 ms |
+| Chrome | 4.5M | 285.1× · 1.28 ms | 291.8× · 1.15 ms | 261.4× · 1.29 ms |
+| Chrome | 6.8M | 269.8× · 1.33 ms | 268.9× · 1.30 ms | 249.1× · 1.38 ms |
+| Chrome | 13M | 227.0× · 1.55 ms | 227.0× · 1.55 ms | 212.0× · 1.63 ms |
 | Chrome | 31M | 123.4× · 1.53 ms | 127.4× · 1.49 ms | 109.4× · 2.19 ms |
 | Chrome | 40M EN | 105.5× · 1.81 ms | 108.1× · 1.76 ms | 95.0× · 2.74 ms |
 | Chrome | 40M Multi | 104.5× · 2.17 ms | 107.8× · 2.11 ms | 95.5× · 2.74 ms |
-| WebKit | 4.5M | 197.9× · 3.90 ms | 163.6× · 4.52 ms | 158.0× · 3.70 ms |
-| WebKit | 6.8M | 175.6× · 3.98 ms | 173.7× · 4.00 ms | 142.0× · 4.42 ms |
-| WebKit | 13M | 167.1× · 3.92 ms | 160.9× · 4.14 ms | 141.7× · 4.62 ms |
+| WebKit | 4.5M | 197.9× · 3.90 ms | 173.1× · 3.16 ms | 147.4× · 3.78 ms |
+| WebKit | 6.8M | 175.6× · 3.98 ms | 175.8× · 3.80 ms | 140.8× · 4.64 ms |
+| WebKit | 13M | 167.1× · 3.92 ms | 162.7× · 4.18 ms | 140.0× · 4.70 ms |
 | WebKit | 31M | 91.9× · 4.16 ms | 95.5× · 3.88 ms | 93.6× · 5.32 ms |
 | WebKit | 40M EN | 78.5× · 4.86 ms | 80.4× · 4.56 ms | 79.4× · 6.10 ms |
 | WebKit | 40M Multi | 78.2× · 5.14 ms | 79.0× · 4.96 ms | 81.2× · 5.62 ms |
 
-The 31M and 40M builds keep the active voice’s keys and values on the GPU. They send one frame, then three, then three more before switching to eight frames per chunk. The second callback now brings the total to 320 ms. Previously the third callback brought it to 560 ms. We also skip padded rows, specialize the final single-channel convolution and stop waiting for readbacks past the end of speech. During startup the browser can cache the weights while the GPU initializes. Both operations finish before load returns.
+### What changed for 4.5M
 
-Across the 11 affected model and language pairs, the median reduction in time to 320 ms of audio was 30% in WebKit and 33% in Chrome. We calculated the percentage change in each pair’s median, then took the median of those changes. In WebKit, 10 pairs gained warm throughput. Gradium still led on paragraph throughput in 13 of all 14 comparisons.
+4.5M now sends one frame, then four, then eight at a time. The previous build queued eight frames immediately after the first. Recording that much follow-up work before the first readback could delay the first callback, particularly in WebKit. Gradium starts with one frame, then two. All three builds deliver the same 80 ms in callback one.
+
+Only 4.5M projects 64-channel text embeddings to 256 channels. Gradium expands the entire table at startup. Our runtime still expands only the tokens it needs and caches those rows, now using a small inline WebAssembly SIMD routine with a JavaScript fallback. Prompt processing also uses smaller GPU tiles and stops the last layer once the key/value cache is complete. These changes add 591 bytes Brotli to the shared runtime. No weights changed.
+
+In a separate [alternating 4.5M test](4.5m-paired.csv), we compared Compact with [the preceding build](https://github.com/blixt/phonon/tree/66c27f034ffcf03cde7c37ddcb862ce1be868bc3) and Gradium. We ran two blocks of three rounds, rotating the order of all three builds and changing the starting order between blocks. Each round used the same voice, seed and 11 prompts across builds. WebKit had four additional warm-up pages before each block to let the offscreen view settle. The chart run uses its usual single warm-up utterance per page.
+
+| Median warm first audio, 66 requests per build | Previous Compact | Current Compact | Gradium 0.10.0 |
+| --- | ---: | ---: | ---: |
+| Chrome | 1.28 ms | 1.15 ms | 1.26 ms |
+| WebKit | 4.46 ms | 3.55 ms | 4.44 ms |
+
+The new build had lower first-audio medians than both alternatives in each of the six rounds in each browser. WebKit warm throughput was similar at 162× versus 163× for the preceding build. Chrome measured 292× versus 287×. These measurements describe this Mac mini.
+
+We reran both sides of all three small-model comparisons, including Exact. All 594 recordings matched their previous samples within each browser. We now derive elapsed time from the sample count to avoid accumulating floating-point errors when chunk sizes change. Across both browsers, 41 word ends changed by less than 4 × 10⁻¹⁵ seconds. Every boundary still falls on the same sample. All word starts and the scored Chrome audio were unchanged, so the charts retain the existing quality scores.
+
+### Earlier 31M and 40M changes
+
+We retained the matched measurements for the unchanged 31M and 40M bundles. The 31M and 40M builds keep the active voice’s keys and values on the GPU. They send one frame, then three, then three more before switching to eight frames per chunk. The second callback now brings the total to 320 ms. Previously the third callback brought it to 560 ms. We also skip padded rows, specialize the final single-channel convolution and stop waiting for readbacks past the end of speech. During startup the browser can cache the weights while the GPU initializes. Both operations finish before load returns.
+
+Across the 11 affected model and language pairs, the median reduction in time to 320 ms of audio was 30% in WebKit and 33% in Chrome. We calculated the percentage change in each pair’s median, then took the median of those changes. In WebKit, 10 pairs gained warm throughput. Gradium still led on paragraph throughput in all 11 of those comparisons.
 
 We also [alternated the two releases in Chrome](chrome-paired.csv) on the same prompts and seeds, rotating the order each round. The main run had shown a 0.015 ms increase in Spanish 40M first audio, so we repeated that pair with the starting order reversed. Across both sets of 33 requests per build, the Spanish median went from 1.83 to 1.81 ms. All 11 pairs had higher median throughput and lower median first-audio latency in the alternating test. This extra check is separate from the charts.
 
-The small runtime, weights and voices are unchanged. Differences between runs of unchanged code give a sense of measurement noise. System WebKit had occasional long pauses with both implementations. We included these requests in the graphs and raw files.
-
-Each browser produced 1,023 recordings per release. We compared the raw float samples for every pair and the word text, start and end times for the 561 pairs per browser that provide them. All matched within each browser. Chrome also matched all the [previously scored recordings](https://github.com/blixt/phonon/blob/ce04deb79c43e4066188f25ac335546c5608d94f/compare/samples.csv) and word times, so we reused their quality scores. This checks for regressions against our previous release. The waveform identity graph instead compares each build with Gradium.
+System WebKit had occasional long pauses with both implementations. We included these requests in the graphs and raw files. The [earlier comparison](https://github.com/blixt/phonon/tree/66c27f034ffcf03cde7c37ddcb862ce1be868bc3/compare) documents the full release-to-release audio and timing checks.
 
 ## What matches
 

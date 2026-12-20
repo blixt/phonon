@@ -231,6 +231,11 @@ try {
       const first = await speak();
       if (first.audio.length < 2 || !first.words.length)
         throw Error("Incomplete speech");
+      if (first.audio[0].length !== 1920 * 4 || first.audio[1].length !== 4 * 1920 * 4)
+        throw Error("Unexpected nine-voice chunk schedule");
+      const samples = first.audio.reduce((n, bytes) => n + bytes.length / 4, 0);
+      if (first.words.at(-1).end !== samples / 24000)
+        throw Error("Word clock drifted from the final sample");
       const second = await speak();
       await speak(true);
       const third = await speak();

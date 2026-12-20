@@ -3,7 +3,7 @@ export default {
   "runtimes": {
     "31m": 17725,
     "40m": 17995,
-    "small": 24022
+    "small": 24613
   },
   "catalog": 6880,
   "models": {

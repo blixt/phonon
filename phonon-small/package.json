@@ -15,10 +15,11 @@
     "bench": "node bench/run.mjs"
   },
   "devDependencies": {
-    "phonon-tts": "0.10.0",
     "esbuild": "0.28.2",
+    "phonon-tts": "0.10.0",
     "playwright-core": "1.66.1",
-    "prettier": "3.10.3"
+    "prettier": "3.10.3",
+    "wabt": "1.0.39"
   },
   "exports": "./dist/phonon.js",
   "files": [

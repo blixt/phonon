@@ -18,6 +18,22 @@ export function timings() {
           js = js.replace(from, to);
         }
         if (name === "lm.js") {
+          // The last prompt layer only supplies keys and values to decoding.
+          // Frame zero starts from the conditioned BOS, not the prompt output.
+          sub(
+            "b.add('prompt', pATT,",
+            "if (this.o.projectedText && l === this.layers - 1) return; b.add('prompt', pATT,",
+          );
+          // Use the same tile geometry for pipeline creation and dispatch.
+          for (const tile of ["32x32", "32x16"]) {
+            const literal = "'" + tile + "'";
+            if (js.split(literal).length !== 5)
+              throw Error("Unexpected prompt tiles");
+            js = js.replaceAll(
+              literal,
+              "(this.o.projectedText ? '16x16' : " + literal + ")",
+            );
+          }
           // 200 text tokens + at most 224 voice rows + 859 frames + BOS.
           sub("S_MAX = 2048;", "S_MAX = 1288;");
           sub("ROWS_MAX = 512;", "ROWS_MAX = 224;");
@@ -54,10 +70,11 @@ export function timings() {
             "this.onAudio(pcm);\n        }",
             "this.onAudio(pcm);\n        }\n        if (!stopped && this.keep !== null && this.delivered >= this.keep) break;",
           );
-          // Emit one frame, then eight. Keep smaller sizes for the tail.
+          // Submit two is recorded before the first readback resolves.
+          // Limit that competing work to four frames on the nine-voice model.
           sub(
             "const grow = CHUNKS[Math.min(this.decodes, CHUNKS.length - 1)];",
-            "const grow = this.decodes ? CHUNKS.at(-1) : 1;",
+            "const grow = !this.decodes ? 1 : this.decodes === 1 && this.engine.lm.o.projectedText ? 4 : CHUNKS.at(-1);",
           );
           sub(
             "const READBACK_BYTES = STATE_BYTES",
