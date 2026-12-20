@@ -83,6 +83,7 @@ export declare class GpuGraph implements G.Graph<GPUBuffer, Op> {
     }): Op;
     attention(q: GPUBuffer, kc: GPUBuffer, vc: GPUBuffer, out: GPUBuffer, at: G.Rows, o: {
         cache: G.Cache;
+        gate?: G.Gate;
     }): Op;
     attnStep(qkv: GPUBuffer, kc: GPUBuffer, vc: GPUBuffer, parts: GPUBuffer, o: {
         splits: number;

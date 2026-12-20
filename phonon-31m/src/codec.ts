@@ -1,5 +1,5 @@
 // The codec's decoder as ops of a backend (graph.ts): latents to 24 kHz audio, streamed in chunks of
-// 1, 2, 4 or 8 frames over one shared state. The upsample and transformer run
+// 1, 3 or 8 frames over one shared state. The upsample and transformer run
 // at 200 Hz from the chunk's position in the state buffer. Each convolution
 // reads its input stage from the row where that stage's left context begins:
 // the context is the rows the previous chunk left, zero before a text's first
@@ -8,8 +8,9 @@
 import { H, layerRows, rowBuffers } from "./lm";
 import { STATE, type Encoder, type Graph, type Stage } from "./graph";
 
-/** Frames per decoded chunk, the sizes a synthesis goes through. */
-export const CHUNKS = [1, 2, 4, 8];
+/** Four frames (320 ms) by the second callback. Retain the seven-frame
+ *  boundary before larger chunks change the split-K reduction order. */
+export const CHUNKS = [1, 3, 3, 8];
 const C_MAX = 8;
 /** Audio samples per frame. */
 export const FRAME = 1920;
@@ -25,6 +26,7 @@ export class Codec<B, O> {
   /** Each stage: `ctx` rows of left context (a reading convolution's (kernel - 1) * dilation),
    *  then `rate` rows per 200 Hz position. */
   private readonly stages: Stage<B>[];
+  private readonly chunkPos = new Uint32Array(1);
 
   constructor(g: Graph<B, O>, lats: B) {
     this.g = g;
@@ -120,7 +122,7 @@ export class Codec<B, O> {
         g.shiftRows(this.stages, T),
       ];
     };
-    this.ops = new Map(CHUNKS.map((c) => [c, opsFor(c)]));
+    this.ops = new Map([...new Set(CHUNKS)].map((c) => [c, opsFor(c)]));
   }
 
   /** Before a text's first chunk: no context yet. */
@@ -129,9 +131,12 @@ export class Codec<B, O> {
   }
 
   /** Decodes frames [f0, f0 + size) into `audio`. The position goes to the queue ahead of the
-   *  submit that holds this encoder, so a submit holds one chunk at most. */
+   *  submit, so a submit holds one chunk at most. The text prefill already set it to zero. */
   encodeChunk(enc: Encoder<B, O>, f0: number, size: number) {
-    this.g.write(this.g.state, STATE.chunk * 4, new Uint32Array([16 * f0]));
+    if (f0 > 0) {
+      this.chunkPos[0] = 16 * f0;
+      this.g.write(this.g.state, STATE.chunk * 4, this.chunkPos);
+    }
     enc.run(this.ops.get(size)!);
   }
 }

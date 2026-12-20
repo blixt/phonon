@@ -2,7 +2,7 @@
 // voice of Gradium's catalog in the model's languages, with the time of every
 // word. The model's files (files.ts) stay in the browser's cache once downloaded.
 import { readVoice, unpackModel, withoutWeights } from "./checkpoint";
-import { cached } from "./cache";
+import { cached, fetchCached } from "./cache";
 import {
   CATALOG_URL,
   DEFAULT_VOICE,
@@ -159,8 +159,8 @@ export class Phonon {
     const adapter =
       backend === "cpu" ? null : await gpu?.requestAdapter({ powerPreference: "high-performance" }).catch(() => null);
     if (!adapter && backend === "webgpu") throw new Error("This browser has no WebGPU.");
-    const [packed, tokenizer, catalog] = await Promise.all([
-      cached(files.weights, progress),
+    const [{ buffer: packed, stored }, tokenizer, catalog] = await Promise.all([
+      fetchCached(files.weights, progress),
       cached(files.tokenizer).then((b) => new Tokenizer(JSON.parse(new TextDecoder().decode(b)))),
       cached(CATALOG_URL).then((b) =>
         new TextDecoder()
@@ -179,9 +179,12 @@ export class Phonon {
           })),
       ),
     ]);
+    // A worker takes ownership of the buffer. WebGPU can read it while Cache Storage saves a copy.
+    if (!adapter) await stored;
     const runtime = adapter
       ? await startGpu(adapter, packed, files.align)
       : await startCpu(packed, files.align, threads ?? Math.min(8, navigator.hardwareConcurrency || 1));
+    await stored;
     return new Phonon(files, tokenizer, catalog, runtime);
   }
 

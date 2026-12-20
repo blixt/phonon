@@ -143,7 +143,7 @@ var PROMPT = 125;
 var S_MAX = 1024;
 var F_MAX = 768;
 var TEXT_MAX = 240;
-var PREFILL = [16, 32, 64, 128, 192, 256];
+var PREFILL = [16, 32, 64, 96, 128, 160, 192, 224, 256];
 var BOS = 4294967294;
 var PAD = 4294967295;
 var LN_EPS = "1e-5";
@@ -211,6 +211,11 @@ var LanguageModel = class {
   /** The head that follows the text as it speaks (files.ts), its scores kept for word times. */
   alignLayer;
   alignAt;
+  /** Text and frame writes start at PROMPT, so the first PROMPT rows survive until a voice change. */
+  cachedVoice = null;
+  padBuf = new Uint32Array(PREFILL.at(-1));
+  stateBuf = new Uint32Array(8);
+  stateF32 = new Float32Array(this.stateBuf.buffer);
   constructor(g, depth, align) {
     this.g = g;
     this.depth = depth;
@@ -276,33 +281,40 @@ var LanguageModel = class {
       enc.copy(this.vc[i], 0, kv, (2 * i + 1) * bytes, bytes);
     }
     enc.submit();
+    this.cachedVoice = kv;
     return kv;
   }
-  /** Sets up a text in a voice (its keys and values from `voice`) and encodes its prefill, which
+  /** Sets up a text in a voice (its keys and values from `voice`) and submits its prefill, which
    *  makes frame 0. The state's position starts on BOS, and frame 0's step moves it past. */
   start(enc, ids, voice, seed, temperature, framesAfterEos) {
     const { g } = this;
     const n = PREFILL.find((p) => p > ids.length);
-    const padded = new Uint32Array(n).fill(PAD);
+    const padded = this.padBuf.subarray(0, n);
+    padded.fill(PAD);
     padded.set(ids);
     padded[ids.length] = BOS;
     g.write(this.ids, 0, padded);
-    const state = new Uint32Array(8);
+    const state = this.stateBuf;
+    state.fill(0);
     state[STATE.pos] = PROMPT + ids.length;
     state[STATE.after] = framesAfterEos;
     state[STATE.text] = ids.length;
     state[STATE.seed] = seed >>> 0;
-    new Float32Array(state.buffer)[STATE.scale] = Math.sqrt(temperature);
+    this.stateF32[STATE.scale] = Math.sqrt(temperature);
     g.write(g.state, 0, state);
-    const bytes = PROMPT * H2 * g.kvBytes;
-    for (let i = 0; i < this.depth; i++) {
-      enc.copy(voice, 2 * i * bytes, this.kc[i], 0, bytes);
-      enc.copy(voice, (2 * i + 1) * bytes, this.vc[i], 0, bytes);
+    if (this.cachedVoice !== voice) {
+      const bytes = PROMPT * H2 * g.kvBytes;
+      for (let i = 0; i < this.depth; i++) {
+        enc.copy(voice, 2 * i * bytes, this.kc[i], 0, bytes);
+        enc.copy(voice, (2 * i + 1) * bytes, this.vc[i], 0, bytes);
+      }
     }
     enc.run(this.prefills.get(n));
     enc.copy(this.rows.x, ids.length * H2 * 4, this.bos, 0, H2 * 4);
     enc.copy(this.bos, 0, this.rows.x, 0, H2 * 4);
     enc.run(this.tail);
+    enc.submit();
+    this.cachedVoice = voice;
   }
   /** A step's layer: one row at the state's position, attention split over the keys. */
   stepLayer(i) {
@@ -931,7 +943,7 @@ var CpuGraph = class {
 };
 
 // .build/codec.ts
-var CHUNKS = [1, 2, 4, 8];
+var CHUNKS = [1, 3, 3, 8];
 var C_MAX = 8;
 var FRAME = 1920;
 var WINDOW = 251;
@@ -944,6 +956,7 @@ var Codec = class {
   /** Each stage: `ctx` rows of left context (a reading convolution's (kernel - 1) * dilation),
    *  then `rate` rows per 200 Hz position. */
   stages;
+  chunkPos = new Uint32Array(1);
   constructor(g, lats) {
     this.g = g;
     const T = 16 * C_MAX;
@@ -1027,16 +1040,19 @@ var Codec = class {
         g.shiftRows(this.stages, T2)
       ];
     };
-    this.ops = new Map(CHUNKS.map((c) => [c, opsFor(c)]));
+    this.ops = new Map([...new Set(CHUNKS)].map((c) => [c, opsFor(c)]));
   }
   /** Before a text's first chunk: no context yet. */
   reset(enc) {
     for (const st of this.stages) enc.clear(st.buf, 0, st.ctx * st.ch * 4);
   }
   /** Decodes frames [f0, f0 + size) into `audio`. The position goes to the queue ahead of the
-   *  submit that holds this encoder, so a submit holds one chunk at most. */
+   *  submit, so a submit holds one chunk at most. The text prefill already set it to zero. */
   encodeChunk(enc, f0, size) {
-    this.g.write(this.g.state, STATE.chunk * 4, new Uint32Array([16 * f0]));
+    if (f0 > 0) {
+      this.chunkPos[0] = 16 * f0;
+      this.g.write(this.g.state, STATE.chunk * 4, this.chunkPos);
+    }
     enc.run(this.ops.get(size));
   }
 };
@@ -1126,7 +1142,6 @@ var PhononEngine = class {
     let enc = g.encoder();
     codec.reset(enc);
     lm.start(enc, ids, kv, seed, TEMPERATURE, after);
-    enc.submit();
     let issued = 1;
     let decoded = 0;
     let made = 0;
@@ -1164,7 +1179,7 @@ var PhononEngine = class {
       inflight.push({ stage, f0, size, n: issued, r0, ready: stage.map() });
     };
     const drain = async () => {
-      const job = inflight.shift();
+      const job = inflight[0];
       await job.ready;
       const m = job.stage.range();
       const keep = new Uint32Array(m, 0, 4)[STATE.end];
@@ -1184,14 +1199,25 @@ var PhononEngine = class {
         chunks.push(chunk);
         onChunk?.(chunk);
       }
+      inflight.shift();
       job.stage.unmap();
       free.push(job.stage);
     };
     const finished = () => end !== null && decoded >= end && issued >= end;
-    for (; ; ) {
-      while (!cancelled2() && inflight.length < g.depth && !finished()) issue();
-      if (!inflight.length) break;
-      await drain();
+    try {
+      while (!cancelled2()) {
+        while (inflight.length < g.depth && !finished()) issue();
+        if (!inflight.length) break;
+        const limit = end ?? Infinity;
+        if (finished() && inflight.every(({ r0, f0 }) => r0 >= limit && (f0 < 0 || f0 >= limit))) break;
+        await drain();
+      }
+    } finally {
+      for (const { ready, stage } of inflight) {
+        ready.catch(() => {
+        });
+        stage.unmap();
+      }
     }
     if (cancelled2()) return null;
     return { chunks };

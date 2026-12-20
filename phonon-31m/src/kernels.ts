@@ -11,11 +11,12 @@ export { STATE };
 export const UNIFORMS = {
   layernorm: ["go", "bo"],
   rows: ["rows", "pos0"],
+  attention: ["rows", "pos0", "text"],
   embedRows: ["eo", "eso", "bo"],
   upsample: ["T", "wo", "wso", "mo", "so"],
   shiftRows: ["T"],
   gemm: ["M", "yo", "ro", "rows", "wo", "bo", "wso", "per"],
-  gemmReduce: ["rows", "yo", "ro", "stride", "bo"],
+  gemmReduce: ["rows", "yo", "ro", "stride", "bo", "per"],
   gemv: ["xo", "yo", "ro", "go", "so", "ho", "wo", "bo", "vo", "lgo", "lbo", "wso"],
   finishStep: ["ewo", "ebo", "ngo", "nbo"],
 } as const;
@@ -120,6 +121,8 @@ ${BLOB}
 fn main(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_index) li: u32) {
   _ = &x; _ = &y; _ = &wv; _ = &st;
   ${GATES[gate]}
+  ${gate === "text" ? `if (wid.x > st[${TEXT}]) { return; }` : ""}
+  ${gate === "chunk" ? `if (st[${END}] != 0u && st[${CHUNK}] + wid.x >= 16u * st[${END}]) { return; }` : ""}
   let base = wid.x * 512u;
   var v: array<f32, 4>;
   var s = 0.0;
@@ -208,7 +211,7 @@ export function attention({ cache }: { cache: Cache }): string {
   const kT = kv16 ? "vec2<u32>" : "vec4<f32>";
   const rd = (b: string, i: string) => (kv16 ? `kv(${b}[${i}])` : `${b}[${i}]`);
   return `
-${struct(UNIFORMS.rows)}
+${struct(UNIFORMS.attention)}
 @group(0) @binding(0) var<storage, read> qb: array<vec4<f32>>;
 @group(0) @binding(1) var<storage, read> kc: array<${kT}>;
 @group(0) @binding(2) var<storage, read> vc: array<${kT}>;
@@ -226,6 +229,8 @@ fn main(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_index) 
   _ = &qb; _ = &kc; _ = &vc; _ = &o; _ = &st;
   ${gate}
   let h = wid.y; let m0 = wid.x * 16u;
+  ${kv16 ? `if (p.text != 0u && m0 > st[${TEXT}]) { return; }`
+          : `if (st[${END}] != 0u && st[${CHUNK}] + m0 >= 16u * st[${END}]) { return; }`}
   let r = li / 16u; let c = li % 16u;
   let m = m0 + r;
   let last = min(m0 + 15u, p.rows - 1u);
@@ -357,6 +362,15 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
 }`;
 }
 
+/** First row of a tile. The BOS row at the text length is still needed.
+ *  For codec output, p.per includes all phases of a transposed convolution. */
+function skipRows(gate: Gate, row: string) {
+  if (gate === "text") return `if (${row} > st[${TEXT}]) { return; }`;
+  if (gate === "chunk")
+    return `if (st[${END}] != 0u && ${row} >= (st[${END}] - st[${CHUNK}] / 16u) * p.per) { return; }`;
+  return "";
+}
+
 /** GEMM: 16 or 32 rows by 64 columns, K in steps of 32, optional split-K. With splits > 1 it writes raw
  *  partial sums, and gemmReduce finishes them. A convolution reads its input stage from row 0,
  *  where its (k - 1) * dil rows of left context begin; a transposed one has one row of context
@@ -390,6 +404,34 @@ export function gemm({
   let v = x[(${row}) / 4u];
   return ${shape.elu && load !== "linear" ? elu4("v") : "v"};
 }`;
+  const bindings = `${struct(UNIFORMS.gemm)}
+@group(0) @binding(0) var<storage, read> x: array<vec4<f32>>;
+@group(0) @binding(1) var<storage, read> wv: array<vec4<u32>>;
+@group(0) @binding(2) var<storage, read_write> y: array<f32>;
+@group(0) @binding(3) var<storage, read> r: array<f32>;
+@group(0) @binding(4) var<uniform> p: P;
+@group(0) @binding(5) var<storage, read> st: array<u32>;`;
+  // The final convolution emits one sample per row. Give each lane one
+  // row and keep the same ordered dot products as the general 64-column tile.
+  if (N === 1 && load === "conv" && !q8 && splits === 1 && bias && res === "none" && act === "none") {
+    return `
+${bindings}
+${BLOB}
+${aLoad}
+@compute @workgroup_size(${tile})
+fn main(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_index) li: u32) {
+  _ = &r; _ = &st;
+  ${GATES[gate]}
+  let m = wid.y * ${tile}u + li;
+  if (m >= p.M) { return; }
+  ${skipRows(gate, "m")}
+  var v = 0.0;
+  for (var k = 0u; k < ${K}u; k += 4u) {
+    v += dot(loadA(m, k), h4(p.wo * 2u + k));
+  }
+  y[p.yo + m] = v + hf(p.bo);
+}`;
+  }
   const Ks = Math.ceil(K / splits / 32) * 32;
   const wrow = isT ? stride * K : K;
   // Spread each group of four weight rows across the eight vector
@@ -421,8 +463,6 @@ export function gemm({
       Bs[row][shift ^ (kq / 4u)] = vec4<f32>(unpack2x16float(q.x), unpack2x16float(q.y));
       Bs[row][shift ^ (kq / 4u + 1u)] = vec4<f32>(unpack2x16float(q.z), unpack2x16float(q.w));
     }`;
-  // The text length is also the row index of BOS. Only tiles strictly
-  // past that row can be skipped during causal prefill.
   const epilogue =
     splits > 1
       ? `y[(sp * p.rows + orow) * ${N}u + n] = v;`
@@ -432,13 +472,7 @@ export function gemm({
       ${residual(res, `p.ro + orow * ${N}u + n`)}
       y[o] = v;`;
   return `
-${struct(UNIFORMS.gemm)}
-@group(0) @binding(0) var<storage, read> x: array<vec4<f32>>;
-@group(0) @binding(1) var<storage, read> wv: array<vec4<u32>>;
-@group(0) @binding(2) var<storage, read_write> y: array<f32>;
-@group(0) @binding(3) var<storage, read> r: array<f32>;
-@group(0) @binding(4) var<uniform> p: P;
-@group(0) @binding(5) var<storage, read> st: array<u32>;
+${bindings}
 var<workgroup> As: array<array<vec4<f32>, 8>, ${tile}>;
 var<workgroup> Bs: array<array<vec4<f32>, 8>, 64>;
 ${BLOB}
@@ -449,8 +483,7 @@ fn main(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_id) lid
   _ = &x; _ = &wv; _ = &y; _ = &r; _ = &st;
   ${GATES[gate]}
   let tm = wid.y * ${tile}u;
-  ${gate === "chunk" ? `if (st[${END}] != 0u && tm >= (st[${END}] - st[${CHUNK}] / 16u) * p.per) { return; }` : ""}
-  ${gate === "text" ? `if (tm > st[${TEXT}]) { return; }` : ""}
+  ${skipRows(gate, "tm")}
   let tn = wid.x * 64u;
   let ph = wid.z / ${splits}u;
   let sp = wid.z % ${splits}u;
@@ -529,6 +562,7 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
   let i = gid.x;
   if (i >= p.rows * ${N}u) { return; }
   let n = i % ${N}u; let row = i / ${N}u;
+  ${skipRows(gate, "row")}
   var v = 0.0;
   for (var s = 0u; s < ${splits}u; s++) { v += part[(s * p.stride + row) * ${N}u + n]; }
   ${bias ? "v += hf(p.bo + n);" : ""}

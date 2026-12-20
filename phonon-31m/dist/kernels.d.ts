@@ -4,11 +4,12 @@ export { STATE };
 export declare const UNIFORMS: {
     readonly layernorm: readonly ["go", "bo"];
     readonly rows: readonly ["rows", "pos0"];
+    readonly attention: readonly ["rows", "pos0", "text"];
     readonly embedRows: readonly ["eo", "eso", "bo"];
     readonly upsample: readonly ["T", "wo", "wso", "mo", "so"];
     readonly shiftRows: readonly ["T"];
     readonly gemm: readonly ["M", "yo", "ro", "rows", "wo", "bo", "wso", "per"];
-    readonly gemmReduce: readonly ["rows", "yo", "ro", "stride", "bo"];
+    readonly gemmReduce: readonly ["rows", "yo", "ro", "stride", "bo", "per"];
     readonly gemv: readonly ["xo", "yo", "ro", "go", "so", "ho", "wo", "bo", "vo", "lgo", "lbo", "wso"];
     readonly finishStep: readonly ["ewo", "ebo", "ngo", "nbo"];
 };

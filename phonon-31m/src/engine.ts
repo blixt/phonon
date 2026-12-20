@@ -111,7 +111,6 @@ export class PhononEngine<B, O> implements Engine {
     let enc = g.encoder();
     codec.reset(enc);
     lm.start(enc, ids, kv, seed, TEMPERATURE, after);
-    enc.submit();
     let issued = 1;
     let decoded = 0;
     let made = 0;
@@ -158,7 +157,7 @@ export class PhononEngine<B, O> implements Engine {
       inflight.push({ stage, f0, size, n: issued, r0, ready: stage.map() });
     };
     const drain = async () => {
-      const job = inflight.shift()!;
+      const job = inflight[0];
       await job.ready;
       const m = job.stage.range();
       // The frames to keep, once the backend has seen the end of speech.
@@ -180,14 +179,28 @@ export class PhononEngine<B, O> implements Engine {
         chunks.push(chunk);
         onChunk?.(chunk);
       }
+      inflight.shift();
       job.stage.unmap();
       free.push(job.stage);
     };
     const finished = () => end !== null && decoded >= end && issued >= end;
-    for (;;) {
-      while (!cancelled() && inflight.length < g.depth && !finished()) issue();
-      if (!inflight.length) break;
-      await drain();
+    try {
+      while (!cancelled()) {
+        while (inflight.length < g.depth && !finished()) issue();
+        if (!inflight.length) break;
+        // A speculative submit can be wholly past EOS. Keep draining if either
+        // its alignment rows or its audio might still belong to this text.
+        const limit = end ?? Infinity;
+        if (finished() && inflight.every(({ r0, f0 }) => r0 >= limit && (f0 < 0 || f0 >= limit))) break;
+        await drain();
+      }
+    } finally {
+      // Unmapping cancels a pending mapAsync. The GPU queue still orders the
+      // submitted work before the next text, even if a callback threw.
+      for (const { ready, stage } of inflight) {
+        ready.catch(() => {});
+        stage.unmap();
+      }
     }
     if (cancelled()) return null;
     return { chunks };

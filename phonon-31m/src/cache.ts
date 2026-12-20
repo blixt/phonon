@@ -31,6 +31,7 @@ export async function store(key: string, body: BodyInit): Promise<void> {
 async function download(url: string, progress?: (percent: number) => void): Promise<Uint8Array<ArrayBuffer>> {
   const response = await fetch(url);
   if (!response.ok || !response.body) throw new Error(`The voice model could not download (${response.status}).`);
+  if (!progress) return new Uint8Array(await response.arrayBuffer());
   const total = Number(response.headers.get("content-length")) || 0;
   const parts: Uint8Array[] = [];
   let loaded = 0;
@@ -51,11 +52,17 @@ async function download(url: string, progress?: (percent: number) => void): Prom
   return bytes;
 }
 
-/** A file from the cache, or downloaded (reporting progress in percent) and then kept. */
-export async function cached(url: string, progress?: (percent: number) => void): Promise<ArrayBuffer> {
+/** Start saving a download while the GPU initializes. The caller waits for
+ *  stored before transferring the buffer to a worker or finishing the load. */
+export async function fetchCached(url: string, progress?: (percent: number) => void) {
   const hit = await lookup(url);
-  if (hit) return hit.arrayBuffer();
+  if (hit) return { buffer: await hit.arrayBuffer(), stored: Promise.resolve() };
   const bytes = await download(url, progress);
-  await store(url, bytes);
-  return bytes.buffer;
+  return { buffer: bytes.buffer, stored: store(url, bytes) };
+}
+
+export async function cached(url: string): Promise<ArrayBuffer> {
+  const { buffer, stored } = await fetchCached(url);
+  await stored;
+  return buffer;
 }

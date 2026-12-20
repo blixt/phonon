@@ -70,7 +70,7 @@ class Staging implements G.Staging {
     return this.buf.getMappedRange();
   }
   unmap() {
-    this.buf.unmap();
+    if (this.buf.mapState !== "unmapped") this.buf.unmap();
     this.ready = null;
   }
 }
@@ -318,7 +318,7 @@ export class GpuGraph implements G.Graph<GPUBuffer, Op> {
           ybuf,
           this.weights,
           rbuf ?? this.zero,
-          this.u(K.UNIFORMS.gemmReduce, { rows: rowsOut, yo, ro, stride: rowsOut, bo }),
+          this.u(K.UNIFORMS.gemmReduce, { rows: rowsOut, yo, ro, stride: rowsOut, bo, per: per * phases }),
           this.state,
         ],
         [Math.ceil((rowsOut * n) / 256), 1, 1],
@@ -338,10 +338,10 @@ export class GpuGraph implements G.Graph<GPUBuffer, Op> {
     return this.op(K.ropeKV({ theta: o.theta, cache: o.cache }), [qkv, q, kc, vc, this.state, this.u(K.UNIFORMS.rows, at)], [at.rows, 1, 1]);
   }
 
-  attention(q: GPUBuffer, kc: GPUBuffer, vc: GPUBuffer, out: GPUBuffer, at: G.Rows, o: { cache: G.Cache }): Op {
+  attention(q: GPUBuffer, kc: GPUBuffer, vc: GPUBuffer, out: GPUBuffer, at: G.Rows, o: { cache: G.Cache; gate?: G.Gate }): Op {
     return this.op(
       K.attention({ cache: o.cache }),
-      [q, kc, vc, out, this.state, this.u(K.UNIFORMS.rows, at)],
+      [q, kc, vc, out, this.state, this.u(K.UNIFORMS.attention, { ...at, text: Number(o.gate === "text") })],
       [Math.ceil(at.rows / 16), 8, 1],
     );
   }

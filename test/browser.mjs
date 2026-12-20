@@ -90,7 +90,65 @@ try {
     if (Object.keys(MODELS).join() !== "phonon-31m-en")
       throw Error("Unexpected model");
     const api = await Phonon.load();
+    const weights = MODELS["phonon-31m-en"].weights;
+    if (!(await caches.match(weights))) throw Error("Load returned before the weights were cached");
     const names = api.voices.map((v) => v.name).sort();
+    const text = "The sun is setting over the water.";
+    const render = async (voice) => {
+      const words = [];
+      const chunks = [];
+      const out = await api.speak(text, {
+        voice,
+        seed: 7,
+        onAudio: (pcm) => chunks.push(pcm.length),
+        onWord: (word) => words.push(word),
+      });
+      if (chunks[0] !== 1920 || chunks[1] !== 3 * 1920)
+        throw Error("Expected 320 ms of audio in the first two callbacks");
+      if (
+        chunks.reduce((sum, n) => sum + n, 0) !== out.audio.length ||
+        !words.length ||
+        JSON.stringify(words) !== JSON.stringify(out.words)
+      )
+        throw Error("Incomplete audio or word callbacks");
+      return {
+        pcm: new Uint32Array(out.audio.buffer, out.audio.byteOffset, out.audio.length),
+        timing: JSON.stringify([out.words, out.tokens]),
+      };
+    };
+    const same = (a, b) =>
+      a.timing === b.timing &&
+      a.pcm.length === b.pcm.length &&
+      a.pcm.every((v, i) => v === b.pcm[i]);
+    const delia = await render("Delia");
+    if (!same(delia, await render("Delia"))) throw Error("Repeated voice changed");
+    const freya = await render("Freya");
+    if (same(delia, freya)) throw Error("Voice did not switch");
+    const controller = new AbortController();
+    try {
+      await api.speak(text, {
+        voice: "Delia",
+        signal: controller.signal,
+        onAudio: () => controller.abort(),
+      });
+      throw Error("Cancellation ignored");
+    } catch (e) {
+      if (e.name !== "AbortError") throw e;
+    }
+    const failure = new Error("Audio consumer disconnected");
+    try {
+      await api.speak(text, {
+        voice: "Freya",
+        onAudio() {
+          throw failure;
+        },
+      });
+      throw Error("Callback error swallowed");
+    } catch (e) {
+      if (e !== failure) throw e;
+    }
+    if (!same(delia, await render("Delia")) || !same(freya, await render("Freya")))
+      throw Error("Voice or readback state leaked across calls");
     await api.close();
     return names;
   });

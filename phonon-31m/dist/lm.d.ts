@@ -64,13 +64,18 @@ export declare class LanguageModel<B, O> {
     /** The head that follows the text as it speaks (files.ts), its scores kept for word times. */
     private readonly alignLayer;
     private readonly alignAt;
+    /** Text and frame writes start at PROMPT, so the first PROMPT rows survive until a voice change. */
+    private cachedVoice;
+    private readonly padBuf;
+    private readonly stateBuf;
+    private readonly stateF32;
     constructor(g: Graph<B, O>, depth: number, align: Align);
     /** The layers over `rows` rows from position `pos0`, in the prefill's way, and for a text's
      *  prefill frame 0's alignment row. */
     private layers;
     /** A voice's prompt rows through every layer, its keys and values kept in a new buffer. */
     voice(latents: Float32Array<ArrayBuffer>): B;
-    /** Sets up a text in a voice (its keys and values from `voice`) and encodes its prefill, which
+    /** Sets up a text in a voice (its keys and values from `voice`) and submits its prefill, which
      *  makes frame 0. The state's position starts on BOS, and frame 0's step moves it past. */
     start(enc: Encoder<B, O>, ids: number[], voice: B, seed: number, temperature: number, framesAfterEos: number): void;
     /** A step's layer: one row at the state's position, attention split over the keys. */

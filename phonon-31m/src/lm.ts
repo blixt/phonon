@@ -1,7 +1,7 @@
 // Phonon's flow LM as ops of a backend (graph.ts): a transformer (6 layers or 9) over the voice
 // prompt, the text and the audio latents, and the flow head that samples each next latent. A
-// voice's 125 prompt rows go through the layers once (`voice`), and a text then copies their keys
-// and values in. The prefill runs the text and BOS rows padded to a supported length: one fixed op
+// voice's 125 prompt rows go through the layers once (`voice`), and a voice switch restores those keys
+// and values. The prefill runs the text and BOS rows padded to a supported length: one fixed op
 // set per size, so a text only writes its ids. A step feeds the position in the state buffer and
 // makes one frame.
 import { STATE, type AlignRows, type Cache, type Encoder, type Graph } from "./graph";
@@ -16,7 +16,7 @@ export const S_MAX = 1024;
 export const F_MAX = 768;
 export const TEXT_MAX = 240;
 /** Prefill sizes: the text and BOS rows, padded. */
-const PREFILL = [16, 32, 64, 128, 192, 256];
+const PREFILL = [16, 32, 64, 96, 128, 160, 192, 224, 256];
 /** Token ids past any real one: BOS, and padding (a zero row). */
 const BOS = 0xfffffffe;
 const PAD = 0xffffffff;
@@ -115,6 +115,11 @@ export class LanguageModel<B, O> {
   /** The head that follows the text as it speaks (files.ts), its scores kept for word times. */
   private readonly alignLayer: number;
   private readonly alignAt: AlignRows;
+  /** Text and frame writes start at PROMPT, so the first PROMPT rows survive until a voice change. */
+  private cachedVoice: B | null = null;
+  private readonly padBuf = new Uint32Array(PREFILL.at(-1)!);
+  private readonly stateBuf = new Uint32Array(8);
+  private readonly stateF32 = new Float32Array(this.stateBuf.buffer);
 
   constructor(g: Graph<B, O>, depth: number, align: Align) {
     this.g = g;
@@ -183,10 +188,11 @@ export class LanguageModel<B, O> {
       enc.copy(this.vc[i], 0, kv, (2 * i + 1) * bytes, bytes);
     }
     enc.submit();
+    this.cachedVoice = kv;
     return kv;
   }
 
-  /** Sets up a text in a voice (its keys and values from `voice`) and encodes its prefill, which
+  /** Sets up a text in a voice (its keys and values from `voice`) and submits its prefill, which
    *  makes frame 0. The state's position starts on BOS, and frame 0's step moves it past. */
   start(
     enc: Encoder<B, O>,
@@ -198,21 +204,25 @@ export class LanguageModel<B, O> {
   ) {
     const { g } = this;
     const n = PREFILL.find((p) => p > ids.length)!;
-    const padded = new Uint32Array(n).fill(PAD);
+    const padded = this.padBuf.subarray(0, n);
+    padded.fill(PAD);
     padded.set(ids);
     padded[ids.length] = BOS;
     g.write(this.ids, 0, padded);
-    const state = new Uint32Array(8);
+    const state = this.stateBuf;
+    state.fill(0);
     state[STATE.pos] = PROMPT + ids.length;
     state[STATE.after] = framesAfterEos;
     state[STATE.text] = ids.length;
     state[STATE.seed] = seed >>> 0;
-    new Float32Array(state.buffer)[STATE.scale] = Math.sqrt(temperature);
+    this.stateF32[STATE.scale] = Math.sqrt(temperature);
     g.write(g.state, 0, state);
-    const bytes = PROMPT * H * g.kvBytes;
-    for (let i = 0; i < this.depth; i++) {
-      enc.copy(voice, 2 * i * bytes, this.kc[i], 0, bytes);
-      enc.copy(voice, (2 * i + 1) * bytes, this.vc[i], 0, bytes);
+    if (this.cachedVoice !== voice) {
+      const bytes = PROMPT * H * g.kvBytes;
+      for (let i = 0; i < this.depth; i++) {
+        enc.copy(voice, 2 * i * bytes, this.kc[i], 0, bytes);
+        enc.copy(voice, (2 * i + 1) * bytes, this.vc[i], 0, bytes);
+      }
     }
     // The rows past BOS are padding: later rows never reach earlier ones, and each step writes
     // its own key and value before it reads the cache, so their keys and values are never read.
@@ -220,6 +230,8 @@ export class LanguageModel<B, O> {
     enc.copy(this.rows.x, ids.length * H * 4, this.bos, 0, H * 4);
     enc.copy(this.bos, 0, this.rows.x, 0, H * 4);
     enc.run(this.tail);
+    enc.submit();
+    this.cachedVoice = voice;
   }
 
   /** A step's layer: one row at the state's position, attention split over the keys. */
